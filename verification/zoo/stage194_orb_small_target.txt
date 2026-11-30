@@ -1,0 +1,42 @@
+== dev
+   target           stop until  dev_trades  dev_win  dev_pf  dev_net  dev_worst
+10 points          range 12:00        1048    0.883    0.46   -19689       -920
+10 points          range 15:45        1199    0.884    0.48   -20712       -920
+10 points range, cap 100 12:00        1048    0.827    0.45   -19386       -202
+10 points range, cap 100 15:45        1199    0.830    0.47   -20634       -202
+    0.13%          range 12:00        1048    0.747    0.87    -9334       -920
+    0.13%          range 15:45        1199    0.746    0.89    -8457       -920
+    0.13% range, cap 100 12:00        1048    0.677    0.86    -8617       -202
+    0.13% range, cap 100 15:45        1199    0.677    0.89    -8039       -202
+== unseen_nq
+   target           stop until  unseen_nq_trades  unseen_nq_win  unseen_nq_pf  unseen_nq_net  unseen_nq_worst
+10 points          range 12:00              1204          0.902          0.32         -41611            -2005
+10 points          range 15:45              1329          0.900          0.33         -43700            -2005
+10 points range, cap 100 12:00              1204          0.800          0.36         -31030             -202
+10 points range, cap 100 15:45              1329          0.803          0.37         -32856             -202
+    0.13%          range 12:00              1204          0.828          0.84         -15303            -2005
+    0.13%          range 15:45              1329          0.820          0.85         -15560            -2005
+    0.13% range, cap 100 12:00              1204          0.693          0.88          -8613             -202
+    0.13% range, cap 100 15:45              1329          0.691          0.89          -8988             -202
+== unseen_es
+   target           stop until  unseen_es_trades  unseen_es_win  unseen_es_pf  unseen_es_net  unseen_es_worst
+10 points          range 12:00               413          0.644          0.95           -612             -384
+10 points          range 15:45               451          0.639          0.94           -830             -384
+10 points range, cap 100 12:00               413          0.644          0.95           -612             -384
+10 points range, cap 100 15:45               451          0.639          0.94           -830             -384
+    0.13%          range 12:00               413          0.748          0.85          -1413             -384
+    0.13%          range 15:45               451          0.745          0.85          -1487             -384
+    0.13% range, cap 100 12:00               413          0.748          0.85          -1413             -384
+    0.13% range, cap 100 15:45               451          0.745          0.85          -1487             -384
+== live
+   target           stop until  live_trades  live_win  live_pf  live_net  live_worst
+10 points          range 12:00           90     0.867     0.25     -4254       -1021
+10 points          range 15:45           96     0.875     0.27     -4144       -1021
+10 points range, cap 100 12:00           90     0.811     0.39     -2105        -202
+10 points range, cap 100 15:45           96     0.823     0.42     -1996        -202
+    0.13%          range 12:00           90     0.756     0.55     -4188       -1021
+    0.13%          range 15:45           96     0.740     0.56     -4260       -1021
+    0.13% range, cap 100 12:00           90     0.678     0.78     -1288        -202
+    0.13% range, cap 100 15:45           96     0.667     0.78     -1367        -202
+
+pass all four (100+ dev trades): 0 of 8

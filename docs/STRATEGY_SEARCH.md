@@ -1365,6 +1365,16 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    -$695**, 2024 +$1,570; 20 of 35 months up, worst month -$775, worst trade -$465. A fat-tailed edge: it waits for
    the days one index runs away from the other, and needs the longer MES history before any money goes on it.
 
+202. **The "81% win rate" opening-range breakout from a short video: rejected** (2026-11-30, from a video the user
+   sent; `research/zoo/orb_small_target.py`, `verification/zoo/stage194_orb_small_target.txt`). The range of the
+   first two 15-minute candles (09:30-10:00); a 15-minute close outside it, in its way; the stop at the range's other
+   end; take profit 10 points (the video's chart and fills are MES: +$170-180 wins, -$545-565 losses on 4 contracts).
+   Grid fixed before running, 8 variants (10 points or 0.13% of price; the range stop or capped at 100 points; entries
+   until 12:00 or 15:45). **The win rate is real, the money is not**: 64-90% winners everywhere (88-90% on NQ with 10
+   points), but PF 0.25-0.95 on every set and variant: dev NQ 0.45-0.89, unseen NQ 0.32-0.89, ES (the video's market)
+   0.85-0.95, live MNQ 0.25-0.78; at 10 points on NQ one range-stop loss (up to -$2,005 on 1 MNQ) wipes out about 100
+   wins. A high win rate with small wins and big losses is how this loses. Nothing kept.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
