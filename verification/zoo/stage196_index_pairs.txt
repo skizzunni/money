@@ -1,0 +1,22 @@
+hourly sessions: NQ 588, ES 588, YM 588, RTY 592 (2024-07-10 to 2026-11-25)
+  pair   k  h_trades  h_pf  h_net  h1_pf  h2_pf  h_worst  m5_trades  m5_pf  m5_net  counts
+ NQ-ES 1.5       250  0.84  -1961   0.73   0.91     -777         22   1.51     632   False
+ NQ-ES 2.0       149  0.71  -2381   0.59   0.80     -777         14   0.96     -35   False
+ NQ-YM 1.5       251  0.63  -8893   0.61   0.65    -1018         22   0.90    -295   False
+ NQ-YM 2.0       143  0.73  -3715   0.95   0.62    -1018         13   0.77    -461   False
+NQ-RTY 1.5       242  0.72  -6637   0.74   0.69    -1111         17   0.87    -288   False
+NQ-RTY 2.0       133  0.81  -2710   0.79   0.82    -1111         12   0.93    -113   False
+ES-RTY 1.5       226  0.84  -3113   0.74   0.98     -535         13   0.65    -359   False
+ES-RTY 2.0       136  0.91  -1009   0.80   1.14     -715          9   0.71    -245   False
+ ES-YM 1.5       237  0.54  -5674   0.52   0.56     -358         20   0.56    -649   False
+ ES-YM 2.0       146  0.49  -4220   0.45   0.52     -358          9   1.53     165   False
+YM-RTY 1.5       221  0.77  -4399   0.70   0.88     -888         18   0.72    -427   False
+YM-RTY 2.0       133  0.66  -4678   0.69   0.63     -888          9   0.70    -238   False
+
+control, fixed before running: the hourly rules on the 2020-11..2024-07 5-minute NQ / ES data (closes at 10:00 ...
+16:00 taken from the 5-minute bars). If the hourly rules made money there, the 2024-26 loss means the edge faded;
+if not, the hourly test cannot see it.
+  hourly rules on 2020-24, k 1.5: 200 trades, PF 0.82 (halves 0.81 / 0.83), $-2,149
+  the 5-minute rules (docs 201), k 1.5: 215 trades, PF 1.34, $4,961
+  hourly rules on 2020-24, k 2.0: 125 trades, PF 0.77 (halves 0.90 / 0.69), $-1,755
+  the 5-minute rules (docs 201), k 2.0: 132 trades, PF 1.83, $5,730

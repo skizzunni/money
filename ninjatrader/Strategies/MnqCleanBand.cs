@@ -25,7 +25,8 @@
 // News days (the 08:30 volume against 08:20-08:29): NewsSkipFrom-NewsSkipTo x no trades; NewsBigAt x and up a contract
 // more. FOMC statement days (FomcDates, the 14:00 Fed statement; docs 180): no trades. Account: no new entry once the
 // day's closed P/L is down DayStop $; contracts by profit over the start balance (1, 2 from Step2At, 3 from Step3At,
-// never more than MaxContracts); the cushion guard: less than CushionGuard $ above the trailing floor, 1 contract and a
+// never more than MaxContracts; optional, off by default: 4 / 5 / 6 from Step4At / Step5At / Step6At with MaxContracts
+// raised, the day stop then DayStop x contracts / 3, docs 205); the cushion guard: less than CushionGuard $ above the trailing floor, 1 contract and a
 // day stop of GuardDayStopShare x the cushion; under GuardStrongOnlyBelow $, only band entries GuardStrongOnlyStretch
 // sigmas past the band (and the gap trade). research/zoo/strats.py (noise with nt=True, gap_go) is the same rule in
 // Python and tests/test_ninjatrader_clean.py holds the two to trade-for-trade agreement.
@@ -114,6 +115,9 @@ namespace NinjaTrader.NinjaScript.Strategies
                 FixedContracts = 0;
                 Step2At = 2000;
                 Step3At = 3500;  // was 4500: safe since the strong-break contract and the gap rule (docs 32)
+                Step4At = 0;     // docs 205: off (the user keeps 3 contracts); tested 6000 / 8500 / 11000 with MaxContracts 6
+                Step5At = 0;
+                Step6At = 0;
                 EarlyMaxTrades = 0;
                 EarlyCushion = 0;
                 StartBalance = 50000;
@@ -179,6 +183,8 @@ namespace NinjaTrader.NinjaScript.Strategies
                       ", account " + (Account == null ? "none" : Account.Name) + ", trend " + TrendDays + " days, hard stop $" +
                       HardStop + ", break-even at " + BreakEvenAt + "x, last entry " + (LastEntry / 60) + ":" + (LastEntry % 60).ToString("00") +
                       ", day stop $" + DayStop + ", up to " + MaxContracts + " MNQ (2 from +$" + Step2At + ", 3 from +$" + Step3At +
+                      (Step4At > 0 ? ", 4 from +$" + Step4At + (Step5At > 0 ? ", 5 from +$" + Step5At + (Step6At > 0 ? ", 6 from +$" + Step6At : "") : "") +
+                       " (day stop $" + DayStop + " x contracts / 3 above 3)" : "") +
                       (StretchAddAt > 0 ? ", +1 on a break " + StretchAddAt + " sigma past the band" : "") + ")");
             }
         }
@@ -248,7 +254,22 @@ namespace NinjaTrader.NinjaScript.Strategies
             int q = 1;
             if (profit >= Step2At) q = 2;
             if (profit >= Step3At) q = 3;
+            // docs 205, off by default (0): more contracts only once the cushion is large; MaxContracts must allow them
+            if (Step4At > 0 && profit >= Step4At) q = 4;
+            if (Step4At > 0 && Step5At > 0 && profit >= Step5At) q = 5;
+            if (Step4At > 0 && Step5At > 0 && Step6At > 0 && profit >= Step6At) q = 6;
             return Math.Max(1, Math.Min(q, MaxContracts));
+        }
+
+        // the most contracts on any trade, extra contracts (strong break, big news) included: MaxContracts, but above 3 only
+        // as far as the 4 / 5 / 6 steps are on (docs 205), so raising MaxContracts alone never trades more than 3
+        int TopSize()
+        {
+            if (FixedContracts > 0)
+                return MaxContracts;
+            int t = 3;
+            if (Step4At > 0) { t = 4; if (Step5At > 0) { t = 5; if (Step6At > 0) t = 6; } }
+            return Math.Min(MaxContracts, t);
         }
 
         const int MaxMissingWeekdays = 5;
@@ -369,7 +390,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             cushion = bal - floor;
             guarded = CushionGuard > 0 && cushion < CushionGuard;
             strongOnly = CushionGuard > 0 && GuardStrongOnlyBelow > 0 && cushion < GuardStrongOnlyBelow;  // CushionGuard 0: all off
-            capToday = guarded ? 1 : MaxContracts;
+            capToday = guarded ? 1 : TopSize();
             qty = Math.Min(qty, capToday);
             double ds = DayStop > 0 ? DayStop : double.MaxValue;
             dayStopToday = guarded ? Math.Max(100, Math.Min(ds, GuardDayStopShare * cushion)) : DayStop;
@@ -381,11 +402,23 @@ namespace NinjaTrader.NinjaScript.Strategies
         {
             newsSkip = false;
             if (!NewsDays || double.IsNaN(newsSpike))
+            {
+                ScaleDayStop();
                 return;
+            }
             if (newsSpike >= NewsSkipFrom && newsSpike < NewsSkipTo)
                 newsSkip = true;
             else if (newsSpike >= NewsBigAt && FixedContracts == 0)
                 qty = Math.Min(qty + 1, capToday);
+            ScaleDayStop();
+        }
+
+        // docs 205: above 3 contracts (only with Step4At on and MaxContracts raised) the day stop grows with the day's
+        // size, DayStop x contracts / 3 ($800 / $1,000 / $1,200 at 4 / 5 / 6 with the $600 default); 3 or fewer: as before
+        void ScaleDayStop()
+        {
+            if (!guarded && DayStop > 0 && qty > 3)
+                dayStopToday = DayStop * qty / 3.0;
         }
 
         // docs 178: only a 5-minute MNQ chart; anything else (a 1-minute chart, gold, NQ at 10x the risk) trades nothing
@@ -912,8 +945,8 @@ namespace NinjaTrader.NinjaScript.Strategies
         public double GapMaxBar { get; set; }
 
         [NinjaScriptProperty]
-        [Range(1, 3)]
-        [Display(Name = "Most contracts", Order = 1, GroupName = "3. Size")]
+        [Range(1, 6)]
+        [Display(Name = "Most contracts (3 shipped; 4-6 only with the 4 / 5 / 6 steps below, docs 205)", Order = 1, GroupName = "3. Size")]
         public int MaxContracts { get; set; }
 
         [NinjaScriptProperty]
@@ -935,6 +968,21 @@ namespace NinjaTrader.NinjaScript.Strategies
         [Range(0, 100000)]
         [Display(Name = "3 contracts from this profit $", Order = 3, GroupName = "3. Size")]
         public double Step3At { get; set; }
+
+        [NinjaScriptProperty]
+        [Range(0, 1000000)]
+        [Display(Name = "4 contracts from this profit $ (0 = off; tested: 6000, Most contracts 4+)", Order = 8, GroupName = "3. Size")]
+        public double Step4At { get; set; }
+
+        [NinjaScriptProperty]
+        [Range(0, 1000000)]
+        [Display(Name = "5 contracts from this profit $ (0 = off; tested: 8500, Most contracts 5+)", Order = 9, GroupName = "3. Size")]
+        public double Step5At { get; set; }
+
+        [NinjaScriptProperty]
+        [Range(0, 1000000)]
+        [Display(Name = "6 contracts from this profit $ (0 = off; tested: 11000, Most contracts 6)", Order = 10, GroupName = "3. Size")]
+        public double Step6At { get; set; }
 
         [NinjaScriptProperty]
         [Range(0, 20)]

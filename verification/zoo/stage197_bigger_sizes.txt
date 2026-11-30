@@ -1,0 +1,41 @@
+docs 205: contracts above 3 once the cushion is large (never tested; the user keeps 3 unless they change it).
+Fixed before running: the shipped strategy (FOMC days off, news rule, the strong-break extra contract), fresh 50K
+starts every month, 12 months, the $2,000 trailing floor (locks at $50,000); size schedules S0 shipped 1/2/3 at
++$0/+$2,000/+$3,500; S1 adds 4 at +$6,000; S2 also 5 at +$8,500; S3 also 6 at +$11,000; the day stop $600 fixed or
+$200 x the schedule's top size ($800 / $1,000 / $1,200; fixed per schedule). Pooled dev + unseen starts; adopted (as an option for the user) only with no start lost.
+S0 shipped  day stop $600         : 104 starts, lost 0, median $17,899, p25 $12,810, p10 $4,097, worst $1,437 | dev median $14,090 lost 0 | unseen_nq median $19,067 lost 0
+S0 shipped  day stop 200 x top size: 104 starts, lost 0, median $17,899, p25 $12,810, p10 $4,097, worst $1,437 | dev median $14,090 lost 0 | unseen_nq median $19,067 lost 0
+S1 4@6k     day stop $600         : 104 starts, lost 0, median $21,023, p25 $13,448, p10 $4,051, worst $1,437 | dev median $14,856 lost 0 | unseen_nq median $22,186 lost 0
+S1 4@6k     day stop 200 x top size: 104 starts, lost 0, median $21,232, p25 $14,332, p10 $4,596, worst $1,437 | dev median $16,722 lost 0 | unseen_nq median $22,511 lost 0
+S2 5@8.5k   day stop $600         : 104 starts, lost 0, median $22,206, p25 $13,901, p10 $4,051, worst $1,437 | dev median $16,457 lost 0 | unseen_nq median $23,965 lost 0
+S2 5@8.5k   day stop 200 x top size: 104 starts, lost 0, median $23,798, p25 $14,320, p10 $4,596, worst $1,437 | dev median $17,544 lost 0 | unseen_nq median $24,989 lost 0
+S3 6@11k    day stop $600         : 104 starts, lost 0, median $22,918, p25 $14,266, p10 $4,051, worst $1,437 | dev median $17,419 lost 0 | unseen_nq median $24,353 lost 0
+S3 6@11k    day stop 200 x top size: 104 starts, lost 0, median $26,289, p25 $14,401, p10 $4,596, worst $1,437 | dev median $18,108 lost 0 | unseen_nq median $28,989 lost 0
+
+safety check, fixed before running: across all starts, the smallest cushion (balance above the trailing floor) at
+the end of any day traded at 4+ contracts, and how many such days; S3 (6 at +$11,000), the day stop $1,200.
+  S1 dev: 1565 days at 4+ contracts over 49 starts; smallest cushion then $5,092
+  S1 unseen_nq: 2434 days at 4+ contracts over 55 starts; smallest cushion then $5,166
+  S3 dev: 1557 days at 4+ contracts over 49 starts; smallest cushion then $4,299
+  S3 unseen_nq: 2397 days at 4+ contracts over 55 starts; smallest cushion then $5,020
+
+the version to build, fixed before running: the day stop $600 x max(1, the day's contracts / 3) ($600 to 3, $800 /
+$1,000 / $1,200 at 4 / 5 / 6); the steps as above; pooled dev + unseen.
+  S0 shipped : 104 starts, lost 0, median $17,899, p25 $12,810, p10 $4,097, worst $1,437 | dev median $14,090 | unseen_nq median $19,067
+  S1 4@6k    : 104 starts, lost 0, median $21,386, p25 $14,288, p10 $4,051, worst $1,437 | dev median $16,306 | unseen_nq median $22,468
+  S2 5@8.5k  : 104 starts, lost 0, median $23,554, p25 $14,533, p10 $4,051, worst $1,437 | dev median $17,544 | unseen_nq median $24,849
+  S3 6@11k   : 104 starts, lost 0, median $25,507, p25 $14,698, p10 $4,051, worst $1,437 | dev median $18,108 | unseen_nq median $26,495
+
+as the bot would run it (fixed before running): the big-news day's extra contract up to the schedule's top (the
+research's news rule capped it at 3); the day stop $600 x max(1, contracts / 3).
+  S0 shipped : 104 starts, lost 0, median $17,899, p25 $12,810, p10 $4,097, worst $1,437 | dev median $14,090 | unseen_nq median $19,067
+  S1 4@6k    : 104 starts, lost 0, median $21,708, p25 $14,950, p10 $4,047, worst $1,437 | dev median $16,232 | unseen_nq median $22,592
+  S2 5@8.5k  : 104 starts, lost 0, median $24,679, p25 $16,167, p10 $4,047, worst $1,437 | dev median $17,857 | unseen_nq median $25,805
+  S3 6@11k   : 104 starts, lost 0, median $27,041, p25 $17,397, p10 $4,047, worst $1,437 | dev median $19,165 | unseen_nq median $28,286
+
+the consolidated script, as the bot runs it (research/zoo/bigger_sizes.py; the smallest cushion counts every day at 4+
+contracts, big-news days at the 3-contract level included):
+S0 shipped : 104 starts, lost 0, median $17,899, p25 $12,810, p10 $4,097, worst $1,437 | dev median $14,090 | unseen_nq median $19,067
+S1 4@6k    : 104 starts, lost 0, median $21,708, p25 $14,950, p10 $4,047, worst $1,437 | dev median $16,232 | unseen_nq median $22,592 | 4817 days at 4+ contracts, smallest cushion then $2,664
+S2 5@8.5k  : 104 starts, lost 0, median $24,679, p25 $16,167, p10 $4,047, worst $1,437 | dev median $17,857 | unseen_nq median $25,805 | 4792 days at 4+ contracts, smallest cushion then $2,664
+S3 6@11k   : 104 starts, lost 0, median $27,041, p25 $17,397, p10 $4,047, worst $1,437 | dev median $19,165 | unseen_nq median $28,286 | 4778 days at 4+ contracts, smallest cushion then $2,664

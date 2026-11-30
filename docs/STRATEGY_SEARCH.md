@@ -1385,6 +1385,36 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    trader" skill pack for Claude) is for US stocks with no futures rules to test; its "replay the session 10,000 times"
    is what the fresh-start account runs here already do. Nothing changes.
 
+204. **The lead pair on hourly bars and other index pairs: the hourly test cannot see it** (2026-11-30, a research
+   round; `research/zoo/index_pairs_hourly.py`, `verification/zoo/stage196_index_pairs.txt`). Yahoo's hourly bars (Jul
+   2024 - Nov 2026, after the ES set ends) for NQ / ES / YM / RTY, rules fixed before running (the lead from the 10:00
+   close, hourly checks 11:00-14:00, out 16:00): NQ-ES follow PF 0.84 / 0.71 (k 1.5 / 2.0), every other pair 0.49-0.91.
+   But the same hourly rules on the 2020-24 5-minute data, where docs 201's rules make PF 1.34 / 1.83, also lose (0.82 /
+   0.77): the edge is in the lead from the 09:30 open, which hourly bars cannot measure, so this neither confirms nor
+   refutes 201. On the last 60 days of 5-minute bars the other pairs lose (NQ-YM 0.77-0.90, NQ-RTY 0.87-0.93, ES-RTY
+   0.65-0.71, YM-RTY ~0.7); only NQ-ES k 1.5 is above 1 (1.51). 201 still waits on MES history.
+
+205. **4 / 5 / 6 contracts once the cushion is large: +51% median, no start lost; shipped as an option, OFF**
+   (2026-11-30, the user: "more profitable"; `research/zoo/bigger_sizes.py`, `verification/zoo/stage197_bigger_sizes.txt`,
+   `MnqCleanBand.cs` Step4At / Step5At / Step6At, `tests/test_ninjatrader_clean.py::test_clean_band_bigger_sizes_optional`).
+   Never tested before (the user keeps 3 contracts). The $2,000 trailing floor locks at $50,000 once the account is
+   $2,000 up; after that every dollar of profit is cushion. Fixed before running: the shipped strategy and account rules
+   with 4 contracts from +$6,000, 5 from +$8,500, 6 from +$11,000; as the bot runs it, the strong-break and big-news
+   contract up to that top and, above 3 contracts, the day stop $600 x contracts / 3 ($800 / $1,000 / $1,200). Pooled
+   104 fresh 50K starts, 12 months:
+   | schedule | lost | median | 25th pct | 10th pct | worst |
+   |---|---|---|---|---|---|
+   | shipped 1 / 2 / 3 | 0 | $17,899 | $12,810 | $4,097 | $1,437 |
+   | + 4 from +$6,000 | 0 | $21,708 | $14,950 | $4,047 | $1,437 |
+   | + 5 from +$8,500 | 0 | $24,679 | $16,167 | $4,047 | $1,437 |
+   | + 6 from +$11,000 | 0 | $27,041 | $17,397 | $4,047 | $1,437 |
+   Both periods gain (dev median $14,090 to $19,165, unseen $19,067 to $28,286). The smallest cushion at the end of any
+   day at 4+ contracts: $2,664 (a big-news day at the 3-contract level; with a flat $1,200 day stop and the research's
+   news cap at 3 it was $4,299). The sizes step back down by themselves when profit falls under a step. In the bot:
+   Step4At / Step5At / Step6At, all 0 (off) by default; "Most contracts" now allows up to 6, and above 3 only as far as
+   the steps are on (raising it alone never trades more than 3); NinjaTrader matches the reference trade for trade and
+   contract for contract at 4, 5 and 6. Pine stays at 3. Check the account's own position limit before turning it on.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

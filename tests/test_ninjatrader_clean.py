@@ -131,8 +131,9 @@ def py_trades(days: list, idx: list, day_stop: float = 0.0, steps=None, gap_from
         legs += S.noise(days, i, 0.25, stop_slip=1, nt=True, **{**cfg, "min_stretch": 1.5 if guard.strong else 0.0})
         if fomc and days[i]["d"] in (FOMC_DAYS if fomc_days is None else fomc_days):  # docs 180: no trades
             legs = []
+        dse = ds * max(1.0, q / 3.0) if ds and cap > 3 and q > 3 else ds  # docs 205: above 3 contracts, x contracts / 3
         for n_, (side, eb, epx, xpx, _why, *_) in enumerate(legs):
-            if ds and day <= -ds:
+            if dse and day <= -dse:
                 break
             qq = q  # a band entry StretchAddAt sigmas past the band: one more contract, at most MaxContracts
             if n_ >= ng and add_at and S.band_stretch(days, i, side, eb, cfg["k"], cfg.get("sig_min", 0)) >= add_at:
@@ -281,6 +282,30 @@ def test_clean_band_defaults_with_account_rules(sim, tmp_path):  # noqa: F811
     assert set(_qty(sim, path, StartProfit=10**5)) == {"3"}  # never more than MaxContracts
     assert _qty(sim, path, StartProfit=0)[0] == "1"  # a fresh account starts at 1
     assert set(_qty(sim, path, StartProfit=10**5, MaxContracts=1)) == {"1"}
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_clean_band_bigger_sizes_optional(sim, tmp_path):  # noqa: F811
+    """Docs 205: the optional 4 / 5 / 6 contract steps (off by default) with MaxContracts 6 and the day stop scaled x
+    contracts / 3 above 3. NinjaTrader matches the reference trade for trade and contract for contract from +$6,000 /
+    +$8,500 / +$11,000 (4 / 5 / 6 contracts); the defaults never go past 3."""
+    days = fixture_days()
+    path = tmp_path / "bars.csv"
+    idx = write_bars(days, path)
+    steps = ((0, 1), (2000, 2), (3500, 3), (6000, 4), (8500, 5), (11000, 6))
+    for start, top in ((6000, 4), (8500, 5), (11000, 6)):
+        props = dict(StartProfit=start, MaxContracts=6, Step4At=6000, Step5At=8500, Step6At=11000)
+        nt = run_nt(sim, path, **props)
+        ref = py_trades(days, idx, day_stop=600.0, steps=steps, start=float(start), max_q=6)
+        got = [(int(t[0]), int(t[1]), round(float(t[2]), 6), round(float(t[4]), 6)) for t in nt]
+        qty = [int(x) for x in _qty(sim, path, **props)]
+        assert len(ref) > 20 and got == [(s, b, e, x) for s, b, e, x, _q in ref], start
+        assert qty == [q for *_, q in ref], start
+        assert top in qty, start  # that step trades in the window
+    assert set(_qty(sim, path, StartProfit=10**5)) == {"3"}  # defaults: never more than 3
+    assert set(_qty(sim, path, StartProfit=10**5, MaxContracts=6)) == {"3"}  # steps off: 3 even with MaxContracts 6
+    assert set(_qty(sim, path, StartProfit=10**5, MaxContracts=6, Step4At=6000)) == {"4"}  # 5 / 6 off: 4 at most
+    assert set(_qty(sim, path, StartProfit=10**5, MaxContracts=4, Step4At=6000, Step5At=8500, Step6At=11000)) == {"4"}
 
 
 def _qty(sim, path, **props):  # noqa: F811
