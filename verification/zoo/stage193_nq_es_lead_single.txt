@@ -1,0 +1,25 @@
+docs 201 follow-up, fixed before running: the same signal (NQ's lead over ES past k sigma at the 30-minute checks,
+10:00-14:00) traded with MNQ alone, long when NQ leads, short when it lags; out 15:55; no stop / a 100-point stop;
+$0.62 a side, 1 tick a side. Passes only with PF > 1 in both halves AND above the pair's.
+  k 1.0 stop none: 328 trades PF 1.18 (halves 1.21 / 1.16) $12,100, worst $-2,437 | the pair PF 1.12 $3,063
+  k 1.0 stop 100: 328 trades PF 1.26 (halves 1.60 / 1.12) $10,899, worst $-202 | the pair PF 1.12 $3,063
+  k 1.5 stop none: 215 trades PF 1.49 (halves 1.45 / 1.51) $18,164, worst $-2,700 | the pair PF 1.34 $4,961
+  k 1.5 stop 100: 215 trades PF 1.30 (halves 1.66 / 1.13) $7,889, worst $-202 | the pair PF 1.34 $4,961
+  k 2.0 stop none: 132 trades PF 2.02 (halves 2.30 / 1.84) $19,044, worst $-1,632 | the pair PF 1.83 $5,730
+  k 2.0 stop 100: 132 trades PF 1.37 (halves 1.86 / 1.13) $5,766, worst $-202 | the pair PF 1.83 $5,730
+
+account check, fixed before running: 4,000 synthetic 12-month accounts (250 sessions drawn in 5-day blocks from the
+458 paired sessions), $2,000 trailing floor, the shipped steps 1 / 2 / 3 contracts from +$0 / +$2,000 / +$3,500 on
+each day's 1-contract P/L (an approximation: no intraday floor, no day stop, no extra contract); the MNQ-alone lead
+trade with the 100-point stop added on the same sizes. Passes only if the breach rate is not higher and the median up.
+  shipped alone: breach 2.4%, median $16,902, p10 $5,274
+  + MNQ lead trade k 1.0: breach 49.3%, median $3,679, p10 $-1,609; daily corr with shipped 0.30
+  + MNQ lead trade k 1.5: breach 37.8%, median $19,606, p10 $-1,479; daily corr with shipped 0.32
+  + MNQ lead trade k 2.0: breach 21.8%, median $22,367, p10 $-572; daily corr with shipped 0.25
+458 paired sessions), $2,000 trailing floor, the shipped steps 1 / 2 / 3 contracts from +$0 / +$2,000 / +$3,500 on
+  shipped alone: breach 2.4%, median $16,902, p10 $5,274
+  the pair (docs 201, follow, no stop, 1 MNQ-notional on the same sizes), for comparison:
+  + pair k 1.5: breach 15.0%, median $23,091, p10 $-214
+  + pair k 1.5 at half size: breach 5.5%, median $20,550, p10 $5,069
+  + pair k 2.0: breach 4.2%, median $25,637, p10 $9,747
+  + pair k 2.0 at half size: breach 2.5%, median $21,409, p10 $8,763

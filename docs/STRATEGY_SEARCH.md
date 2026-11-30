@@ -1346,6 +1346,14 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    1.5 / 1.75 x checks every 15 / 30 / 60 minutes: **PF > 1 in both halves in 9 of 9** (PF 1.20-1.65, +$3,711 to
    +$6,286); at k 1.5 / 30 minutes random sides on the same trades beat it 5.7% of 20,000 times and a bootstrap of its
    trades is below $0 in 5.7%. A plateau, not a spike, but the sample is still one 3.9-year stretch.
+   MNQ alone on the same signal (long when NQ leads, short when it lags; `stage193_nq_es_lead_single.txt`): without
+   a stop PF 1.18-2.02 but single trades of -$1,632 to -$2,700 on 1 MNQ (more than the $2,000 floor); with a 100-point
+   stop PF 1.26-1.37, both halves above 1. Account check fixed before running (4,000 synthetic 12-month accounts drawn in
+   5-day blocks from the 458 paired sessions, the shipped 1 / 2 / 3 steps on each day's P/L; an approximation with no
+   intraday floor or day stop, so shipped alone shows a 2.4% breach where the real test shows 0): **MNQ alone fails
+   badly** (breach 21.8-49.3%, daily correlation 0.25-0.32 with the shipped strategy: it is more of the same direction).
+   The pair: k 1.5 at full size 15.0%; **k 2.0 at full size 4.2% (median $16,902 to $25,637), at half size 2.5% (median
+   $21,409, p10 $5,274 to $8,763)**: the one shape worth the real account test once there is more MES history.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
