@@ -1357,6 +1357,9 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    The real account test is ready for the MES export (`research/zoo/nq_es_pair_account.py MES_*.txt`, pre-registered
    in its docstring: no more starts lost, median up, 10th percentile not lower, the pair PF > 1 in each half); a dry run
    on the ES set in NinjaTrader's format reproduces the numbers above. It needs real (unadjusted) MES prices.
+   Forward paper-trading from 2026-11-30 with the rules frozen (`research/zoo/pair_paper.py <store dir>`: Yahoo
+   NQ=F / ES=F 5-minute bars stored day by day outside the repo, every paper trade since Nov 30 listed), so a true
+   out-of-sample record builds while the MES history is pending.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
