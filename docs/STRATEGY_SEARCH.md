@@ -1431,6 +1431,10 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    9,000), later (+$8,000 / 11,000 / 14,000) and much earlier (+$4,000 / 5,000 / 6,000): 0 of 104 lost in all, medians
    $28,537 / $25,508 / $28,966 against the chosen $27,041, p10 $4,023-4,047. Not a knife edge; the chosen levels stay
    (the middle, with a cushion of at least 2x the 6-contract day stop before each step).
+   What the bad stretches look like with it on (all 104 starts, `stage197_bigger_sizes.txt`): worst day -$2,214
+   (shipped -$1,107; the day stop counts closed trades, so the last one can overshoot it), worst 5 days -$5,052
+   (-$2,526), worst 20 days -$7,695 (-$3,766), deepest fall from a high -$9,579 (-$4,790): about twice as large, from
+   a cushion that is by then $11,000+; none reaches the floor because the size steps back down as the profit falls.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 

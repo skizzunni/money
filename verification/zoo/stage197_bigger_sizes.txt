@@ -46,3 +46,8 @@ start on either side of the chosen +$6,000 / +$8,500 / +$11,000.
   chosen 4@6k 5@8.5k 6@11k    : lost 0 of 104, median $27,041, p25 $17,397, p10 $4,047, worst $1,437
   later 4@8k 5@11k 6@14k      : lost 0 of 104, median $25,508, p25 $16,009, p10 $4,047, worst $1,437
   much earlier 4@4k 5@5k 6@6k : lost 0 of 104, median $28,966, p25 $19,185, p10 $4,023, worst $1,437
+
+what bad stretches look like with the option on (6 at +$11k; all 104 starts): worst day, worst 5 days and worst
+20 days in $ at the sizes taken, and the deepest fall from a high (all days of all starts):
+  shipped 1/2/3 : worst day $-1,107, worst 5 days $-2,526, worst 20 days $-3,766, deepest fall from a high $4,790
+  option 6@11k  : worst day $-2,214, worst 5 days $-5,052, worst 20 days $-7,695, deepest fall from a high $9,579
