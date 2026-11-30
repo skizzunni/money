@@ -1,0 +1,80 @@
+Baseline (shipped legs, no trades on FOMC days), band trades:
+  dev: band 865 (42%, PF 1.56, $17,906) | gap 264 (PF 2.09, $8,830)
+  unseen_nq: band 1067 (48%, PF 1.66, $32,118) | gap 298 (PF 1.74, $8,774)
+  unseen_es: band 299 (24%, PF 1.29, $1,560) | gap 88 (PF 0.71, $-448)
+  live: band 49 (57%, PF 5.49, $5,591) | gap 17 (PF 1.51, $393)
+
+The filter (trained on dev 2015-19 only):
+  chosen classifier {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 100, 'min_samples_leaf': 30} (dev CV AUC 0.693); regressor {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 100, 'min_samples_leaf': 30} (dev CV Spearman 0.044)
+
+== classifier, skip the bottom 10% (dev cutoff) == gate: fail
+  dev        band  865 ->  778  PF 1.56 -> 1.62  net $17,906 -> $18,939 | starts 49: lost 0 -> 0, median $14,090 -> $14,390
+  unseen_nq  band 1067 ->  978  PF 1.66 -> 1.65  net $32,118 -> $30,824 | 20-22 PF 1.67->1.65 $19,719->$18,667 | 23-25 PF 1.65->1.65 $12,398->$12,157 | starts 55: lost 0 -> 0, median $19,067 -> $19,089
+  unseen_es  band  299 ->  269  PF 1.29 -> 1.35  net $1,560 -> $1,775
+  live       band   49 ->   47  PF 5.49 -> 5.12  net $5,591 -> $5,101
+
+== classifier, skip the bottom 20% (dev cutoff) == gate: fail
+  dev        band  865 ->  692  PF 1.56 -> 1.74  net $17,906 -> $20,711 | starts 49: lost 0 -> 0, median $14,090 -> $14,944
+  unseen_nq  band 1067 ->  891  PF 1.66 -> 1.66  net $32,118 -> $29,886 | 20-22 PF 1.67->1.67 $19,719->$18,200 | 23-25 PF 1.65->1.65 $12,398->$11,686 | starts 55: lost 0 -> 0, median $19,067 -> $18,351
+  unseen_es  band  299 ->  244  PF 1.29 -> 1.31  net $1,560 -> $1,489
+  live       band   49 ->   43  PF 5.49 -> 5.46  net $5,591 -> $5,176
+
+== classifier, skip the bottom 30% (dev cutoff) == gate: fail
+  dev        band  865 ->  605  PF 1.56 -> 1.95  net $17,906 -> $23,118 | starts 49: lost 0 -> 0, median $14,090 -> $16,972
+  unseen_nq  band 1067 ->  782  PF 1.66 -> 1.71  net $32,118 -> $29,302 | 20-22 PF 1.67->1.75 $19,719->$18,593 | 23-25 PF 1.65->1.65 $12,398->$10,709 | starts 55: lost 0 -> 0, median $19,067 -> $17,158
+  unseen_es  band  299 ->  204  PF 1.29 -> 1.27  net $1,560 -> $1,175
+  live       band   49 ->   39  PF 5.49 -> 4.91  net $5,591 -> $4,491
+
+== regressor, skip the bottom 10% (dev cutoff) == gate: fail
+  dev        band  865 ->  778  PF 1.56 -> 1.94  net $17,906 -> $24,008 | starts 49: lost 0 -> 0, median $14,090 -> $17,387
+  unseen_nq  band 1067 ->  967  PF 1.66 -> 1.65  net $32,118 -> $29,042 | 20-22 PF 1.67->1.66 $19,719->$17,736 | 23-25 PF 1.65->1.64 $12,398->$11,306 | starts 55: lost 0 -> 3, median $19,067 -> $16,667
+  unseen_es  band  299 ->  279  PF 1.29 -> 1.48  net $1,560 -> $2,200
+  live       band   49 ->   44  PF 5.49 -> 5.13  net $5,591 -> $4,699
+
+== regressor, skip the bottom 20% (dev cutoff) == gate: fail
+  dev        band  865 ->  692  PF 1.56 -> 2.23  net $17,906 -> $27,077 | starts 49: lost 0 -> 0, median $14,090 -> $18,702
+  unseen_nq  band 1067 ->  872  PF 1.66 -> 1.70  net $32,118 -> $28,648 | 20-22 PF 1.67->1.74 $19,719->$18,071 | 23-25 PF 1.65->1.65 $12,398->$10,577 | starts 55: lost 0 -> 3, median $19,067 -> $16,092
+  unseen_es  band  299 ->  261  PF 1.29 -> 1.40  net $1,560 -> $1,720
+  live       band   49 ->   36  PF 5.49 -> 6.00  net $5,591 -> $4,697
+
+== regressor, skip the bottom 30% (dev cutoff) == gate: fail
+  dev        band  865 ->  605  PF 1.56 -> 2.63  net $17,906 -> $30,127 | starts 49: lost 0 -> 0, median $14,090 -> $20,090
+  unseen_nq  band 1067 ->  797  PF 1.66 -> 1.75  net $32,118 -> $27,798 | 20-22 PF 1.67->1.77 $19,719->$17,112 | 23-25 PF 1.65->1.72 $12,398->$10,686 | starts 55: lost 0 -> 0, median $19,067 -> $15,573
+  unseen_es  band  299 ->  234  PF 1.29 -> 1.43  net $1,560 -> $1,717
+  live       band   49 ->   28  PF 5.49 -> 5.75  net $5,591 -> $3,918
+
+Classifier AUC on unseen NQ: 0.659; on live: 0.673
+Permutation importance on unseen NQ (AUC drop, mean of 10):
+  stretch    +0.1296
+  move       +0.0041
+  ib_range   +0.0036
+  pd_range   +0.0030
+  minute     +0.0028
+  gap_usd    +0.0015
+  n_in_day   +0.0011
+  bar_range  +0.0009
+  bar_vol    +0.0006
+  sig_ratio  +0.0003
+  had_gap    +0.0000
+  weekday    -0.0002
+  side       -0.0005
+  gap        -0.0011
+  day_pl     -0.0011
+  pd_ret     -0.0024
+
+Control: the same pipeline with dev's labels shuffled (5 seeds), skip the bottom 20%:
+  chosen classifier logit (dev CV AUC 0.529); regressor {'max_depth': 2, 'learning_rate': 0.05, 'max_iter': 100, 'min_samples_leaf': 30} (dev CV Spearman 0.012)
+  seed 0 classifier: unseen NQ net $32,118 -> $20,441 (PF 1.66 -> 1.54); live $5,591 -> $5,146 (PF 5.49 -> 5.58); gate fail
+  seed 0 regressor: unseen NQ net $32,118 -> $25,721 (PF 1.66 -> 1.64); live $5,591 -> $3,715 (PF 5.49 -> 4.54); gate fail
+  chosen classifier {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 300, 'min_samples_leaf': 30} (dev CV AUC 0.510); regressor {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 300, 'min_samples_leaf': 60} (dev CV Spearman 0.080)
+  seed 1 classifier: unseen NQ net $32,118 -> $29,716 (PF 1.66 -> 1.71); live $5,591 -> $4,297 (PF 5.49 -> 4.67); gate fail
+  seed 1 regressor: unseen NQ net $32,118 -> $20,533 (PF 1.66 -> 1.51); live $5,591 -> $4,290 (PF 5.49 -> 6.09); gate fail
+  chosen classifier {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 100, 'min_samples_leaf': 60} (dev CV AUC 0.526); regressor {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 300, 'min_samples_leaf': 30} (dev CV Spearman 0.075)
+  seed 2 classifier: unseen NQ net $32,118 -> $24,055 (PF 1.66 -> 1.65); live $5,591 -> $5,543 (PF 5.49 -> 6.09); gate fail
+  seed 2 regressor: unseen NQ net $32,118 -> $24,258 (PF 1.66 -> 1.63); live $5,591 -> $5,691 (PF 5.49 -> 5.97); gate fail
+  chosen classifier {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 300, 'min_samples_leaf': 30} (dev CV AUC 0.510); regressor {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 300, 'min_samples_leaf': 30} (dev CV Spearman 0.063)
+  seed 3 classifier: unseen NQ net $32,118 -> $31,165 (PF 1.66 -> 1.81); live $5,591 -> $4,706 (PF 5.49 -> 5.17); gate fail
+  seed 3 regressor: unseen NQ net $32,118 -> $27,419 (PF 1.66 -> 1.68); live $5,591 -> $4,328 (PF 5.49 -> 4.48); gate fail
+  chosen classifier {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 300, 'min_samples_leaf': 60} (dev CV AUC 0.504); regressor {'max_depth': 3, 'learning_rate': 0.05, 'max_iter': 300, 'min_samples_leaf': 60} (dev CV Spearman -0.021)
+  seed 4 classifier: unseen NQ net $32,118 -> $26,043 (PF 1.66 -> 1.62); live $5,591 -> $4,868 (PF 5.49 -> 6.02); gate fail
+  seed 4 regressor: unseen NQ net $32,118 -> $25,951 (PF 1.66 -> 1.64); live $5,591 -> $5,418 (PF 5.49 -> 6.90); gate fail
