@@ -1268,6 +1268,21 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    0.29 (0.33 on days both traded), the worst day together -$703 against MNQ's -$734. The ES set's gaps (about 124
    sessions a year) leave no 12-month window for the account simulation. Not used; MNQ's edge is much the larger.
 
+196. **A machine-learning filter on the band trades (meta-labeling): rejected** (2026-11-30, a new idea for the user;
+   `research/zoo/meta_filter.py`, `verification/zoo/stage186_meta_filter.txt`, features in
+   `stage186_meta_filter_features.csv`). Never tried here before. Per band trade, features known at entry (minute, side,
+   stretch past the band in sigma, sigma against its 60-day median, the open gap, the move to entry, yesterday's return
+   and range, the entry bar's range and volume, weekday, the trade's number in the day, the gap trade so far, the
+   09:30-10:00 range); gradient-boosted trees or a logistic baseline, trained on 2015-19 only with time-ordered folds;
+   skip the bottom 10 / 20 / 30% of scores (cutoff set on dev); frozen, then unseen NQ, ES and live. The baseline
+   reproduces "The result" (865 / 1,067 / 299 / 49 band trades, PF 1.56 / 1.66 / 1.29 / 5.49). Gate fixed before
+   running: net and PF up on unseen NQ and live and in both halves of 2020-25, and the account no worse. **All six
+   versions fail**: dev improves a lot (in-sample), but unseen NQ net falls in every one ($27.8k-$30.8k against
+   $32.1k) and live net in all six. The win / loss classifier ranks trades out of sample (AUC 0.66 unseen, 0.67 live)
+   almost entirely through the stretch past the band, which the shipped extra contract on strong breaks already uses;
+   the $ model is no better than the same pipeline on shuffled labels (rank correlation 0.044 against -0.02 to 0.08),
+   and the regressor at 20% loses 3 unseen starts (0 shipped). Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
