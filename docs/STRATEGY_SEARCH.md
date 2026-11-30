@@ -1427,6 +1427,10 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    fixed before running; gold first in the day, the scaled day stop across both): gold kept at 3 (as built) 0 of 104
    lost, median $18,736 (shipped with gold) to $27,910 at 6 contracts, p25 $13,146 to $17,208, p10 and worst unchanged
    ($4,275 / $1,420); gold scaled to 6 as well adds only +$527 at the median, so gold's strategy stays at 3.
+   Plateau (fixed before running, `stage197_bigger_sizes.txt`): the steps earlier (4 / 5 / 6 at +$5,000 / 7,000 /
+   9,000), later (+$8,000 / 11,000 / 14,000) and much earlier (+$4,000 / 5,000 / 6,000): 0 of 104 lost in all, medians
+   $28,537 / $25,508 / $28,966 against the chosen $27,041, p10 $4,023-4,047. Not a knife edge; the chosen levels stay
+   (the middle, with a cushion of at least 2x the 6-contract day stop before each step).
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 

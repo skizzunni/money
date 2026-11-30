@@ -39,3 +39,10 @@ S0 shipped : 104 starts, lost 0, median $17,899, p25 $12,810, p10 $4,097, worst 
 S1 4@6k    : 104 starts, lost 0, median $21,708, p25 $14,950, p10 $4,047, worst $1,437 | dev median $16,232 | unseen_nq median $22,592 | 4817 days at 4+ contracts, smallest cushion then $2,664
 S2 5@8.5k  : 104 starts, lost 0, median $24,679, p25 $16,167, p10 $4,047, worst $1,437 | dev median $17,857 | unseen_nq median $25,805 | 4792 days at 4+ contracts, smallest cushion then $2,664
 S3 6@11k   : 104 starts, lost 0, median $27,041, p25 $17,397, p10 $4,047, worst $1,437 | dev median $19,165 | unseen_nq median $28,286 | 4778 days at 4+ contracts, smallest cushion then $2,664
+
+plateau check (fixed before running): the same rules with the steps earlier or later; a robust option shows no lost
+start on either side of the chosen +$6,000 / +$8,500 / +$11,000.
+  earlier 4@5k 5@7k 6@9k      : lost 0 of 104, median $28,537, p25 $17,242, p10 $4,047, worst $1,437
+  chosen 4@6k 5@8.5k 6@11k    : lost 0 of 104, median $27,041, p25 $17,397, p10 $4,047, worst $1,437
+  later 4@8k 5@11k 6@14k      : lost 0 of 104, median $25,508, p25 $16,009, p10 $4,047, worst $1,437
+  much earlier 4@4k 5@5k 6@6k : lost 0 of 104, median $28,966, p25 $19,185, p10 $4,023, worst $1,437
