@@ -1,0 +1,9 @@
+dev: 1289 London sessions, 2015-01-02 to 2019-12-31
+unseen_nq: 1411 London sessions, 2020-01-02 to 2025-06-30
+unseen_es: 473 London sessions, 2020-11-17 to 2024-07-19
+live: 86 London sessions, 2026-06-29 to 2026-11-16
+  k   out  dev_pf  dev_trades  dev_net  unseen_nq_pf  unseen_nq_trades  unseen_nq_net  unseen_es_pf  unseen_es_trades  unseen_es_net  live_pf  live_trades  live_net  passes
+1.0 09:25     1.1         719     1804          0.85               765          -4041          0.48               263          -1842     0.49           48      -665   False
+1.0 08:25     1.1         719     1749          0.78               765          -5938          0.40               263          -2052     0.36           48      -792   False
+0.8 09:25     1.1         828     2071          0.81               932          -6274          0.45               307          -2273     0.60           57      -570   False
+0.8 08:25     1.1         828     2014          0.73               932          -8844          0.38               307          -2534     0.60           57      -567   False

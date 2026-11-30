@@ -1296,6 +1296,15 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    **3 of 55 unseen starts are lost** (0 shipped) and the unseen 10th percentile falls from $13,418 to $7,609. Not
    used: it fails the account rule.
 
+198. **The shipped band on MNQ's London session: rejected** (2026-11-30, a new idea for the user;
+   `research/zoo/london_band.py`, `verification/zoo/stage190_london_band.txt`). Never tested before (35 ran the band on
+   other markets' main sessions; 176 / 177 used the overnight move and range only as filters). The 1-minute clock moved
+   6.5 hours so 03:00-09:30 New York runs the shipped band unchanged (band from the 03:00 open and the prior London
+   close, checks 03:30-07:30, $200 hard stop, break-even, target, trend), out at 09:25 or 08:25; it would add trades in
+   hours the bot sits out and is flat before New York opens. Grid fixed before running: k 1.0 / 0.8 x out 09:25 / 08:25.
+   Dev NQ PF 1.10 in all four (+$1,749 to +$2,071), but unseen NQ 0.73-0.85 (-$4,041 to -$8,844), ES 0.38-0.48 and live
+   MNQ 0.36-0.60 (48-57 trades, -$567 to -$792). The band's edge is New York's session. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
