@@ -1354,6 +1354,9 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    badly** (breach 21.8-49.3%, daily correlation 0.25-0.32 with the shipped strategy: it is more of the same direction).
    The pair: k 1.5 at full size 15.0%; **k 2.0 at full size 4.2% (median $16,902 to $25,637), at half size 2.5% (median
    $21,409, p10 $5,274 to $8,763)**: the one shape worth the real account test once there is more MES history.
+   The real account test is ready for the MES export (`research/zoo/nq_es_pair_account.py MES_*.txt`, pre-registered
+   in its docstring: no more starts lost, median up, 10th percentile not lower, the pair PF > 1 in each half); a dry run
+   on the ES set in NinjaTrader's format reproduces the numbers above. It needs real (unadjusted) MES prices.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
