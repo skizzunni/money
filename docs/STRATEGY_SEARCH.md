@@ -1249,6 +1249,16 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    better (0.98 / 0.79 / 0.65 / 0.36 to 15:00). Not used. (The same video maker's other two videos: Nasdaq's planned
    23-hour stock session changes stock hours, not CME futures, which the bots trade; nothing to change.)
 
+194. **The prior day's value area (market profile): rejected** (2026-11-30, the user: "need more ideas and more
+   innovations"; `research/zoo/value_area.py`, `verification/zoo/stage187_value_area.txt`). Never tested here before.
+   The prior session's volume profile from its 5-minute bars (bins of 0.02% of price), the point of control and the 70%
+   value area; one trade a day, the stop capped at 100 points ($200 on 1 MNQ), out at 15:55. Grid fixed before running,
+   30 variants: the 80% rule (open outside, 1 / 6 / 12 closes back inside, target the far edge or the POC, two stops,
+   until 14:00 / 15:00), fading a poke outside the value area on days that open inside, and acceptance (outside the
+   whole first hour, trade its way at 10:30). PF > 1 on dev NQ in 6, unseen NQ in 6, ES in 21, live MNQ in 9; **all
+   four in none**. Median PF dev / unseen / ES / live: 80% rule 0.81 / 0.85 / 1.40 / 0.74 (works on ES only); fade 1.12
+   / 0.70 / 0.71 / 0.16; acceptance 1.24 / 0.98 / 0.93 / 1.06 (2015-19 only). Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
