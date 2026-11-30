@@ -1305,6 +1305,16 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    Dev NQ PF 1.10 in all four (+$1,749 to +$2,071), but unseen NQ 0.73-0.85 (-$4,041 to -$8,844), ES 0.38-0.48 and live
    MNQ 0.36-0.60 (48-57 trades, -$567 to -$792). The band's edge is New York's session. Not used.
 
+199. **The prior week's and month's high / low: nothing to use** (2026-11-30, a new idea for the user;
+   `research/zoo/weekly_levels.py`, `verification/zoo/stage191_weekly_levels.txt`, `stage191_weekly_levels_account.txt`).
+   Never tested before. Band trades (FOMC days off) by whether the entry is past the prior calendar week's (month's)
+   high / low the trade's way. Rules fixed before running: skip a bucket only if PF < 1 on dev and unseen; one more
+   contract only if PF is above the set's on dev, unseen and live, then the account test against random trades. No
+   bucket is below 1 anywhere on NQ. Past the prior week: PF 1.67 / 1.71 / 27.2 live against 1.56 / 1.66 / 5.49 (ES
+   1.07 against 1.29); the month the other way on dev (1.22). One more contract there: medians +$1,082 dev and +$1,332
+   unseen, inside what the same rate (57%) of random band trades gives (dev $13,231-$15,840, unseen $19,071-$21,227),
+   and **1 of 55 unseen starts lost** (0 shipped). It is size, not the level. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

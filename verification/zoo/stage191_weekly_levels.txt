@@ -1,0 +1,4 @@
+dev: 865 band trades, PF 1.56 | week beyond: 491 PF 1.67 $11,974 | week inside: 374 PF 1.43 $5,932 | month beyond: 366 PF 1.22 $2,858 | month inside: 499 PF 1.79 $15,048
+unseen_nq: 1067 band trades, PF 1.66 | week beyond: 624 PF 1.71 $20,277 | week inside: 443 PF 1.59 $11,841 | month beyond: 488 PF 1.54 $12,153 | month inside: 579 PF 1.77 $19,965
+unseen_es: 299 band trades, PF 1.29 | week beyond: 178 PF 1.07 $224 | week inside: 121 PF 1.71 $1,336 | month beyond: 160 PF 1.08 $247 | month inside: 139 PF 1.59 $1,314
+live: 49 band trades, PF 5.49 | week beyond: 24 PF 27.19 $5,486 | week inside: 25 PF 1.10 $105 | month beyond: 29 PF 4.24 $2,496 | month inside: 20 PF 7.52 $3,096

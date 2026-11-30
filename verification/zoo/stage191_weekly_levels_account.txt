@@ -1,0 +1,8 @@
+docs 199 account test: one more contract on band trades beyond the prior week's high / low (the shipped
+strong-break extra contract kept; at most 3), against the same rate of random band trades (20 seeds)
+dev: shipped lost 0 of 49, median $14,090, p10 $2,514, worst $1,437
+   + beyond the prior week: lost 0, median $15,172, p10 $3,944, worst $2,225
+   + random trades at the same rate (57%): lost 0-2, median $14,922 (range $13,231 to $15,840), p10 median $2,749
+unseen_nq: shipped lost 0 of 55, median $19,067, p10 $13,418, worst $7,920
+   + beyond the prior week: lost 1, median $20,399, p10 $15,380, worst $-2,238
+   + random trades at the same rate (58%): lost 0-7, median $19,931 (range $19,071 to $21,227), p10 median $13,077
