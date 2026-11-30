@@ -1,0 +1,21 @@
+docs 201 recent check (Yahoo NQ=F / ES=F 5-minute, the last 60 days, fetched 2026-11-30): 48 paired sessions 2026-09-21 to 2026-11-25; tradeable after the 14-session warm-up: 34
+  follow k 1.0 stop none: 27 trades, PF 1.43, net $792, win 56%
+  follow k 1.0 stop 1s: 27 trades, PF 0.96, net $-78, win 44%
+  follow k 1.5 stop none: 22 trades, PF 1.51, net $632, win 59%
+  follow k 1.5 stop 1s: 22 trades, PF 1.22, net $283, win 50%
+  follow k 2.0 stop none: 14 trades, PF 0.96, net $-35, win 43%
+  follow k 2.0 stop 1s: 14 trades, PF 0.52, net $-499, win 29%
+  fade k 1.0 stop none: 27 trades, PF 0.74, net $-621, win 48%
+  fade k 1.0 stop 1s: 27 trades, PF 0.43, net $-1,437, win 33%
+  fade k 1.5 stop none: 22 trades, PF 0.54, net $-959, win 41%
+  fade k 1.5 stop 1s: 22 trades, PF 0.31, net $-1,466, win 32%
+  fade k 2.0 stop none: 14 trades, PF 0.80, net $-186, win 57%
+  fade k 2.0 stop 1s: 14 trades, PF 0.30, net $-704, win 50%
+
+docs 201 diagnostics on 2020-11 to 2024-07 (follow, k 1.5, no stop):
+  pair: 215 trades on 215 of 458 days; shipped traded 217; both 121
+  daily P/L correlation with the shipped strategy: all days 0.21, days both traded 0.26
+  shipped alone: $14,438, max drawdown $1,474; together: $19,398, max drawdown $2,244; pair alone drawdown $1,652
+  pair P/L vs the day's ES move (open to close): correlation -0.11
+  ES up days: 124 trades, PF 1.07, $632
+  ES down days: 91 trades, PF 1.80, $4,329

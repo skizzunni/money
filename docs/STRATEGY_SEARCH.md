@@ -1326,6 +1326,23 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    +$534, unseen **-$668** ($19,067 to $18,399) and the 10th percentile lower on both. About 9 trades a year with no
    edge since 2020. Not used.
 
+201. **NQ against ES intraday (relative value): the first real edge of the night, not used yet** (2026-11-30, a new
+   idea for the user; `research/zoo/nq_es_spread.py`, `verification/zoo/stage193_nq_es_spread.txt`,
+   `stage193_nq_es_spread_recent.txt`). Never tested before (187 used ES only to confirm band entries). The spread: NQ's
+   lead over ES since the 09:30 open; at the band's checks (10:00-14:00) past k x its 14-session average at that time,
+   one dollar-neutral pair a day (1 MNQ against 2 x NQ / (5 x ES) MES), out at 15:55; both legs' fees and a tick of
+   slippage a side. Grid fixed before running, 12 variants on the 458 sessions with both (2020-11 to 2024-07), halves
+   to / from 2022-10. **Fading the lead loses in all six** (PF 0.37-0.69); **following it wins in five of six, in both
+   halves, more the stronger the lead**: k 1.0 PF 1.12 (1.20 / 1.07), k 1.5 PF 1.34 (1.47 / 1.25, 215 trades,
+   +$4,961), k 2.0 PF 1.83 (2.13 / 1.66, 132 trades, +$5,730). The last 60 days (Yahoo NQ=F / ES=F 5-minute, Sep 21 -
+   Nov 25 2026, 34 sessions after the warm-up): follow k 1.0 PF 1.43 (27 trades), k 1.5 PF 1.51 (22, +$632), k 2.0 0.96
+   (14); fade 0.30-0.80 throughout. Not a disguised market bet: its P/L correlates -0.11 with ES's day (PF 1.80 on ES
+   down days, 1.07 up), 0.21 with the shipped strategy's day. Why not used yet: 3.9 years of paired data with no
+   12-month window for the account test (the ES set's gaps), no live MES, and beside the shipped strategy at 1 contract
+   each the drawdown rises from $1,474 to $2,244 for +$4,960 (profit per drawdown 9.8 to 8.6): weaker than the band, so
+   it would have to run small. Next: more MES 1-minute history (NinjaTrader's Historical Data export of MES covers years),
+   then the account test with the pair at 1 MNQ / 2 MES beside the shipped sizes.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
