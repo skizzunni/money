@@ -1375,6 +1375,16 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    0.85-0.95, live MNQ 0.25-0.78; at 10 points on NQ one range-stop loss (up to -$2,005 on 1 MNQ) wipes out about 100
    wins. A high win rate with small wins and big losses is how this loses. Nothing kept.
 
+203. **Order flow "absorption" from a short video: not testable on bars** (2026-11-30, from a video the user sent;
+   `research/zoo/absorption.py`, `verification/zoo/stage195_absorption.txt`). Real absorption needs bid / ask volume
+   (ticks with the aggressor side), which this repo does not have. The bar proxy, fixed before running (8 variants): a
+   5-minute bar at a new high / low of the day with volume at least 2-3x and range at most 0.6-0.8x its time-of-day
+   average, faded (stop past the bar, 1R / 2R). It almost never happens on 5-minute bars (0-12 trades in five years of
+   NQ: heavy volume comes with a big range), so nothing to judge; the few trades lose. A fair test would need tick
+   data with bid / ask (NinjaTrader's Tick Replay / Order Flow+ history). The same user's other video (a GitHub "day
+   trader" skill pack for Claude) is for US stocks with no futures rules to test; its "replay the session 10,000 times"
+   is what the fresh-start account runs here already do. Nothing changes.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
