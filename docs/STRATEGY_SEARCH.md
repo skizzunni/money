@@ -1342,6 +1342,10 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    each the drawdown rises from $1,474 to $2,244 for +$4,960 (profit per drawdown 9.8 to 8.6): weaker than the band, so
    it would have to run small. Next: more MES 1-minute history (NinjaTrader's Historical Data export of MES covers years),
    then the account test with the pair at 1 MNQ / 2 MES beside the shipped sizes.
+   Robustness (a research round, `stage193_nq_es_spread_robust.txt`, fixed before running): follow with k 1.25 /
+   1.5 / 1.75 x checks every 15 / 30 / 60 minutes: **PF > 1 in both halves in 9 of 9** (PF 1.20-1.65, +$3,711 to
+   +$6,286); at k 1.5 / 30 minutes random sides on the same trades beat it 5.7% of 20,000 times and a bootstrap of its
+   trades is below $0 in 5.7%. A plateau, not a spike, but the sample is still one 3.9-year stretch.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
