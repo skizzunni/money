@@ -1360,6 +1360,10 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    Forward paper-trading from 2026-11-30 with the rules frozen (`research/zoo/pair_paper.py <store dir>`: Yahoo
    NQ=F / ES=F 5-minute bars stored day by day outside the repo, every paper trade since Nov 30 listed), so a true
    out-of-sample record builds while the MES history is pending.
+   A caution (`stage193_nq_es_concentration.txt`): the profit leans on a few big days. k 1.5: without its best 5 trades
+   PF 1.12, without the best 10 PF 0.99; k 2.0: 1.45 and 1.19. By year (k 2.0) 2021 +$2,356, 2022 +$2,499, **2023
+   -$695**, 2024 +$1,570; 20 of 35 months up, worst month -$775, worst trade -$465. A fat-tailed edge: it waits for
+   the days one index runs away from the other, and needs the longer MES history before any money goes on it.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
