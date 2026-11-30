@@ -77,11 +77,11 @@ namespace NinjaTrader.NinjaScript.Strategies
                 BarsRequiredToTrade = 0;
                 K = 2.0;
                 Lookback = 14;
-                MnqQty = 1;
-                MesQty = 2;
+                MnqQty = 2;  // 2 MNQ / 3 MES: close to the same dollars at Nov 2026 prices (MNQ ~$54k, MES ~$34k a contract)
+                MesQty = 3;
                 MesInstrument = "MES 12-26";
                 SimOnly = true;
-                EmergencyStop = 600.0;
+                EmergencyStop = 1000.0;  // fired on 9 of 215 real 2020-24 pairs at $600 and 1 / 2 contracts, costing ~$1.2k gross
             }
             else if (State == State.Configure)
             {

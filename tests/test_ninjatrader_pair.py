@@ -76,6 +76,7 @@ def write(rows, path: Path) -> Path:
 
 def run_cs(pairsim, nq_rows, es_rows, tmp: Path, **props):
     a, b = write(nq_rows, tmp / "mnq.csv"), write(es_rows, tmp / "mes.csv")
+    props = {"MnqQty": 1, "MesQty": 2, **props}  # the tests' sizes (the strategy's defaults are 2 / 3, below)
     args = [f"{k}={v}" for k, v in props.items()]
     r = subprocess.run([DOTNET, str(pairsim), str(a), str(b), "5", *args], capture_output=True, text=True, env=ENV)
     assert r.returncode == 0, r.stderr[-3000:]
@@ -209,3 +210,11 @@ def test_one_leg_only(pairsim, tmp_path, leg, hook):
         assert any(o[2] == "Cancel" and int(o[1]) == leg and o[0].startswith(bad) for o in orders)
     rest = [x for x in ref if str(x["d"]) != bad]
     assert_pairs_match([x for x in trades if x[3][:10] != bad], rest)
+
+
+def test_defaults_in_the_source():
+    """The shipped defaults: 2 MNQ / 3 MES (close to the same dollars at Nov 2026 prices), K 2.0, sim only, the
+    emergency stop at $1,000."""
+    src = (ROOT / "ninjatrader" / "Strategies" / "MnqMesLeadPair.cs").read_text()
+    for want in ("MnqQty = 2;", "MesQty = 3;", "K = 2.0;", "SimOnly = true;", "EmergencyStop = 1000.0;"):
+        assert want in src, want

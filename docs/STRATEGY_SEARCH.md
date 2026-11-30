@@ -1364,6 +1364,15 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    PF 1.12, without the best 10 PF 0.99; k 2.0: 1.45 and 1.19. By year (k 2.0) 2021 +$2,356, 2022 +$2,499, **2023
    -$695**, 2024 +$1,570; 20 of 35 months up, worst month -$775, worst trade -$465. A fat-tailed edge: it waits for
    the days one index runs away from the other, and needs the longer MES history before any money goes on it.
+   **Built for a Sim forward test** (`ninjatrader/Strategies/MnqMesLeadPair.cs`, its own two-instrument stand-in
+   `ninjatrader/tests/PairSim`, `tests/test_ninjatrader_pair.py`, 18 tests): the C# matches the reference pair for pair
+   (date, side, sizes, both legs' entry and exit times and prices) on seeded synthetic data and on all 458 real
+   2020-24 paired days (215 pairs at K 1.5, 132 at K 2.0, the research's counts). Out at the 15:55 bar's open (flat
+   by 15:55; `run(..., exit_open=True)`: $4,914 / PF 1.34 and $5,586 / PF 1.82 instead of $4,961 and $5,730). Whole
+   contracts, default 2 MNQ / 3 MES (close to the same dollars at Nov 2026 prices; the research's legs were fractional).
+   Safety not in the research, all on: SimOnly (no orders unless the account's name starts with "Sim"), an emergency
+   exit of both legs at -$1,000 open P/L (at $600 and 1 / 2 contracts it fired on 9 of 215 real pairs and cost about
+   $1,200 gross), one leg filled and the other not by the next bar: the filled one closed, no pair after 14:00.
 
 202. **The "81% win rate" opening-range breakout from a short video: rejected** (2026-11-30, from a video the user
    sent; `research/zoo/orb_small_target.py`, `verification/zoo/stage194_orb_small_target.txt`). The range of the
