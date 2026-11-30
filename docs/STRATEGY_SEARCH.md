@@ -1259,6 +1259,15 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    four in none**. Median PF dev / unseen / ES / live: 80% rule 0.81 / 0.85 / 1.40 / 0.74 (works on ES only); fade 1.12
    / 0.70 / 0.71 / 0.16; acceptance 1.24 / 0.98 / 0.93 / 1.06 (2015-19 only). Not used.
 
+195. **The same strategy on MES beside MNQ: rejected** (2026-11-30, a new idea for the user;
+   `research/zoo/mes_beside_mnq.py`, `verification/zoo/stage188_mes_beside_mnq.txt`). Never tested before (35 tried
+   gold / crude / the euro, 187 used ES only as a confirmation). The shipped band + gap strategy, no FOMC days, on ES
+   at $5 a point, on the 458 sessions both sets have (2020-11 to 2024-07). Gate fixed before running: the MES leg PF > 1
+   on both halves, and the account no worse. MES: 387 trades, PF 1.16, +$1,113 a contract (MNQ on the same days: 477,
+   PF 1.69, +$14,438); to 2022-09 PF 1.52, **from 2022-10 PF 0.99 (-$55)**, so it fails. The two legs' days correlate
+   0.29 (0.33 on days both traded), the worst day together -$703 against MNQ's -$734. The ES set's gaps (about 124
+   sessions a year) leave no 12-month window for the account simulation. Not used; MNQ's edge is much the larger.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

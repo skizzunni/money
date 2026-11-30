@@ -1,0 +1,8 @@
+common sessions 458 (2020-11-17 to 2024-07-19)
+MNQ: 477 trades, PF 1.69, net $14,438 (1 contract) | to 2022-09 PF 1.74 $6,325 | from 2022-10 PF 1.66 $8,112
+MES: 387 trades, PF 1.16, net $1,113 (1 contract) | to 2022-09 PF 1.52 $1,167 | from 2022-10 PF 0.99 $-55
+daily P/L correlation (days both traded, 151): 0.33; all days 0.29
+worst day 1 contract: MNQ $-734, together $-703
+MNQ alone:   no 12-month window with 200+ sessions (the ES set has gaps: 458 sessions over 3.7 years)
+MNQ + MES:   no 12-month window with 200+ sessions (the ES set has gaps: 458 sessions over 3.7 years)
+MNQ + MES, day stop $800: no 12-month window with 200+ sessions (the ES set has gaps: 458 sessions over 3.7 years)
