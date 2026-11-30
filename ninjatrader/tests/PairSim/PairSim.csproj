@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compiles Strategies/MnqMesLeadPair.cs against PairStubs.cs (a two-instrument stand-in for the parts of
+       NinjaTrader 8's API it uses) and runs it on two bar files, for tests/test_ninjatrader_pair.py. C# 5. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>5</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="PairStubs.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="../../Strategies/MnqMesLeadPair.cs" />
+  </ItemGroup>
+</Project>

@@ -46,7 +46,10 @@ def paired():
     return out
 
 
-def run(days, mode, k, stop):
+def run(days, mode, k, stop, exit_open=False, detail=None):
+    """One pair a day by the rules above; rows (date, $ after costs). exit_open (the NinjaTrader strategy's rule,
+    ninjatrader/Strategies/MnqMesLeadPair.cs: flat BY 15:55): out at the 15:55 bar's open instead of its close. detail: a
+    list that gets each pair's bars and both legs' prices (tests/test_ninjatrader_pair.py)."""
     rows = []
     for i in range(14, len(days)):
         x = days[i]
@@ -75,8 +78,14 @@ def run(days, mode, k, stop):
                 if stop == "1s" and side * (s_now - s_in) <= -sig:
                     xk = q
                     break
-            n1 = a["o"][xk + 1] if xk + 1 < len(mm) else a["c"][xk]
-            e1 = b["o"][xk + 1] if xk + 1 < len(mm) else b["c"][xk]
+            if exit_open and mm[xk] >= 955:
+                n1, e1 = a["o"][xk], b["o"][xk]
+            else:
+                n1 = a["o"][xk + 1] if xk + 1 < len(mm) else a["c"][xk]
+                e1 = b["o"][xk + 1] if xk + 1 < len(mm) else b["c"][xk]
+            if detail is not None:
+                detail.append(dict(d=x["d"], side=int(side), check=int(mm[j] + 5), entry_mm=int(mm[e]), exit_mm=int(mm[xk]),
+                                   n0=float(n0), e0=float(e0), n1=float(n1), e1=float(e1)))
             usd = side * ((n1 - n0) * 2 - (e1 - e0) * 5 * mes)
             cost = 2 * 0.62 * (1 + mes) + 2 * 0.25 * (2 + 5 * mes)
             rows.append((x["d"], usd - cost))
