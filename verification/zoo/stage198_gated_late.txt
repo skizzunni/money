@@ -1,0 +1,10 @@
+docs 206: the late-day momentum trade (docs 197's passing variant: 15:00 from the open, move > 0.6%, stop 80, out
+15:55) only once the account is far ahead (harness.account extra / extra_from). Fixed before running: from +$6,000 or
++$11,000 profit; with the shipped 1/2/3 sizes and with the docs-205 option (6 at +$11k); adopted only with no start
+lost, the median up and the 10th percentile not lower than the same sizes without it.
+  shipped 1/2/3  late trade            off: lost 0 of 104, median $17,899, p25 $12,810, p10 $4,097, worst $1,437
+  shipped 1/2/3  late trade   from +$6,000: lost 0 of 104, median $17,113, p25 $10,141, p10 $4,097, worst $1,437
+  shipped 1/2/3  late trade  from +$11,000: lost 0 of 104, median $17,663, p25 $10,836, p10 $4,097, worst $1,437
+  option 6@11k   late trade            off: lost 0 of 104, median $27,041, p25 $17,397, p10 $4,047, worst $1,437
+  option 6@11k   late trade   from +$6,000: lost 0 of 104, median $25,198, p25 $11,385, p10 $4,047, worst $1,437
+  option 6@11k   late trade  from +$11,000: lost 0 of 104, median $26,025, p25 $14,426, p10 $4,047, worst $1,437
