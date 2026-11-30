@@ -1223,6 +1223,19 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    mild-news day would show as reference-only trades). Also checked: every MnqCleanBand default equals the Pine input's
    and the "Defaults" paragraph (trend 20 ... FOMC skip on); gold's as the user's screenshot. Test added.
 
+192. **The news straddle from a short trading video: rejected** (2026-11-30, from a video the user sent;
+   `research/news_straddle.py`, `verification/zoo/stage184_news_straddle.txt`). The idea: one minute before a release,
+   a buy-stop N points above and a sell-stop N below, target +50 points (+$3,000 on 3 NQ), the other side's order as
+   the stop. Rules fixed before running; NQ 1-minute 2015-2025, 324 releases with dates in the repo (125 jobs reports,
+   116 ISM, 83 FOMC; CPI has no date source here). As shown (30 / 50 points): mean -2.6 points per release, PF 0.84,
+   even with no slippage and the target taken first whenever a bar covers both; -7.1 (PF 0.64) with the stop first;
+   -4.9 to -13.3 with 2-5 points of slippage a stop fill, which news minutes really cost. Both sides filled on 19-21%
+   of releases (35-38% since 2020), losing up to 120-140 points. The same shape at today's price level (0.10% /
+   0.17%) is +1.8 points (PF 1.19) only with no slippage and the best-case order, and below zero in every other
+   line (-1.9 to -15.8). Nothing kept: the 30-point straddle was wider than the news move in 2015-19 (3% both-sided)
+   and is now too narrow (38%); the video shows the releases where it worked. The bot keeps sitting out mild-news
+   mornings and FOMC days.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

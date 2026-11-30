@@ -1,0 +1,99 @@
+events with data: 324 ({'jobs': 125, 'ISM': 116, 'FOMC': 83})
+
+== 0.10%/0.17%, slippage 0 pt/fill, best case ==
+  ALL      n=324 mean   +1.76 pts  PF  1.19  both sides   32%  worst   -91.3  total   +571.4
+  FOMC     n= 83 mean   +1.60 pts  PF  1.15  both sides   33%  worst   -88.1  total   +132.8
+  ISM      n=116 mean   -3.17 pts  PF  0.74  both sides   41%  worst   -91.3  total   -367.7
+  jobs     n=125 mean   +6.45 pts  PF  2.03  both sides   24%  worst   -85.9  total   +806.3
+  2015-19  n=154 mean   +0.91 pts  PF  1.18  both sides   30%  worst   -33.3  total   +140.8
+  2020-25  n=170 mean   +2.53 pts  PF  1.19  both sides   35%  worst   -91.3  total   +430.7
+
+== 0.10%/0.17%, slippage 0 pt/fill, worst case ==
+  ALL      n=324 mean   -5.50 pts  PF  0.63  both sides   40%  worst   -91.3  total  -1780.6
+  FOMC     n= 83 mean   -6.49 pts  PF  0.61  both sides   41%  worst   -88.1  total   -539.1
+  ISM      n=116 mean   -6.32 pts  PF  0.57  both sides   44%  worst   -91.3  total   -733.6
+  jobs     n=125 mean   -4.06 pts  PF  0.72  both sides   34%  worst   -87.4  total   -507.8
+  2015-19  n=154 mean   -0.06 pts  PF  0.99  both sides   32%  worst   -33.3  total     -9.8
+  2020-25  n=170 mean  -10.42 pts  PF  0.55  both sides   46%  worst   -91.3  total  -1770.8
+
+== 0.10%/0.17%, slippage 2 pt/fill, best case ==
+  ALL      n=324 mean   -1.88 pts  PF  0.84  both sides   32%  worst   -99.3  total   -608.6
+  FOMC     n= 83 mean   -2.13 pts  PF  0.83  both sides   33%  worst   -96.1  total   -177.2
+  ISM      n=116 mean   -7.22 pts  PF  0.52  both sides   41%  worst   -99.3  total   -837.7
+  jobs     n=125 mean   +3.25 pts  PF  1.40  both sides   24%  worst   -93.9  total   +406.3
+  2015-19  n=154 mean   -2.58 pts  PF  0.65  both sides   30%  worst   -41.3  total   -397.2
+  2020-25  n=170 mean   -1.24 pts  PF  0.92  both sides   35%  worst   -99.3  total   -211.3
+
+== 0.10%/0.17%, slippage 2 pt/fill, worst case ==
+  ALL      n=324 mean   -9.63 pts  PF  0.46  both sides   40%  worst   -99.3  total  -3120.6
+  FOMC     n= 83 mean  -10.81 pts  PF  0.45  both sides   41%  worst   -96.1  total   -897.1
+  ISM      n=116 mean  -10.58 pts  PF  0.41  both sides   44%  worst   -99.3  total  -1227.6
+  jobs     n=125 mean   -7.97 pts  PF  0.53  both sides   34%  worst   -95.4  total   -995.8
+  2015-19  n=154 mean   -3.70 pts  PF  0.56  both sides   32%  worst   -41.3  total   -569.8
+  2020-25  n=170 mean  -15.00 pts  PF  0.44  both sides   46%  worst   -99.3  total  -2550.8
+
+== 0.10%/0.17%, slippage 5 pt/fill, best case ==
+  ALL      n=324 mean   -7.34 pts  PF  0.52  both sides   32%  worst  -111.3  total  -2378.6
+  FOMC     n= 83 mean   -7.74 pts  PF  0.53  both sides   33%  worst  -108.1  total   -642.2
+  ISM      n=116 mean  -13.30 pts  PF  0.32  both sides   41%  worst  -111.3  total  -1542.7
+  jobs     n=125 mean   -1.55 pts  PF  0.86  both sides   24%  worst  -105.9  total   -193.7
+  2015-19  n=154 mean   -7.82 pts  PF  0.27  both sides   30%  worst   -53.3  total  -1204.2
+  2020-25  n=170 mean   -6.91 pts  PF  0.64  both sides   35%  worst  -111.3  total  -1174.3
+
+== 0.10%/0.17%, slippage 5 pt/fill, worst case ==
+  ALL      n=324 mean  -15.84 pts  PF  0.30  both sides   40%  worst  -111.3  total  -5130.6
+  FOMC     n= 83 mean  -17.28 pts  PF  0.29  both sides   41%  worst  -108.1  total  -1434.1
+  ISM      n=116 mean  -16.97 pts  PF  0.25  both sides   44%  worst  -111.3  total  -1968.6
+  jobs     n=125 mean  -13.82 pts  PF  0.34  both sides   34%  worst  -107.4  total  -1727.8
+  2015-19  n=154 mean   -9.15 pts  PF  0.24  both sides   32%  worst   -53.3  total  -1409.8
+  2020-25  n=170 mean  -21.89 pts  PF  0.32  both sides   46%  worst  -111.3  total  -3720.8
+
+== 30/50 pts, slippage 0 pt/fill, best case ==
+  ALL      n=324 mean   -2.60 pts  PF  0.84  both sides   19%  worst  -120.0  total   -842.0
+  FOMC     n= 83 mean   +0.40 pts  PF  1.02  both sides   19%  worst  -120.0  total    +33.0
+  ISM      n=116 mean   -8.10 pts  PF  0.59  both sides   22%  worst  -120.0  total   -939.8
+  jobs     n=125 mean   +0.52 pts  PF  1.04  both sides   17%  worst  -120.0  total    +64.8
+  2015-19  n=154 mean   +0.69 pts  PF  1.18  both sides    3%  worst   -94.2  total   +105.8
+  2020-25  n=170 mean   -5.58 pts  PF  0.80  both sides   35%  worst  -120.0  total   -947.8
+
+== 30/50 pts, slippage 0 pt/fill, worst case ==
+  ALL      n=324 mean   -7.10 pts  PF  0.64  both sides   21%  worst  -120.0  total  -2302.0
+  FOMC     n= 83 mean   -5.75 pts  PF  0.72  both sides   23%  worst  -120.0  total   -477.0
+  ISM      n=116 mean   -8.10 pts  PF  0.59  both sides   22%  worst  -120.0  total   -939.8
+  jobs     n=125 mean   -7.08 pts  PF  0.63  both sides   19%  worst  -120.0  total   -885.2
+  2015-19  n=154 mean   +0.69 pts  PF  1.18  both sides    3%  worst   -94.2  total   +105.8
+  2020-25  n=170 mean  -14.16 pts  PF  0.59  both sides   38%  worst  -120.0  total  -2407.8
+
+== 30/50 pts, slippage 2 pt/fill, best case ==
+  ALL      n=324 mean   -4.93 pts  PF  0.72  both sides   19%  worst  -128.0  total  -1596.0
+  FOMC     n= 83 mean   -2.18 pts  PF  0.88  both sides   19%  worst  -128.0  total   -181.0
+  ISM      n=116 mean  -10.53 pts  PF  0.51  both sides   22%  worst  -128.0  total  -1221.8
+  jobs     n=125 mean   -1.55 pts  PF  0.89  both sides   17%  worst  -128.0  total   -193.2
+  2015-19  n=154 mean   -0.22 pts  PF  0.95  both sides    3%  worst  -100.2  total    -34.2
+  2020-25  n=170 mean   -9.19 pts  PF  0.70  both sides   35%  worst  -128.0  total  -1561.8
+
+== 30/50 pts, slippage 2 pt/fill, worst case ==
+  ALL      n=324 mean   -9.57 pts  PF  0.56  both sides   21%  worst  -128.0  total  -3100.0
+  FOMC     n= 83 mean   -8.54 pts  PF  0.63  both sides   23%  worst  -128.0  total   -709.0
+  ISM      n=116 mean  -10.53 pts  PF  0.51  both sides   22%  worst  -128.0  total  -1221.8
+  jobs     n=125 mean   -9.35 pts  PF  0.55  both sides   19%  worst  -128.0  total  -1169.2
+  2015-19  n=154 mean   -0.22 pts  PF  0.95  both sides    3%  worst  -100.2  total    -34.2
+  2020-25  n=170 mean  -18.03 pts  PF  0.52  both sides   38%  worst  -128.0  total  -3065.8
+
+== 30/50 pts, slippage 5 pt/fill, best case ==
+  ALL      n=324 mean   -8.42 pts  PF  0.59  both sides   19%  worst  -140.0  total  -2727.0
+  FOMC     n= 83 mean   -6.05 pts  PF  0.71  both sides   19%  worst  -140.0  total   -502.0
+  ISM      n=116 mean  -14.18 pts  PF  0.42  both sides   22%  worst  -140.0  total  -1644.8
+  jobs     n=125 mean   -4.64 pts  PF  0.72  both sides   17%  worst  -140.0  total   -580.2
+  2015-19  n=154 mean   -1.59 pts  PF  0.69  both sides    3%  worst  -109.2  total   -244.2
+  2020-25  n=170 mean  -14.60 pts  PF  0.57  both sides   35%  worst  -140.0  total  -2482.8
+
+== 30/50 pts, slippage 5 pt/fill, worst case ==
+  ALL      n=324 mean  -13.26 pts  PF  0.46  both sides   21%  worst  -140.0  total  -4297.0
+  FOMC     n= 83 mean  -12.73 pts  PF  0.51  both sides   23%  worst  -140.0  total  -1057.0
+  ISM      n=116 mean  -14.18 pts  PF  0.42  both sides   22%  worst  -140.0  total  -1644.8
+  jobs     n=125 mean  -12.76 pts  PF  0.45  both sides   19%  worst  -140.0  total  -1595.2
+  2015-19  n=154 mean   -1.59 pts  PF  0.69  both sides    3%  worst  -109.2  total   -244.2
+  2020-25  n=170 mean  -23.84 pts  PF  0.43  both sides   38%  worst  -140.0  total  -4052.8
+
+wrote /home/user/money/verification/zoo/stage184_news_straddle.csv
