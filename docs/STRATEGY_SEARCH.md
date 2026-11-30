@@ -1315,6 +1315,17 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    unseen, inside what the same rate (57%) of random band trades gives (dev $13,231-$15,840, unseen $19,071-$21,227),
    and **1 of 55 unseen starts lost** (0 shipped). It is size, not the level. Not used.
 
+200. **The Sunday-evening open: rejected** (2026-11-30, a new idea for the user; `research/zoo/sunday_open.py`,
+   `verification/zoo/stage192_sunday_open.txt`, `stage192_sunday_open_check.txt`). Never tested before. The weekend gap
+   (the 18:00 Sunday open against Friday's close), traded inside the same CME day: in at 18:01, fade (target Friday's
+   close) or go (the gap's way), stop 1x / 2x the gap (at most 100 points), out 20:00 Sunday or 09:25 Monday. Grid fixed
+   before running, 24 variants: PF > 1 on dev 13, unseen 10, ES 12, live 17; two pass all four, the same trade (fade a
+   gap of 0.4%+ to Friday's close, out 09:25 Monday; the 100-point cap makes the two stops one): dev 41 trades PF 1.66
+   +$2,298, unseen 52 PF 1.10 **+$596 in 5.5 years** (2022 -$1,190), ES 35 PF 3.29, live 5 +$1,379. The smaller gaps
+   lose on unseen NQ (0.79-0.82). Beside the shipped strategy (on Monday's date, before Monday's trades): dev median
+   +$534, unseen **-$668** ($19,067 to $18,399) and the 10th percentile lower on both. About 9 trades a year with no
+   edge since 2020. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

@@ -1,0 +1,10 @@
+docs 200 check: fade a Sunday gap of 0.4%+, target Friday's close, stop 100 points, out 09:25 Monday
+  dev: 41 trades, win 49%, $2,298, worst $-202 | 2015: 7 $1,362, 2016: 8 $583, 2017: 6 $-241, 2018: 10 $775, 2019: 10 $-181
+  unseen_nq: 52 trades, win 40%, $596, worst $-202 | 2020: 17 $-71, 2021: 5 $386, 2022: 9 $-1,190, 2023: 6 $465, 2024: 3 $276, 2025: 12 $730
+  unseen_es: 35 trades, win 57%, $3,074, worst $-120 | 2020: 3 $181, 2021: 14 $-36, 2022: 15 $2,966, 2023: 2 $-45, 2024: 1 $8
+  live: 5 trades, win 60%, $1,379, worst $-202 | 2026: 5 $1,379
+account (the Sunday trade on Monday's date, before Monday's trades; same sizes and day stop):
+  dev shipped: 49 starts, lost 0, median $14,090, p10 $2,514, worst $1,437
+  dev shipped + Sunday: 49 starts, lost 0, median $14,624, p10 $2,229, worst $1,239
+  unseen_nq shipped: 55 starts, lost 0, median $19,067, p10 $13,418, worst $7,920
+  unseen_nq shipped + Sunday: 55 starts, lost 0, median $18,399, p10 $12,854, worst $9,638
