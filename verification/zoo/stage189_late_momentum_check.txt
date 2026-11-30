@@ -1,0 +1,11 @@
+late momentum (15:00 signal from the open, move > 0.6%, stop 80) by year, 1 MNQ:
+  dev: 403 trades PF 1.21 $5,795 | 2015 0.85 $-994, 2016 0.98 $-81, 2017 1.27 $475, 2018 2.04 $7,936, 2019 0.73 $-1,541
+  unseen_nq: 697 trades PF 1.05 $2,705 | 2020 0.68 $-4,753, 2021 1.40 $2,748, 2022 1.35 $4,819, 2023 1.47 $2,879, 2024 0.68 $-2,423, 2025 0.90 $-564
+  unseen_es: 166 trades PF 1.04 $188 | 2020 0.06 $-21, 2021 0.44 $-557, 2022 1.40 $756, 2023 1.45 $469, 2024 0.58 $-458
+  live: 44 trades PF 1.13 $319 | 2026 1.13 $319
+
+account (shipped + late trade, same day stop and sizes), fresh 50K starts:
+  dev shipped: 49 starts, lost 0, median $14,090, p10 $2,514, worst $1,437
+  dev shipped + late: 49 starts, lost 0, median $18,786, p10 $3,966, worst $2,291
+  unseen_nq shipped: 55 starts, lost 0, median $19,067, p10 $13,418, worst $7,920
+  unseen_nq shipped + late: 55 starts, lost 3, median $21,429, p10 $7,609, worst $-1,623

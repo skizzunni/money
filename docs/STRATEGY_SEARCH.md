@@ -1283,6 +1283,19 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    the $ model is no better than the same pipeline on shuffled labels (rank correlation 0.044 against -0.02 to 0.08),
    and the regressor at 20% loses 3 unseen starts (0 shipped). Not used.
 
+197. **Late-day momentum into the close (hedging demand): rejected** (2026-11-30, a new idea for the user;
+   `research/zoo/late_momentum.py`, `verification/zoo/stage189_late_momentum.txt`, `stage189_late_momentum_check.txt`).
+   Baltussen et al. 2021: the day's move so far predicts the rest of it, as option dealers hedge the same way into the
+   close. Section 2 tested only the first half hour as the signal; the afternoon after the band's last entry was
+   unused. Grid fixed before running, 24 variants (signal to 15:00 / 15:30, from the prior close / today's open, move
+   above 0 / 0.3% / 0.6%, stop 40 / 80 points; in at the signal, out at 15:55): PF > 1 on dev in 16, unseen in 14,
+   ES in 11, **live in 1**; one variant passed all four (15:00, from the open, move > 0.6%, stop 80: PF 1.21 / 1.12 /
+   1.07 / 1.13), about what chance gives in 24. Checked further: with the FOMC skip it is PF 1.05 on 2020-25, losing
+   in 2015, 2016, 2019, 2020, 2024 and 2025 (2018 alone made $7,936 of dev's $5,795); beside the shipped strategy
+   (same sizes and day stop) the median 12 months rises (dev $14,090 to $18,786, unseen $19,067 to $21,429) but
+   **3 of 55 unseen starts are lost** (0 shipped) and the unseen 10th percentile falls from $13,418 to $7,609. Not
+   used: it fails the account rule.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
