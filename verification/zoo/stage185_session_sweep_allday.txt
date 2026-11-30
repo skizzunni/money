@@ -1,0 +1,69 @@
+   cof cont stop_at  tgt  end  dev_pf  dev_trades  unseen_nq_pf  unseen_nq_trades  unseen_es_pf  unseen_es_trades  live_pf  live_trades
+  ifvg  fvg   sweep liq2  720    1.55          54          0.62                35          0.94                11     0.00            5
+  ifvg  fvg   sweep liq2  900    1.34          76          0.73                49          0.88                20     0.00            6
+  ifvg  fvg   sweep liq1  720    1.31          54          0.65                35          1.00                11     0.36            5
+   bos   eq retrace liq1  720    1.27         355          0.77               337          0.95                40     0.33           23
+  ifvg   eq   sweep liq2  720    1.23         240          0.80               217          0.76                66     1.20           19
+   bos   eq retrace liq2  720    1.21         355          0.74               337          1.31                40     0.37           23
+  ifvg   eq   sweep liq2  900    1.20         324          0.72               272          0.55               100     0.94           24
+  ifvg   eq   sweep liq1  720    1.15         240          0.88               217          0.83                66     1.34           19
+  ifvg   eq   sweep liq1  900    1.14         324          0.80               272          0.56               100     1.03           24
+  ifvg  fvg   sweep liq1  900    1.14          76          0.72                49          0.88                20     0.34            6
+either   eq retrace liq1  720    1.11         449          0.79               451          0.99                59     0.43           33
+either   eq retrace liq2  720    1.11         449          0.78               451          1.23                59     0.38           33
+   bos   eq retrace liq1  900    1.07         477          0.78               459          0.62                62     0.48           28
+   bos   eq retrace liq2  900    1.07         477          0.79               459          0.81                62     0.48           28
+either   eq   sweep liq2  900    1.06         497          0.77               400          0.56               133     0.77           33
+   bos   eq   sweep liq2  900    1.05         385          0.77               294          0.44               103     0.32           19
+   bos  fvg retrace liq1  720    1.05          90          0.85                94          0.72                 9     0.00           10
+   bos  fvg retrace liq2  720    1.04          90          0.77                94          1.16                 9     0.00           10
+   bos   eq   sweep liq1  900    1.04         385          0.88               294          0.47               103     0.37           19
+either   eq   sweep liq2  720    1.04         391          0.83               323          0.76                92     0.87           28
+  ifvg   eq retrace liq2  720    1.03         273          0.77               293          1.03                45     0.46           22
+either   eq   sweep liq1  900    1.03         497          0.86               400          0.58               133     0.79           33
+   bos   eq   sweep liq2  720    1.03         294          0.84               224          0.66                66     0.30           18
+   bos   eq   sweep liq1  720    1.01         294          0.95               224          0.79                66     0.34           18
+either   eq retrace liq2  900    1.01         584          0.79               579          0.98                81     0.45           42
+either   eq   sweep liq1  720    1.01         391          0.93               323          0.84                92     0.90           28
+  ifvg   eq retrace liq1  720    1.00         273          0.77               293          0.85                45     0.53           22
+either   eq retrace liq1  900    0.98         584          0.76               579          0.80                81     0.53           42
+   bos  fvg retrace liq2  900    0.97         129          0.88               124          0.98                18     0.13           12
+  ifvg   eq retrace liq2  900    0.95         381          0.72               390          0.76                62     0.50           29
+  ifvg  fvg retrace liq2  720    0.91          62          1.11                52          1.83                 5     0.00            5
+   bos  fvg retrace liq1  900    0.89         129          1.02               124          0.71                18     0.12           12
+   bos  fvg   sweep liq2  900    0.89         100          0.75                78          0.46                31     0.00            7
+  ifvg   eq retrace liq1  900    0.88         381          0.70               390          0.62                62     0.62           29
+  ifvg  fvg retrace liq2  900    0.87          89          0.82                73          1.53                12     0.00            6
+   bos  fvg   sweep liq2  720    0.85          69          0.82                59          0.58                17     0.00            7
+  ifvg  fvg retrace liq1  720    0.83          62          1.23                52          0.63                 5     0.52            5
+either  fvg   sweep liq2  900    0.79          92          1.04                61          0.50                16     0.00            8
+   bos  fvg   sweep liq1  900    0.78         100          0.72                78          0.58                31     0.14            7
+either  fvg retrace liq2  720    0.76          81          1.00                68          1.15                 6     0.00            9
+either  fvg   sweep liq2  720    0.75          68          1.05                43          0.64                12     0.00            8
+  ifvg  fvg retrace liq1  900    0.75          89          0.86                73          0.78                12     0.48            6
+either  fvg retrace liq2  900    0.75         110          1.13                93          0.70                 9     0.00           10
+   bos  fvg   sweep liq1  720    0.73          69          0.77                59          0.65                17     0.14            7
+either  fvg retrace liq1  720    0.73          81          1.18                68          0.33                 6     0.00            9
+either  fvg   sweep liq1  900    0.69          92          1.02                61          0.67                16     0.15            8
+either  fvg retrace liq1  900    0.66         110          1.21                93          0.20                 9     0.00           10
+either  fvg   sweep liq1  720    0.64          68          1.09                43          0.78                12     0.15            8
+dev: PF > 1 in 26 of 48
+unseen_nq: PF > 1 in 10 of 48
+unseen_es: PF > 1 in 7 of 48
+live: PF > 1 in 3 of 48
+pass all four: 0 of 48
+
+median PF by change-in-order-flow trigger:
+        dev_pf  unseen_nq_pf  unseen_es_pf  live_pf
+cof                                                
+bos      1.035         0.785         0.685    0.220
+either   0.885         0.965         0.730    0.265
+ifvg     1.085         0.770         0.840    0.490
+
+median PF by entry window:
+     dev_pf  unseen_nq_pf  unseen_es_pf  live_pf
+end                                             
+720   1.030         0.825         0.835    0.335
+900   0.975         0.790         0.645    0.355
+
+wrote verification/zoo/stage185_session_sweep_allday.csv

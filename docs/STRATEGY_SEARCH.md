@@ -1236,6 +1236,19 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    and is now too narrow (38%); the video shows the releases where it worked. The bot keeps sitting out mild-news
    mornings and FOMC days.
 
+193. **The Asia / London session sweep from a short video, all day and with the inverse gap: rejected** (2026-11-30,
+   from a video the user sent; `research/zoo/session_sweep_allday.py`, `tjr(..., cof=)` in `research/zoo/strats.py`,
+   `verification/zoo/stage185_session_sweep_allday.txt`). The video: wait for a London or Asia session high / low to
+   be swept, a change in order flow (a break of structure or an inverse fair value gap), a continuation into a fair
+   value gap or equilibrium, confirmation, target the other highs / lows; every weekday, NASDAQ and S&P. Section 17
+   tested this model in the New York morning; new here are the inverse gap as the trigger (`cof` "ifvg" / "either")
+   and entries until 12:00 or 15:00. Grid fixed before running, 48 variants (Asia / London levels only; trigger bos /
+   ifvg / either; equilibrium or gap; stop at the retrace or the sweep; the first or second draw as target): PF > 1 on
+   dev NQ in 26, unseen NQ in 10, ES in 7, the live MNQ months in 3, **all four in none**. Median PF by trigger: bos
+   1.04 / 0.79 / 0.69 / 0.22 (dev / unseen / ES / live), ifvg 1.09 / 0.77 / 0.84 / 0.49; the longer window is no
+   better (0.98 / 0.79 / 0.65 / 0.36 to 15:00). Not used. (The same video maker's other two videos: Nasdaq's planned
+   23-hour stock session changes stock hours, not CME futures, which the bots trade; nothing to change.)
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

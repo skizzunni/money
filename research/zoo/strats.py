@@ -781,7 +781,7 @@ def _pivots_tjr(o, h, lo, c, upto):
 
 
 def tjr(days, i, tick, levels="sess+pd", cont="eq", stop_at="retrace", tgt="liq1", end=630, window=12, cap=150.0,
-        min_risk=4.0, min_r=1.0, first=570):
+        min_risk=4.0, min_r=1.0, first=570, cof="bos"):
     """TJR's strategy as his 2026 tutorial states it (the user's transcript, 2026-11-24), on 5-minute bars:
     1. draws on liquidity: Asia (18:00-03:00) and London (03:00-08:30) session highs / lows and the prior day's high / low
        ("sess+pd"; "pd" the prior day only, "sess" the sessions only);
@@ -792,7 +792,11 @@ def tjr(days, i, tick, levels="sess+pd", cont="eq", stop_at="retrace", tgt="liq1
        the leg left ("fvg");
     5. entry: the first 5-minute candle closing back the trade's way from there, at the next open; no entry after `end`;
     6. the stop a tick past the retrace's extreme ("retrace") or the sweep's ("sweep"); the target the nearest draw on
-       liquidity at least min_r x the risk away ("liq1"), the next one ("liq2"), or 2R / 3R; out at 15:55. One trade."""
+       liquidity at least min_r x the risk away ("liq1"), the next one ("liq2"), or 2R / 3R; out at 15:55. One trade.
+    `cof` (docs 193, a later video's "change in order flow: break of structure or inverse fair value gap"): "bos" step 3
+    as above; "ifvg" instead a 5-minute close through the far side of a fair value gap in the sweep's direction (for a
+    short, an up-gap h[k-2] < lo[k] whose third bar k is from `window` bars before the sweep to the bar before the
+    close; the close below h[k-2]); "either" whichever comes first."""
     if i < 1:
         return []
     d = days[i]
@@ -835,6 +839,14 @@ def tjr(days, i, tick, levels="sess+pd", cont="eq", stop_at="retrace", tgt="liq1
         bos = None
         for q in range(b + 1, min(n - 1, b + 1 + window)):
             ext = max(ext, h[q]) if side < 0 else min(ext, lo[q])
+            if cof in ("ifvg", "either"):
+                inv = [h[k - 2] if side < 0 else lo[k - 2] for k in range(max(2, b - window), q)
+                       if (side < 0 and h[k - 2] < lo[k]) or (side > 0 and lo[k - 2] > h[k])]
+                if any((side < 0 and c[q] < g) or (side > 0 and c[q] > g) for g in inv):
+                    bos = q
+                    break
+                if cof == "ifvg":
+                    continue
             hs, ls = _pivots_tjr(o, h, lo, c, q - 1)
             sw = [p for p, kb in (ls if side < 0 else hs) if kb < q]
             if not sw:
