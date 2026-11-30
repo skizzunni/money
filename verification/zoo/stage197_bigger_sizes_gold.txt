@@ -1,0 +1,11 @@
+docs 205 with gold on the same account (research/zoo/bigger_sizes_gold.py; fixed before running): the shipped gold carry (bad_runs.gold_trades, first in
+the day, the same account) beside MNQ; gold kept at 3 contracts at most (as built: only MNQ gets the new steps) or
+scaled like MNQ (if gold got the same steps later); the day stop $600 x max(1, contracts / 3) across both.
+  gold at most 3  S0 shipped : 104 starts, lost 0, median $18,736, p25 $13,146, p10 $4,275, worst $1,420
+  gold at most 3  S1 4@6k    : 104 starts, lost 0, median $22,631, p25 $14,828, p10 $4,275, worst $1,420
+  gold at most 3  S2 5@8.5k  : 104 starts, lost 0, median $25,809, p25 $16,233, p10 $4,275, worst $1,420
+  gold at most 3  S3 6@11k   : 104 starts, lost 0, median $27,910, p25 $17,208, p10 $4,275, worst $1,420
+  gold scaled too S0 shipped : 104 starts, lost 0, median $18,736, p25 $13,146, p10 $4,275, worst $1,420
+  gold scaled too S1 4@6k    : 104 starts, lost 0, median $23,011, p25 $14,879, p10 $4,275, worst $1,420
+  gold scaled too S2 5@8.5k  : 104 starts, lost 0, median $25,880, p25 $16,431, p10 $4,275, worst $1,420
+  gold scaled too S3 6@11k   : 104 starts, lost 0, median $28,437, p25 $17,118, p10 $4,275, worst $1,420

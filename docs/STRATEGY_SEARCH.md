@@ -1414,6 +1414,10 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    Step4At / Step5At / Step6At, all 0 (off) by default; "Most contracts" now allows up to 6, and above 3 only as far as
    the steps are on (raising it alone never trades more than 3); NinjaTrader matches the reference trade for trade and
    contract for contract at 4, 5 and 6. Pine stays at 3. Check the account's own position limit before turning it on.
+   With the gold carry on the same account (`research/zoo/bigger_sizes_gold.py`, `stage197_bigger_sizes_gold.txt`,
+   fixed before running; gold first in the day, the scaled day stop across both): gold kept at 3 (as built) 0 of 104
+   lost, median $18,736 (shipped with gold) to $27,910 at 6 contracts, p25 $13,146 to $17,208, p10 and worst unchanged
+   ($4,275 / $1,420); gold scaled to 6 as well adds only +$527 at the median, so gold's strategy stays at 3.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
