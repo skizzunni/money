@@ -1326,7 +1326,7 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    +$534, unseen **-$668** ($19,067 to $18,399) and the 10th percentile lower on both. About 9 trades a year with no
    edge since 2020. Not used.
 
-201. **NQ against ES intraday (relative value): the first real edge of the night, not used yet** (2026-11-30, a new
+201. **NQ against ES intraday (relative value): an edge in 2020-24 only; it fails on 2011-2019 (section 210)** (2026-11-30, a new
    idea for the user; `research/zoo/nq_es_spread.py`, `verification/zoo/stage193_nq_es_spread.txt`,
    `stage193_nq_es_spread_recent.txt`). Never tested before (187 used ES only to confirm band entries). The spread: NQ's
    lead over ES since the 09:30 open; at the band's checks (10:00-14:00) past k x its 14-session average at that time,
@@ -1474,6 +1474,20 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    of days but loses everywhere: 18% winners, **PF 0.71 (2020-22), 0.86 (2023-25), 0.83 (2026)** at $200, 0.66 / 0.85
    / 0.77 at $400, no year above 0.96. Bitcoin's US-hours breaks do not follow through the way NQ's do. Not used
    (Take Profit Trader's allowed products would also need checking).
+
+210. **The NQ / ES lead pair (201) on 14 years: it fails before 2021; do not trade it** (2026-12-04, the user: "keep
+   working until u find something better"; `research/zoo/nq_es_pair_long.py`, `verification/zoo/stage202_pair_long.txt`).
+   201 waited on more history. histdata's 1-minute Nasdaq 100 and S&P 500 index CFDs (Hugging Face
+   elthariel/histdata_fx_1m, Nov 2010 - Mar 2025) give 3,207 paired sessions. Their stamps are New York wall time
+   stored as UTC-5 all year (summer bars an hour late); after that fix the 5-minute returns match the futures set at
+   correlation **0.999 (NQ) / 0.998 (ES)**, and on the overlap the same-day pair P/L at 0.92-0.96. Rules fixed before
+   running: 201 unchanged (follow, k 1.5 / 2.0, no stop, out at the 15:55 bar's open). On the overlap the CFDs give PF
+   1.07 / 1.27 (more pairs than the futures: the futures set's gaps change the 14-session average). **On the years it
+   never saw it loses: 2011-2015 PF 0.46 / 0.51 (every year 0.43-0.65), 2016-2019 PF 0.94 / 0.89**; 2020 0.91 / 0.98,
+   2021-2024 0.99-1.51, Aug 2024 - Mar 2025 1.23 / 0.81. The lead followed through only in the mega-cap tech years
+   (2021-2024); before that NQ's lead over ES faded more often than it ran. 201's numbers were one regime, not an
+   edge. **The pair is not used**: `MnqMesLeadPair.cs` stays a Sim-only research file, the MES account test and the
+   forward paper record are no longer needed.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
