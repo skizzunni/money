@@ -1563,6 +1563,25 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      candidate since 205, worth about +$2,900 a year at the 2020-25 median; not shipped, as it missed its own bar and
      would need building (a second MNQ strategy on the same account nets positions with the band on 3-5% of days).
 
+214. **Everything from 209-213 combined into the shipped strategy: nothing passes; the shipped defaults stay**
+   (2026-12-04, the user: "combine all ur knowledge see what u make better in our current"; `research/zoo/combine.py`,
+   `verification/zoo/stage210_combine.txt`). Fixed before running, on the account with the guard, the news rule and
+   FOMC days off (2011-14 with 212's news stand-in), adopted only with no more starts lost, the median higher and the
+   10th percentile not lower on dev, unseen and 2011-14:
+   - V1 skip band / gap trades against 213's overnight bias: dev median $12,976 to $10,643, unseen p10 $12,272 to
+     $9,316. Fails (177 found the same: the trades against it still pay).
+   - V2 one more contract on trades the bias's way: medians up ($14,608 / $19,922 / $1,759) but the 10th percentile
+     down on unseen ($10,556) and 2011-14 (-$320). Fails.
+   - V3 the capped ORB as a third leg inside the bot (one position at a time): unseen 1 start lost, p10 $5,342; live
+     2026 PF 3.98 to 1.95 and $5,985 to $4,823 a contract (its 09:45-10:00 entries take the place of better band
+     trades). Fails.
+   - V4 = V3 only from +$3,500: unseen median $17,813 to $22,775 and p10 $12,272 to $14,621, but dev p10 $2,632 to
+     $2,538 and 2011-14 the same as shipped (median -$1). Fails, and V3's live result says the ORB displaces the
+     band's best trades once on.
+   The shipped strategy is at a local best on everything tested; the one change with no start lost and a large gain
+   is still 205's 4 / 5 / 6 contract option (off until the user switches it on; 212: it never engages in a 2011-like
+   year).
+
 ## The result## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

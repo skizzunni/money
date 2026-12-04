@@ -1,0 +1,10 @@
+3. news stand-in: 2474 days with both, Spearman 0.83; cut-offs [1.73 2.51 3.87]; no-trade (2-3x) days 376, both flag 163; 6x+ days 257, both 192
+dev: V0 shipped: lost 0/49, median $12,976, p10 $2,632 || V1 bias filter: lost 0/49, median $10,643, p10 $1,883 || V2 bias contract: lost 0/49, median $14,608, p10 $3,052 || V3 ORB inside: lost 0/49, median $12,275, p10 $5,210 || V4 ORB from +3.5k: lost 0/49, median $13,023, p10 $2,538
+unseen_nq: V0 shipped: lost 0/55, median $17,813, p10 $12,272 || V1 bias filter: lost 0/55, median $17,874, p10 $9,316 || V2 bias contract: lost 0/55, median $19,922, p10 $10,556 || V3 ORB inside: lost 1/55, median $20,658, p10 $5,342 || V4 ORB from +3.5k: lost 0/55, median $22,775, p10 $14,621
+live 2026 (trades, 1 MNQ): shipped 66 PF 3.98 $5,985 | V1 65 PF 3.89 $5,810 | V3 88 PF 1.95 $4,823
+2011-14: V0 shipped: lost 0/39, median $1,359, p10 $130 || V1 bias filter: lost 0/39, median $1,580, p10 $102 || V2 bias contract: lost 0/39, median $1,759, p10 $-320 || V3 ORB inside: lost 0/39, median $907, p10 $-397 || V4 ORB from +3.5k: lost 0/39, median $1,358, p10 $130
+verdict (no more lost, median higher, p10 not lower on dev, unseen and 2011-14):
+  V1 bias filter: fails
+  V2 bias contract: fails
+  V3 ORB inside: fails
+  V4 ORB from +3.5k: fails
