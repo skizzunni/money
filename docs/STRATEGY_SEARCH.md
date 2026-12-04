@@ -1510,6 +1510,27 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    at 1 MNQ, every year up** (2011 1.37, 2012 1.16, 2013 1.07, 2014 1.75); on the CFD every year 2011-2024 is up but
    2023 (0.96 on the CFD, up on the futures). The band's edge is not a 2015-2025 accident: 14 years, 13-14 of them up.
 
+212. **The 50K account on 2011-2014: a weak era, survived only with the news rule** (2026-12-04;
+   `research/zoo/era_2011_account.py`, `verification/zoo/stage205_era_2011_account.txt`). 211's CFD on the account
+   (bad_runs.runs: fresh starts every month, the $2,000 trailing floor, the shipped steps, day stop, strong-break
+   contract and cushion guard, FOMC days off). Steps fixed before running, each after the last result:
+   - Without a news rule (the CFD has no 08:30 volume): **6 of 39 starts lost** (5 without the guard), median $1,217,
+     against 0 of 104 on 2015-25. All six start Feb - Jul 2011 and die in the same stretch, Jul 19 - Sep 22 2011 (the
+     US downgrade: 45 trades, 29% winners, mostly stops; -$1,621 at 1 MNQ, the worst 1-contract drawdown is $1,791 in
+     14 years). The account had crept to +$1,000-2,000 without locking the floor, so the floor had trailed up behind it.
+   - Not a size problem: later 2 / 3 steps, even 1 contract always (the strong-break contract still makes 2) lose the
+     same 6; no protection until the floor locks (no strong-break contract, a $400 day stop, both, the guard at $2,000)
+     saves one. Docs 205's 4 / 5 / 6 option never switches on in 2011-14 (identical to shipped there) and lifts the
+     2020-25 median $17,813 to $22,175: it adds nothing to the bad era's risk.
+   - With the news rule from a price stand-in (the 08:30-08:34 range against 08:20-08:29, cut-offs mapped to the
+     futures' shares; Spearman 0.83 with the volume rule, but it flags only 163 of the 376 no-trade days the real rule
+     does): **0 of 39 lost, median $1,359, 10th percentile $130**. On 2015-25 the stand-in is no better than none (its
+     10th percentile lower), so read 2011 as between 0 and 6 lost: the news rule matters, and a year like 2011 is about
+     flat for this strategy, not a loss of size.
+   Nothing to change in the code: no tested setting fixes 2011 without costing 2015-25. What it means live: across 14
+   years the bot's fresh 50K starts were lost only in one 2011 cluster, and only if the news rule had not been there;
+   keep the news rule on and the FOMC list current.
+
 ## The result## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

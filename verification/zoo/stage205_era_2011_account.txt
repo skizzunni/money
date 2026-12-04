@@ -1,0 +1,17 @@
+1. the shipped account (futures sets with their news rule; 2011-14 without one)
+   shipped, no guard: 2011-14 CFD: lost 5/39, median $2,018, p10 $-169 | dev: lost 0/49, median $14,090, p10 $2,514 | unseen_nq: lost 0/55, median $19,067, p10 $13,418
+   shipped:           2011-14 CFD: lost 6/39, median $1,217, p10 $-148 | dev: lost 0/49, median $12,976, p10 $2,632 | unseen_nq: lost 0/55, median $17,813, p10 $12,272
+   2 / 3 at +2.5k / +4.5k: 2011-14 CFD: lost 6/39, median $1,588, p10 $-155 | dev: lost 0/49, median $12,386, p10 $2,848 | unseen_nq: lost 0/55, median $16,755, p10 $10,872
+   2 / 3 at +3k / +5k    : 2011-14 CFD: lost 6/39, median $1,588, p10 $-155 | dev: lost 0/49, median $11,932, p10 $2,756 | unseen_nq: lost 0/55, median $16,649, p10 $10,634
+   2 / 3 at +4k / +7k    : 2011-14 CFD: lost 6/39, median $1,588, p10 $-155 | dev: lost 0/49, median $10,251, p10 $2,874 | unseen_nq: lost 0/55, median $15,418, p10 $8,196
+   1 contract always     : 2011-14 CFD: lost 6/39, median $1,588, p10 $-155 | dev: lost 0/49, median $8,643, p10 $2,874 | unseen_nq: lost 0/55, median $10,347, p10 $7,098
+   docs 205 S3 (6 at +11k): 2011-14 CFD: lost 6/39, median $1,217, p10 $-148 | dev: lost 0/49, median $13,474, p10 $2,632 | unseen_nq: lost 0/55, median $22,175, p10 $11,133
+2. until the floor locks (+$2,000)
+   no strong-break contract: 2011-14 CFD: lost 6/39, median $1,255, p10 $-89 | dev: lost 0/49, median $13,080, p10 $2,095 | unseen_nq: lost 0/55, median $17,063, p10 $9,732
+   day stop $400           : 2011-14 CFD: lost 6/39, median $1,148, p10 $-188 | dev: lost 0/49, median $12,976, p10 $2,632 | unseen_nq: lost 0/55, median $17,813, p10 $12,272
+   both                    : 2011-14 CFD: lost 6/39, median $1,255, p10 $-89 | dev: lost 0/49, median $13,080, p10 $2,095 | unseen_nq: lost 0/55, median $17,063, p10 $9,776
+   guard at $2,000         : 2011-14 CFD: lost 6/39, median $1,352, p10 $-116 | dev: lost 0/49, median $12,485, p10 $2,022 | unseen_nq: lost 0/55, median $17,100, p10 $10,872
+3. news stand-in: 2474 days with both, Spearman 0.83; cut-offs [1.73 2.51 3.87]; no-trade (2-3x) days 376, both flag 163; 6x+ days 257, both 192
+   CFD dev (check): stand-in news CFD dev: lost 0/49, median $12,150, p10 $3,170 | none CFD dev: lost 0/49, median $12,666, p10 $4,053
+   CFD unseen_nq (check): stand-in news CFD unseen_nq: lost 0/37, median $18,809, p10 $4,924 | none CFD unseen_nq: lost 0/37, median $17,975, p10 $7,474
+   2011-14 CFD: stand-in news 2011-14 CFD: lost 0/39, median $1,359, p10 $130
