@@ -1,8 +1,8 @@
 // MNQ / MES lead pair: Nasdaq's lead over the S&P since the open, followed (docs/STRATEGY_SEARCH.md, 201). SIM ONLY:
 // a forward test of a research candidate, NOT a strategy for a funded account (it refuses orders on any account whose
 // name does not start with "Sim" while SimOnly is on, the default).
-// RESULT (docs 210, 2026-12-04): on 14 years of index data the pair loses in 2011-2019 (PF 0.46-0.94); its 2020-24
-// edge was one regime. Do not trade it; it stays only as a research file.
+// RESULT (docs 210, 2026-12-04): on 14 years of index data the edge is real (PF 1.04-1.31 in 2011-2019) but small and
+// fat-tailed; beside MnqCleanBand it loses 50K accounts or adds nothing. Not for a funded account; a research file.
 //
 // The chart: MNQ, 5-minute bars, the CME US Index Futures ETH template (New York times below; the chart's own time
 // zone is converted). The strategy adds MES (MesInstrument, default "MES 12-26") on the same bar period.

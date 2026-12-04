@@ -1326,7 +1326,7 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    +$534, unseen **-$668** ($19,067 to $18,399) and the 10th percentile lower on both. About 9 trades a year with no
    edge since 2020. Not used.
 
-201. **NQ against ES intraday (relative value): an edge in 2020-24 only; it fails on 2011-2019 (section 210)** (2026-11-30, a new
+201. **NQ against ES intraday (relative value): a real edge, too small for the account (section 210)** (2026-11-30, a new
    idea for the user; `research/zoo/nq_es_spread.py`, `verification/zoo/stage193_nq_es_spread.txt`,
    `stage193_nq_es_spread_recent.txt`). Never tested before (187 used ES only to confirm band entries). The spread: NQ's
    lead over ES since the 09:30 open; at the band's checks (10:00-14:00) past k x its 14-session average at that time,
@@ -1475,21 +1475,42 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    / 0.77 at $400, no year above 0.96. Bitcoin's US-hours breaks do not follow through the way NQ's do. Not used
    (Take Profit Trader's allowed products would also need checking).
 
-210. **The NQ / ES lead pair (201) on 14 years: it fails before 2021; do not trade it** (2026-12-04, the user: "keep
-   working until u find something better"; `research/zoo/nq_es_pair_long.py`, `verification/zoo/stage202_pair_long.txt`).
-   201 waited on more history. histdata's 1-minute Nasdaq 100 and S&P 500 index CFDs (Hugging Face
-   elthariel/histdata_fx_1m, Nov 2010 - Mar 2025) give 3,207 paired sessions. Their stamps are New York wall time
-   stored as UTC-5 all year (summer bars an hour late); after that fix the 5-minute returns match the futures set at
-   correlation **0.999 (NQ) / 0.998 (ES)**, and on the overlap the same-day pair P/L at 0.92-0.96. Rules fixed before
-   running: 201 unchanged (follow, k 1.5 / 2.0, no stop, out at the 15:55 bar's open). On the overlap the CFDs give PF
-   1.07 / 1.27 (more pairs than the futures: the futures set's gaps change the 14-session average). **On the years it
-   never saw it loses: 2011-2015 PF 0.46 / 0.51 (every year 0.43-0.65), 2016-2019 PF 0.94 / 0.89**; 2020 0.91 / 0.98,
-   2021-2024 0.99-1.51, Aug 2024 - Mar 2025 1.23 / 0.81. The lead followed through only in the mega-cap tech years
-   (2021-2024); before that NQ's lead over ES faded more often than it ran. 201's numbers were one regime, not an
-   edge. **The pair is not used**: `MnqMesLeadPair.cs` stays a Sim-only research file, the MES account test and the
-   forward paper record are no longer needed.
+210. **The NQ / ES lead pair (201) on 14 years: a real edge, too small for the account; not used** (2026-12-04, the
+   user: "keep working until u find something better"; `research/zoo/nq_es_pair_long.py`,
+   `stage202_pair_long.txt`; `research/zoo/nq_es_pair_account_long.py`, `stage204_pair_account_long.txt`). 201 waited
+   on more history. histdata's 1-minute Nasdaq 100 and S&P 500 index CFDs (Hugging Face elthariel/histdata_fx_1m, Nov
+   2010 - Mar 2025) give 3,207 paired sessions. Their stamps are New York wall time stored as UTC-5 all year (summer
+   bars an hour late); after that fix the 5-minute returns match the futures sets at correlation **0.999 (NQ) / 0.998
+   (ES)**, and the same-day pair P/L at 0.93-0.97. Rules fixed before running: 201 unchanged (follow, k 1.5 / 2.0, no
+   stop, out at the 15:55 bar's open).
+   - A first run on the raw index prices said it fails in 2011-2015 (PF 0.46 / 0.51) and was committed that way; it was
+     wrong. Raw 2011 prices are an eighth of today's, so the fixed costs weighed eight times as much. Scaled as the
+     futures set (each month x 30,661 / its first close) with the costs on the strategy's 1.5 MES a MNQ: **2011-2015 PF
+     1.04 / 1.10, 2016-2019 1.31 / 1.22** (k 1.5 / 2.0), 2020 1.10 / 1.18, Aug 2024 - Mar 2025 1.31 / 0.85; k 1.5 up in
+     13 of 15 years (2015 -$1,450 the worst); before costs 1.20-1.49 in every stretch. The lead does follow through,
+     in every era: 201's edge is real, but its 2020-24 PF (1.34 / 1.82 on the futures) was the good end of it.
+   - The pre-registered account test (201: the pair at 0.5 / 1x MNQ-notional per shipped contract beside the shipped
+     strategy, fresh 50K starts, adopted only with no more starts lost, the median higher and the 10th percentile not
+     lower on every set), pair from the CFDs, the bot from the futures sets: dev 2015-19 passes at k 1.5 (median $12,377
+     to $15,188-15,798, 0 lost), but **unseen 2020 - Mar 2025 fails at every size: 2-15 of 37 starts lost** (shipped
+     0), the 10th percentile $11,491 down to $9,130 / -$1,590. Its single bad days come early, while the cushion is thin.
+   - A follow-up fixed before running: the pair on its own at a fixed 1 or 2 MNQ-notional, only once the account is
+     +$3,500 / +$6,000 (8 variants). No start lost anywhere, but the median moves -$660 to +$1,900 and the 10th
+     percentile drops in most (unseen $11,491 to $9,129-11,157): **none passes both sets**. About $1,300 a year a
+     1-MNQ pair is too little against its swings on this account.
+   Not used. `MnqMesLeadPair.cs` stays a Sim-only research file; the MES export and the forward paper record are no
+   longer needed for a decision.
 
-## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
+211. **The shipped strategy on 2011-2014, four years before its dev set: it holds** (2026-12-04;
+   `research/zoo/band_2011.py`, `verification/zoo/stage203_band_2011.txt`). The same Nasdaq 100 CFD (210's clock fix,
+   scaled as the futures set). Fixed before running: the shipped gap trade and band, FOMC days off, 1 MNQ, the
+   harness's costs; no volume in the CFD, so the VWAP stop is time-weighted, and no news rule. Checks first: on the
+   futures 2015-25 the time-weighted stop changes nothing (PF 1.67 against 1.68, daily correlation 0.99); the CFD on
+   the futures' dates gives PF 1.66 against 1.70 (daily correlation 0.90). **2011-2014: 875 trades, PF 1.34, +$11,049
+   at 1 MNQ, every year up** (2011 1.37, 2012 1.16, 2013 1.07, 2014 1.75); on the CFD every year 2011-2024 is up but
+   2023 (0.96 on the CFD, up on the futures). The band's edge is not a 2015-2025 accident: 14 years, 13-14 of them up.
+
+## The result## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
 |---|---|---|---|---|---|---|

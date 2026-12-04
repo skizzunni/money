@@ -30,14 +30,19 @@ import harness as H  # noqa: E402
 import nq_es_spread as P  # noqa: E402
 
 
-def cfd_days(sub):
+def cfd_days(sub, scale=False):
     df = pd.read_parquet(os.path.join(H.DATA, sub, "ticks.parquet"))
     # The stamps are New York wall time stored as UTC-5 all year (found on the overlap: summer bars sit 60 minutes late,
     # correlation with the futures 0.999 after the fix); back to wall time, then to New York with its DST.
     wall = (pd.DatetimeIndex(df["ts"]) - pd.Timedelta(hours=5)).tz_localize(None)
     idx = wall.tz_localize(H.NY, ambiguous="NaT", nonexistent="NaT")
     df = df.set_index(idx)[["open", "high", "low", "close", "volume"]].astype(float)
-    return H.rth5(df[df.index.notna()])
+    df = df[df.index.notna()]
+    if scale:  # as the futures set (band_2011.cfd_days): each month x 30,661 / its first close
+        f = (30661.0 / df.close.groupby(df.index.tz_localize(None).to_period("M")).transform("first")).to_numpy()
+        for col in ("open", "high", "low", "close"):
+            df[col] = ((df[col].to_numpy() * f) / 0.25).round() * 0.25
+    return H.rth5(df)
 
 
 def pair(nq, es):
@@ -71,28 +76,36 @@ def stats(lab, u):
 
 
 def main() -> None:
-    cfd = pair(cfd_days("hf_nsx"), cfd_days("hf_spx"))
+    raw = pair(cfd_days("hf_nsx"), cfd_days("hf_spx"))
+    cfd = pair(cfd_days("hf_nsx", scale=True), cfd_days("hf_spx"))  # NQ scaled, ES raw: as the futures set
     fut = P.paired()
     print(f"CFD paired sessions: {len(cfd)} ({cfd[0]['d']} to {cfd[-1]['d']}); futures paired: {len(fut)} ({fut[0]['d']} to {fut[-1]['d']})")
     print("Does the CFD data match the futures on the overlap?")
-    check_match(cfd, fut)
+    check_match(raw, fut)
     lo, hi = fut[0]["d"], fut[-1]["d"]
     cut = [pd.Timestamp(s).date() for s in ("2016-01-01", "2020-01-01")]
-    for k in (1.5, 2.0):
-        tf = P.run(fut, "follow", k, "none", exit_open=True)
-        tc = P.run(cfd, "follow", k, "none", exit_open=True)
-        ov = tc[(tc.d >= lo) & (tc.d <= hi)]
-        both = tf.merge(ov, on="d", how="outer", suffixes=("_f", "_c"))
-        same = both.usd_f.notna() & both.usd_c.notna()
-        print(f"\nfollow k {k}: futures {stats('2020-11..2024-07', tf.usd)}")
-        print(f"   CFD same dates {stats('', ov.usd)}; same trade days {int(same.sum())} of {len(tf)} futures / {len(ov)} CFD, "
-              f"$ correlation {np.corrcoef(both.usd_f[same], both.usd_c[same])[0, 1]:.2f}")
-        for lab, m in (("2011-2015 (unseen)", tc.d < cut[0]), ("2016-2019 (unseen)", (tc.d >= cut[0]) & (tc.d < cut[1])),
-                       ("2020-01..2020-10", (tc.d >= cut[1]) & (tc.d < lo)), ("2024-08..2025-03", tc.d > hi)):
-            print("   " + stats(lab, tc.usd[m]))
-        tc["y"] = pd.to_datetime(tc.d).dt.year
-        print("   by year: " + ", ".join(f"{y} {P.pf(g.usd):.2f} ${g.usd.sum():,.0f}" for y, g in tc.groupby("y")))
-        tc.to_csv(os.path.join(H.DATA, f"pair_long_k{k}.csv"), index=False)
+    # First run (kept for the record): raw index prices, costs on 201's MES count. Raw 2011 prices are about an eighth
+    # of today's, so the fixed costs weigh about eight times as much: not a fair test of the early years.
+    # The fair runs: NQ scaled to today's level as the futures set; costs on a fixed 1.5 MES a MNQ (2 MNQ / 3 MES, the
+    # strategy's default) on every year; and before costs (scale-free).
+    for lab, kw, days in (("raw prices, 201's costs (unfair to old years)", {}, raw),
+                          ("NQ scaled, costs at 1.5 MES a MNQ", dict(cost_mes=1.5), cfd),
+                          ("before costs", dict(gross=True), cfd)):
+        print(f"\n=== {lab} ===")
+        for k in (1.5, 2.0):
+            tf = P.run(fut, "follow", k, "none", exit_open=True, **kw)
+            tc = P.run(days, "follow", k, "none", exit_open=True, **kw)
+            ov = tc[(tc.d >= lo) & (tc.d <= hi)]
+            both = tf.merge(ov, on="d", how="outer", suffixes=("_f", "_c"))
+            same = both.usd_f.notna() & both.usd_c.notna()
+            print(f"follow k {k}: futures {stats('2020-11..2024-07', tf.usd)}")
+            print(f"   CFD same dates {stats('', ov.usd)}; same trade days {int(same.sum())} of {len(tf)} futures / {len(ov)} CFD, "
+                  f"$ correlation {np.corrcoef(both.usd_f[same], both.usd_c[same])[0, 1]:.2f}")
+            for lab2, m in (("2011-2015 (unseen)", tc.d < cut[0]), ("2016-2019 (unseen)", (tc.d >= cut[0]) & (tc.d < cut[1])),
+                            ("2020-01..2020-10", (tc.d >= cut[1]) & (tc.d < lo)), ("2024-08..2025-03", tc.d > hi)):
+                print("   " + stats(lab2, tc.usd[m]))
+            tc["y"] = pd.to_datetime(tc.d).dt.year
+            print("   by year: " + ", ".join(f"{y} {P.pf(g.usd):.2f} ${g.usd.sum():,.0f}" for y, g in tc.groupby("y")))
     with open(os.path.join(H.DATA, "pair_long_days.pkl"), "wb") as fh:
         pickle.dump(cfd, fh)
 

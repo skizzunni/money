@@ -1,0 +1,34 @@
+dev: 1185 sessions with the pair's data (2015-01-02 to 2019-12-31)
+  shipped:          49 starts, lost 0, median $12,377, p25 $3,681, p10 $2,197, worst $1,444
+  pair k 2.0: 359 pairs, PF 1.13 (halves 1.01 / 1.24), $2,802 a 1-MNQ pair, daily correlation with shipped 0.20
+    + pair at 0.5x: 49 starts, lost 0, median $14,831, p25 $4,841, p10 $2,422, worst $1,625
+    + pair at 1x: 49 starts, lost 5, median $12,448, p25 $2,852, p10 $871, worst $-1,131
+  pair k 1.5: 571 pairs, PF 1.20 (halves 0.95 / 1.43), $6,049 a 1-MNQ pair, daily correlation with shipped 0.24
+    + pair at 0.5x: 49 starts, lost 0, median $15,798, p25 $4,627, p10 $2,772, worst $1,625
+    + pair at 1x: 49 starts, lost 0, median $15,188, p25 $6,212, p10 $2,297, worst $1,277
+  follow-up: the pair on its own, fixed size, only once the account is ahead
+    k 2.0, from +$3,500, 1 MNQ pair: 49 starts, lost 0, median $12,809, p25 $3,638, p10 $2,105, worst $1,444
+    k 2.0, from +$3,500, 2 MNQ pair: 49 starts, lost 0, median $12,198, p25 $3,594, p10 $1,899, worst $1,444
+    k 2.0, from +$6,000, 1 MNQ pair: 49 starts, lost 0, median $12,696, p25 $3,681, p10 $2,197, worst $1,444
+    k 2.0, from +$6,000, 2 MNQ pair: 49 starts, lost 0, median $13,242, p25 $3,681, p10 $2,197, worst $1,444
+    k 1.5, from +$3,500, 1 MNQ pair: 49 starts, lost 0, median $13,635, p25 $3,496, p10 $2,105, worst $1,444
+    k 1.5, from +$3,500, 2 MNQ pair: 49 starts, lost 0, median $12,313, p25 $3,143, p10 $1,899, worst $1,444
+    k 1.5, from +$6,000, 1 MNQ pair: 49 starts, lost 0, median $13,223, p25 $3,681, p10 $2,197, worst $1,444
+    k 1.5, from +$6,000, 2 MNQ pair: 49 starts, lost 0, median $14,271, p25 $3,681, p10 $2,197, worst $1,444
+unseen_nq: 1096 sessions with the pair's data (2020-01-02 to 2025-03-07)
+  shipped:          37 starts, lost 0, median $19,168, p25 $14,106, p10 $11,491, worst $5,444
+  pair k 2.0: 325 pairs, PF 1.26 (halves 1.39 / 1.05), $6,450 a 1-MNQ pair, daily correlation with shipped 0.21
+    + pair at 0.5x: 37 starts, lost 3, median $20,761, p25 $14,270, p10 $8,751, worst $-1,572
+    + pair at 1x: 37 starts, lost 4, median $21,219, p25 $14,940, p10 $3,521, worst $-2,565
+  pair k 1.5: 539 pairs, PF 1.16 (halves 1.18 / 1.14), $6,795 a 1-MNQ pair, daily correlation with shipped 0.24
+    + pair at 0.5x: 37 starts, lost 2, median $21,568, p25 $14,345, p10 $9,130, worst $-1,853
+    + pair at 1x: 37 starts, lost 15, median $14,267, p25 $-364, p10 $-1,590, worst $-2,258
+  follow-up: the pair on its own, fixed size, only once the account is ahead
+    k 2.0, from +$3,500, 1 MNQ pair: 37 starts, lost 0, median $18,930, p25 $14,710, p10 $11,157, worst $5,966
+    k 2.0, from +$3,500, 2 MNQ pair: 37 starts, lost 0, median $18,797, p25 $14,565, p10 $10,966, worst $5,708
+    k 2.0, from +$6,000, 1 MNQ pair: 37 starts, lost 0, median $19,116, p25 $13,844, p10 $10,333, worst $5,444
+    k 2.0, from +$6,000, 2 MNQ pair: 37 starts, lost 0, median $19,122, p25 $13,392, p10 $9,129, worst $5,419
+    k 1.5, from +$3,500, 1 MNQ pair: 37 starts, lost 0, median $19,552, p25 $14,127, p10 $10,466, worst $5,576
+    k 1.5, from +$3,500, 2 MNQ pair: 37 starts, lost 0, median $19,776, p25 $13,872, p10 $9,330, worst $3,777
+    k 1.5, from +$6,000, 1 MNQ pair: 37 starts, lost 0, median $18,890, p25 $13,549, p10 $10,481, worst $5,444
+    k 1.5, from +$6,000, 2 MNQ pair: 37 starts, lost 0, median $19,592, p25 $13,878, p10 $9,258, worst $4,884

@@ -46,7 +46,7 @@ def paired():
     return out
 
 
-def run(days, mode, k, stop, exit_open=False, detail=None):
+def run(days, mode, k, stop, exit_open=False, detail=None, cost_mes=None, gross=False):
     """One pair a day by the rules above; rows (date, $ after costs). exit_open (the NinjaTrader strategy's rule,
     ninjatrader/Strategies/MnqMesLeadPair.cs: flat BY 15:55): out at the 15:55 bar's open instead of its close. detail: a
     list that gets each pair's bars and both legs' prices (tests/test_ninjatrader_pair.py)."""
@@ -87,7 +87,8 @@ def run(days, mode, k, stop, exit_open=False, detail=None):
                 detail.append(dict(d=x["d"], side=int(side), check=int(mm[j] + 5), entry_mm=int(mm[e]), exit_mm=int(mm[xk]),
                                    n0=float(n0), e0=float(e0), n1=float(n1), e1=float(e1)))
             usd = side * ((n1 - n0) * 2 - (e1 - e0) * 5 * mes)
-            cost = 2 * 0.62 * (1 + mes) + 2 * 0.25 * (2 + 5 * mes)
+            cm = mes if cost_mes is None else cost_mes  # docs 210: a fixed MES count for the costs (whole contracts today)
+            cost = 0.0 if gross else 2 * 0.62 * (1 + cm) + 2 * 0.25 * (2 + 5 * cm)
             rows.append((x["d"], usd - cost))
             break
     return pd.DataFrame(rows, columns=["d", "usd"])
