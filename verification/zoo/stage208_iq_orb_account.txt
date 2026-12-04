@@ -1,0 +1,12 @@
+4. dev:
+   shipped alone: 49 starts, lost 0, median $14,090, p10 $2,514, worst $1,437
+   ORB alone    : 49 starts, lost 7, median $2,771, p10 $-219, worst $-2,053
+   both         : 49 starts, lost 2, median $25,151, p10 $3,721, worst $-6
+4. unseen_nq:
+   shipped alone: 55 starts, lost 0, median $19,067, p10 $13,418, worst $7,920
+   ORB alone    : 55 starts, lost 15, median $9,508, p10 $-774, worst $-1,879
+   both         : 55 starts, lost 14, median $29,463, p10 $-244, worst $-1,753
+4. cfd_2011_14 (no news rule):
+   shipped alone: 39 starts, lost 5, median $2,018, p10 $-169, worst $-1,441
+   ORB alone    : 39 starts, lost 33, median $-691, p10 $-1,920, worst $-2,114
+   both         : 39 starts, lost 27, median $-192, p10 $-1,588, worst $-2,088

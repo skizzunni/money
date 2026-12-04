@@ -1,0 +1,10 @@
+dev: 1247 days; 01:00 price on 1201, both bias candles on 1246
+unseen_nq: 1367 days; 01:00 price on 1361, both bias candles on 1365
+live: 104 days; 01:00 price on 84, both bias candles on 83
+Conti Vault Break            | dev: 1114 tr, win 64%, PF 1.04, $2,085 | unseen_nq: 1479 tr, win 67%, PF 1.09, $6,363 | live: 61 tr, win 57%, PF 0.79, $-714 | passes: False
+Conti overnight-bias ORB     | dev: 473 tr, win 46%, PF 1.22, $10,784 | unseen_nq: 538 tr, win 54%, PF 1.60, $44,383 | live: 36 tr, win 53%, PF 1.86, $3,307 | passes: True
+Conti Drift VWAP (points)    | dev: 3805 tr, win 62%, PF 0.93, $-16,229 | unseen_nq: 4765 tr, win 63%, PF 0.94, $-17,939 | live: 342 tr, win 64%, PF 0.99, $-122 | passes: False
+Conti Drift VWAP (pct)       | dev: 2813 tr, win 59%, PF 1.00, $-74 | unseen_nq: 3968 tr, win 64%, PF 1.09, $35,622 | live: 255 tr, win 55%, PF 0.84, $-3,965 | passes: False
+Conti VWAP pullback (5-min)  | dev: 592 tr, win 64%, PF 0.78, $-6,486 | unseen_nq: 795 tr, win 69%, PF 0.86, $-8,481 | live: 42 tr, win 60%, PF 0.84, $-486 | passes: False
+Harry Sharp 70%              | dev: 11 tr, win 36%, PF 0.68, $-204 | unseen_nq: 16 tr, win 81%, PF 3.43, $1,512 | live: 1 tr, win 0%, PF 0.00, $-100 | passes: False
+Babayan candle range         | dev: 1424 tr, win 19%, PF 0.54, $-28,607 | unseen_nq: 1637 tr, win 16%, PF 0.46, $-53,738 | live: 119 tr, win 19%, PF 0.44, $-3,463 | passes: False

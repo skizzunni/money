@@ -1531,6 +1531,38 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    years the bot's fresh 50K starts were lost only in one 2011 cluster, and only if the news rule had not been there;
    keep the news rule on and the FOMC list current.
 
+213. **The IQCapital channel (56 videos): one strategy with a real edge, a near miss on the account; not used yet**
+   (2026-12-04, the user: "ANALYZE ALL THE VIDEOS", youtube.com/@IQCapital_io; `research/zoo/iqcapital.py`,
+   `research/zoo/iq_orb_checks.py`, `verification/zoo/stage206_iqcapital.txt` - `stage209_iq_orb_follow.txt`). YouTube
+   refuses this machine the videos and their transcripts, so the rules come from public written summaries of each
+   video (youtubesummary.com, videohighlight.com, a TradingView port), not checked against the videos. Of 56 videos
+   (43 hours) about 20 are order flow / footprint / Bookmap / gamma (not testable on bars: Fabio Valentini, Robert
+   Rother, Chris Creamer, Pietro Valastro, Matthias Fernholz, Darius Kehlmann, Zach Boydgen ...), about 20 are
+   discretionary or give no rules in writing, the rest talk / industry; 2WZ137MtCiw was 207. Six coded, rules fixed
+   before running (the docstring lists them and every deviation the data forces), 1 MNQ, PF on dev 2015-19 / unseen
+   2020 - Jun 2025 / live 2026:
+   - Matteo Conti's Vault Break (midnight-Central price + 0.3 ATR barrier, VWAP, 30-minute bars, +40 / -75 points):
+     1.04 / 1.09 / **0.79**. Conti's Drift VWAP (80 / 40-50 points): 0.93 / 0.94 / 0.99 (scaled to price 1.00 / 1.09 /
+     0.84). Conti's VWAP pullback (on 5-minute bars, not his 1-minute): 0.78 / 0.86 / 0.84. Mike Babayan's candle range
+     (sweep and close back inside, 1.5R): 0.54 / 0.46 / 0.44. Harry Sharp's "70%" bias breakout (the PyneSys port's
+     definitions): 11 / 16 / 1 trades, too few to judge. Rejected.
+   - **Conti's overnight-bias opening-range breakout passes**: where 09:30 sits in the overnight range (top third long
+     only, bottom third short only), a 15-minute close beyond the 09:30-09:45 range with ADX(14) > 20, stop 0.3 x the
+     15-session ATR, target 3x, one a day, flat 15:30: **PF 1.22 / 1.60 / 1.86** (473 / 538 / 36 trades, +$10,784 /
+     +$44,383 / +$3,307), 2011-14 on the CFD 1.10 (2013 0.84); every neighbour (k 0.25-0.35, ADX 0-25, target 2-4x)
+     above 1 on dev, unseen and live. But it is not independent of the band: daily correlation 0.31, half its days are
+     band days, and on the band's idle days dev PF 0.70.
+   - On the 50K account (harness.account, the shipped steps, day stop, news rule): **alone it loses 7 of 49 / 15 of
+     55 starts; beside the bot the median nearly doubles ($14,090 to $25,151, $19,067 to $29,463) but 2 / 14 starts
+     are lost** (shipped 0): its stop (0.3 ATR, about $270 a contract) is too wide for the trailing floor. Fails.
+   - A follow-up fixed before running: the stop capped at 100 points (the shipped $200), target 3x, as its own
+     strategy at 1 fixed MNQ: PF 1.21 / 1.67 / 1.49 and **1.22 on 2011-14** (positive in every era). From +$0 it loses
+     2 / 4 starts. **From +$3,500: 0 lost on dev and unseen, median $14,090 to $14,497 and $19,067 to $21,959, the 10th
+     percentile $13,418 to $16,908 on unseen but $2,514 to $2,505 on dev** ($9 lower: by the rule fixed beforehand a
+     fail, in practice neutral there); 2011-14 unchanged (5 lost as shipped without the news rule). The best new
+     candidate since 205, worth about +$2,900 a year at the 2020-25 median; not shipped, as it missed its own bar and
+     would need building (a second MNQ strategy on the same account nets positions with the band on 3-5% of days).
+
 ## The result## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

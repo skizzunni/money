@@ -1,0 +1,20 @@
+1. by set and year (k 0.3, ADX 20, target 3x):
+   dev: 473 tr, win 46%, PF 1.22, $10,784; long 289 tr, win 53%, PF 1.48, $12,090; short 184 tr, win 35%, PF 0.94, $-1,305
+      2015 1.23 $2,496, 2016 0.98 $-288, 2017 1.83 $4,068, 2018 1.24 $2,793, 2019 1.18 $1,716
+   unseen_nq: 538 tr, win 54%, PF 1.60, $44,383; long 322 tr, win 57%, PF 1.63, $26,127; short 216 tr, win 48%, PF 1.55, $18,256
+      2020 1.73 $9,099, 2021 1.28 $3,668, 2022 1.65 $12,391, 2023 1.37 $4,869, 2024 1.51 $5,787, 2025 2.67 $8,570
+   live: 36 tr, win 53%, PF 1.86, $3,307; long 18 tr, win 56%, PF 2.04, $1,605; short 18 tr, win 50%, PF 1.74, $1,702
+      2026 1.86 $3,307
+   cfd_2011_14: 397 tr, win 45%, PF 1.10, $4,676; long 251 tr, win 51%, PF 1.16, $4,012; short 146 tr, win 36%, PF 1.03, $664
+      2010 0.14 $-533, 2011 1.30 $4,130, 2012 1.01 $168, 2013 0.84 $-1,477, 2014 1.25 $2,389
+2. neighbourhood (dev | unseen | live | 2011-14):
+   {'k': 0.25}: 473 tr, win 44%, PF 1.22, $10,243 | 538 tr, win 51%, PF 1.58, $41,174 | 36 tr, win 47%, PF 1.67, $2,513 | 397 tr, win 44%, PF 1.17, $6,874
+   {'k': 0.35}: 473 tr, win 48%, PF 1.21, $10,656 | 538 tr, win 56%, PF 1.58, $45,310 | 36 tr, win 53%, PF 1.75, $3,285 | 397 tr, win 45%, PF 1.03, $1,683
+   {'adx_min': 15.0}: 522 tr, win 46%, PF 1.20, $10,959 | 582 tr, win 53%, PF 1.56, $46,209 | 36 tr, win 50%, PF 1.88, $3,387 | 428 tr, win 45%, PF 1.16, $7,928
+   {'adx_min': 25.0}: 401 tr, win 47%, PF 1.15, $5,971 | 451 tr, win 54%, PF 1.70, $40,712 | 33 tr, win 52%, PF 2.23, $3,465 | 331 tr, win 45%, PF 1.00, $184
+   {'adx_min': 0.0}: 531 tr, win 46%, PF 1.19, $10,924 | 598 tr, win 53%, PF 1.54, $45,808 | 36 tr, win 50%, PF 1.88, $3,387 | 440 tr, win 45%, PF 1.13, $6,793
+   {'tmult': 2.0}: 473 tr, win 46%, PF 1.18, $8,727 | 538 tr, win 54%, PF 1.57, $41,541 | 36 tr, win 53%, PF 1.60, $2,295 | 397 tr, win 46%, PF 1.09, $3,918
+   {'tmult': 4.0}: 473 tr, win 46%, PF 1.21, $10,185 | 538 tr, win 53%, PF 1.58, $43,078 | 36 tr, win 53%, PF 2.04, $3,985 | 397 tr, win 45%, PF 1.09, $4,282
+3. overlap with the shipped strategy (dev + unseen):
+   dev: daily correlation 0.31; ORB days 473, shipped days 557, both 265 (opposite first sides 13); ORB on days the shipped one sits out: 208 tr, win 38%, PF 0.70, $-7,552
+   unseen_nq: daily correlation 0.32; ORB days 538, shipped days 613, both 294 (opposite first sides 17); ORB on days the shipped one sits out: 244 tr, win 48%, PF 1.11, $3,939
