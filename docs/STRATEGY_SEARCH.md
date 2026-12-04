@@ -1436,6 +1436,27 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    (-$2,526), worst 20 days -$7,695 (-$3,766), deepest fall from a high -$9,579 (-$4,790): about twice as large, from
    a cushion that is by then $11,000+; none reaches the floor because the size steps back down as the profit falls.
 
+206. **Docs 197's late-day trade only once the account is far ahead: rejected** (2026-11-30, a research round;
+   `verification/zoo/stage198_gated_late.txt`, run inline with `research/zoo/bigger_sizes.py`'s account). 197 lost
+   starts because it added risk near the floor; gated to +$6,000 or +$11,000 of profit it loses none, but it lowers
+   the median every time (shipped sizes $17,899 to $17,113 / $17,663; with the 205 option $27,041 to $25,198 / $26,025)
+   and the 25th percentile more ($17,397 to $11,385 / $14,426). Since 2020 it has no edge (PF 1.05); safe is not
+   enough. Not used. (Written up 2026-12-04: the Nov 30 edit was lost to a failed shell command.)
+
+207. **The "world champion's" two-candle momentum trigger from a YouTube video: rejected** (2026-12-04, from the video
+   the user sent, IQCapital "Ex-Hedge Fund Manager VS. World Champion (Live Trading)"; `research/zoo/two_candle_momentum.py`,
+   `verification/zoo/stage199_two_candle_momentum.txt`). His rule as stated on camera: in a directional session, two
+   consecutive candles the trade's way of at least 60 ticks (15 NQ points) each, 15-minute candles (5-minute on the day),
+   in at the close, stop beyond the first candle, target 1.5R, adding on each new pair; his own numbers: 0.12R a trade,
+   "made for prop firms, will not beat the benchmark". Grid fixed before running, 8 variants (15 / 5 minutes; 15 points
+   or 0.06% of price; no filter or only the way of the move from the open); one position at a time. 15-minute: PF 1.07-
+   1.12 dev, 1.12-1.14 unseen NQ (+$46-50k on 1 MNQ in 5.5 years), **0.94-0.98 live**; 5-minute: 1.06-1.09 / 1.02-1.04 /
+   0.96-1.03; winners 43-49%, not his 55-60%. One variant (5-minute, 15 points, no filter) is above 1 everywhere, by
+   1.02-1.09. On the account with the $2,000 floor it fails badly: 1 MNQ, 15-minute, **31-38 of 49-55 fresh starts
+   lost**, medians below zero, max drawdown $5.8k-16.9k, worst day -$1,604 to -$2,681 (the shipped strategy on the same
+   days at 1 contract: 0 lost, max drawdown $1.1k-1.6k, worst day -$576 to -$734). A thin edge with wide stops; his
+   "pyramiding" would make the swings larger. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
