@@ -1466,6 +1466,15 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    $13,418 down to $7,009 / -$348, and up to 8 of 55 starts lost (dev up to 3 of 49). The idle days are idle because
    nothing in the tested families has an edge on them. Not used.
 
+209. **The shipped band on Bitcoin (CME Micro Bitcoin, New York hours): rejected** (2026-12-04, the user: "keep working
+   until u find something better"; `research/zoo/btc_band.py`, `verification/zoo/stage201_btc_band.txt`). A new market
+   for the days the MNQ band sits out. History: Binance BTCUSDT perpetual 1-minute bars Jan 2020 - Nov 2026 (it tracks
+   CME's price intraday), 09:30-16:00 New York, weekdays, 1,804 sessions. Fixed before running: the shipped band
+   unchanged (bench.BAND), MBT $0.10 a point, tick 5, $2.50 a side, hard stop $200 or $400 a contract. It trades on 34%
+   of days but loses everywhere: 18% winners, **PF 0.71 (2020-22), 0.86 (2023-25), 0.83 (2026)** at $200, 0.66 / 0.85
+   / 0.77 at $400, no year above 0.96. Bitcoin's US-hours breaks do not follow through the way NQ's do. Not used
+   (Take Profit Trader's allowed products would also need checking).
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
