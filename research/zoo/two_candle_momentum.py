@@ -45,7 +45,7 @@ def bars(d, minutes):
     return out
 
 
-def two_candle(days, i, tick, tf=15, size="pts", trend="none", last=900):
+def two_candle(days, i, tick, tf=15, size="pts", trend="none", last=900, first=0, cap=0.0, max_n=0):
     d = days[i]
     b = bars(d, tf)
     if len(b) < 3:
@@ -54,8 +54,10 @@ def two_candle(days, i, tick, tf=15, size="pts", trend="none", last=900):
     out, busy_until = [], -1
     for j in range(1, len(b)):
         (o1, h1, l1, c1, _e1, _x1), (o2, _h2, _l2, c2, e2, nxt) = b[j - 1], b[j]
-        if e2 > last or nxt >= len(d["mm"]) or nxt <= busy_until:
+        if e2 > last or nxt >= len(d["mm"]) or nxt <= busy_until or e2 < first:
             continue
+        if max_n and len(out) >= max_n:
+            break
         need = 15.0 if size == "pts" else 0.0006 * o0
         up = c1 - o1 >= need and c2 - o2 >= need
         dn = o1 - c1 >= need and o2 - c2 >= need
@@ -69,6 +71,8 @@ def two_candle(days, i, tick, tf=15, size="pts", trend="none", last=900):
         risk = side * (e - stop)
         if risk <= 0:
             continue
+        if cap and risk > cap:  # docs 208: the stop capped (the shipped $200 hard stop = 100 points on 1 MNQ)
+            stop, risk = e - side * cap, cap
         target = round((e + side * 1.5 * risk) / tick) * tick
         px, x, xb, why = H.walk(d, nxt, side, stop, target, 955, tick, at_open=True)
         out.append((side, nxt, px, x, why, xb, risk))

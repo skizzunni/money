@@ -1,0 +1,23 @@
+docs 208: the two-candle trigger as a FILLER for the days the shipped bot does not trade. Fixed before running:
+15-minute candles, 15 points each, stop capped at 50 / 100 points, target 1.5R, at most 1 trade a day, entries
+14:00-15:00 only (after the band's last entry), only on days with no band / gap trade; no filter or the way of the
+move from the open. Added to the shipped strategy in harness.account (shipped sizes, $600 day stop, news rule).
+Adopted only if: filler PF > 1 on dev, unseen AND live; no more starts lost; median and 10th percentile not lower.
+
+dev: 1247 sessions, the bot trades on 557 (45%)
+  cap 50 pts, filter none: 327 filler trades (26% of days), win 39%, PF 0.87, $-2,413 | account: lost 0 -> 3 of 49, median $14,090 -> $9,942, p10 $2,514 -> $1,979, days traded 45% -> 71%
+  cap 50 pts, filter open: 248 filler trades (20% of days), win 42%, PF 0.93, $-1,004 | account: lost 0 -> 3 of 49, median $14,090 -> $11,899, p10 $2,514 -> $1,639, days traded 45% -> 65%
+  cap 100 pts, filter none: 327 filler trades (26% of days), win 44%, PF 0.97, $-677 | account: lost 0 -> 0 of 49, median $14,090 -> $16,021, p10 $2,514 -> $2,563, days traded 45% -> 71%
+  cap 100 pts, filter open: 248 filler trades (20% of days), win 45%, PF 1.05, $816 | account: lost 0 -> 0 of 49, median $14,090 -> $15,492, p10 $2,514 -> $2,336, days traded 45% -> 65%
+
+unseen_nq: 1367 sessions, the bot trades on 613 (45%)
+  cap 50 pts, filter none: 470 filler trades (34% of days), win 40%, PF 0.93, $-1,906 | account: lost 0 -> 0 of 55, median $19,067 -> $17,642, p10 $13,418 -> $10,183, days traded 45% -> 79%
+  cap 50 pts, filter open: 343 filler trades (25% of days), win 40%, PF 0.92, $-1,735 | account: lost 0 -> 0 of 55, median $19,067 -> $18,051, p10 $13,418 -> $10,293, days traded 45% -> 70%
+  cap 100 pts, filter none: 470 filler trades (34% of days), win 43%, PF 0.92, $-3,606 | account: lost 0 -> 8 of 55, median $19,067 -> $15,950, p10 $13,418 -> $-348, days traded 45% -> 79%
+  cap 100 pts, filter open: 343 filler trades (25% of days), win 43%, PF 0.91, $-2,942 | account: lost 0 -> 0 of 55, median $19,067 -> $19,237, p10 $13,418 -> $7,009, days traded 45% -> 70%
+
+live: 104 sessions, the bot trades on 29 (28%)
+  cap 50 pts, filter none: 37 filler trades (36% of days), win 43%, PF 1.01, $19
+  cap 50 pts, filter open: 21 filler trades (20% of days), win 38%, PF 0.93, $-87
+  cap 100 pts, filter none: 37 filler trades (36% of days), win 38%, PF 0.73, $-814
+  cap 100 pts, filter open: 21 filler trades (20% of days), win 24%, PF 0.43, $-1,209

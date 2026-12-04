@@ -1457,6 +1457,15 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    days at 1 contract: 0 lost, max drawdown $1.1k-1.6k, worst day -$576 to -$734). A thin edge with wide stops; his
    "pyramiding" would make the swings larger. Not used.
 
+208. **207's trigger as a filler on the days the bot sits out: rejected** (2026-12-04, the user: "make trades day after
+   day but winning ones"; `research/zoo/two_candle_momentum.py` cap / first / max_n, `verification/zoo/stage200_filler_two_candle.txt`).
+   Fixed before running: 15-minute, 15 points, the stop capped at 50 / 100 points, target 1.5R, at most one trade, only
+   14:00-15:00 (after the band's last entry) and only on days with no band / gap trade; no filter or the way of the move
+   from the open. Trading days rise from 45% to 65-79%, but the filler loses: PF 0.87-1.05 dev, **0.91-0.93 unseen**,
+   0.43-1.01 live (winners 24-45%). Beside the shipped strategy: unseen median -$1,425 to +$170, the 10th percentile
+   $13,418 down to $7,009 / -$348, and up to 8 of 55 starts lost (dev up to 3 of 49). The idle days are idle because
+   nothing in the tested families has an edge on them. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
