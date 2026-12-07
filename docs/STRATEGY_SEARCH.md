@@ -1582,7 +1582,51 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    is still 205's 4 / 5 / 6 contract option (off until the user switches it on; 212: it never engages in a 2011-like
    year).
 
-## The result## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
+215. **The whole toolbox stacked on one account: band + gap, gold, 4 / 5 / 6 contracts and the capped ORB as its own
+   strategy; no start lost anywhere, the 2020-25 median $17,813 to $30,870** (2026-12-07, the user: "there are more
+   ways than one ... you can add multiple ideas into one strategy ... work towards that goal";
+   `research/zoo/max_config.py`, `research/zoo/orb_live.py`, `verification/zoo/stage211_max_config.txt`,
+   `stage212_orb_live.txt`). 214 added one idea at a time inside the bot; here every piece with an edge runs at once,
+   each as it would on the account: the shipped band + gap trade (FOMC days off, news rule, strong-break contract,
+   cushion guard, $600 day stop), the gold carry (MgcOvernightCarry, at most 3 MGC), 205's 4 / 5 / 6 contract steps
+   (+$6,000 / +$8,500 / +$11,000, the day stop x contracts / 3), and 213's overnight-bias ORB with the stop capped at
+   100 points, as its own strategy at 1 fixed MNQ once the account is +$3,500 (not while guarded, FOMC days off). As
+   its own strategy the ORB does not take the place of band trades (214 V3's problem): both run, the account nets the
+   positions. Fixed before running: the pick is the highest dev + unseen median among the configurations with no more
+   starts lost than shipped on every set.
+
+   | configuration | dev 2015-19 median / p10 / worst | unseen 2020-25 median / p10 / worst | 2011-14 median | sessions traded / green (unseen) |
+   |---|---|---|---|---|
+   | C0 shipped | $12,976 / $2,632 / $1,423 | $17,813 / $12,272 / $7,010 | $1,359 | 40% / 16% |
+   | C2 + 4/5/6 | $17,872 / $2,632 / $1,423 | $26,362 / $15,886 / $7,453 | $1,361 | 40% / 16% |
+   | C3 + gold + 4/5/6 | $17,696 / $2,068 / $1,019 | $26,911 / $17,606 / $7,539 | (no gold data) | 43% / 17% |
+   | **C4 + gold + 4/5/6 + ORB** | $17,992 / $2,055 / $1,019 | **$30,870 / $22,171 / $10,238** | (no gold data) | 54% / 22% |
+   | C5 + 4/5/6 + ORB | $18,198 / $2,604 / $1,423 | $30,112 / $19,315 / $8,873 | $1,494 | 51% / 21% |
+
+   No configuration loses a start on any set (49 dev, 55 unseen, 39 2011-14 twelve-month runs). C4 has the highest
+   median; its dev 10th percentile is below shipped ($2,055 vs $2,632), which is gold's doing (C1, gold alone: $2,068),
+   not the ORB's; C5 (no gold) keeps the dev 10th percentile. The ORB alone at 1 MNQ, the rule the strategy trades
+   (below): dev 461 trades PF 1.22 $9,163; unseen 513 PF 1.65 $34,839; live 2026 35 PF 1.48 $1,724; 2011-14 388 PF
+   1.20 $7,460. Caveats: dev and 2011-14 are modest (PF 1.2); the unseen set has been looked at many times by now, so
+   its 1.65 is the optimistic end; on the MNQ Dec 26 contract Jun 29 - Oct 16 2026 its 24 trades netted -$4.
+
+   The ORB as NinjaTrader trades it (`ninjatrader/Strategies/MnqOvernightOrb.cs`; `research/zoo/orb_live.py` the
+   same rule in Python): the fill price is not known when the order goes in, so the stop and target come from the
+   signal candle's close (stop = close less min(0.3 x 15-session ATR, 100 points), target 3x, on the tick grid, set
+   with the entry), the target may fill on the entry bar, out at the 15:30 open. Against the research rule: the same
+   trades, PF 1.22 / 1.65 / 1.48 / 1.20 vs 1.21 / 1.67 / 1.49 / 1.22; the stack C4 $17,992 / $30,870 vs $17,970 /
+   $31,067; passes the fixed check (no start lost, medians above the stack without it). `tests/test_ninjatrader_orb.py`
+   holds the C# to the Python trade for trade (two seeded synthetic sets with longs, shorts, stops, targets and time
+   exits; the profit gate, the cushion guard, FOMC days, a refused exit, wrong charts, too little history, a
+   regular-hours chart); on the real MNQ Dec 26 bars, Jun 29 - Oct 16 2026: 24 of 24 trades the same.
+
+   Setup for C4 (all three on the same account, each on its own chart): MnqCleanBand on its 5-minute MNQ chart with
+   "4 contracts from" 6000, "5 contracts from" 8500, "6 contracts from" 11000 and "Most contracts" 6 (off by default:
+   the user's choice); MgcOvernightCarry on a 5-minute MGC chart; MnqOvernightOrb on a second 5-minute MNQ chart with
+   the ETH trading hours (it needs the overnight bars), defaults as shipped (1 MNQ from +$3,500, cushion guard $1,500,
+   "Highest end-of-day balance" from the prop firm's dashboard as for the other two).
+
+## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
 |---|---|---|---|---|---|---|

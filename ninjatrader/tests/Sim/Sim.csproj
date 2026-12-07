@@ -23,5 +23,6 @@
     <Compile Include="../../Strategies/MnqNoiseV38.cs" />
     <Compile Include="../../Strategies/MnqCleanBand.cs" />
     <Compile Include="../../Strategies/MgcOvernightCarry.cs" />
+    <Compile Include="../../Strategies/MnqOvernightOrb.cs" />
   </ItemGroup>
 </Project>

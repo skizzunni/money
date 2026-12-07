@@ -1,0 +1,27 @@
+1. trades, research rule (iq_orb_checks.orb cap 100) vs the live rule (FOMC days off):
+   dev       research: 461 tr, win 42%, PF 1.21, $8,937
+   dev       live    : 461 tr, win 42%, PF 1.22, $9,163
+   unseen_nq research: 513 tr, win 46%, PF 1.67, $35,668
+   unseen_nq live    : 513 tr, win 46%, PF 1.65, $34,839
+   live      research: 35 tr, win 46%, PF 1.49, $1,733
+   live      live    : 35 tr, win 46%, PF 1.48, $1,724
+   2011-14   research: 388 tr, win 43%, PF 1.22, $8,179
+   2011-14   live    : 388 tr, win 43%, PF 1.20, $7,460
+2. the full stack (max_config), the ORB by the live rule:
+   dev:
+      C0 shipped              : lost 0/49, median $12,976, p10 $2,632, worst $1,423, traded 39% / green 16% of sessions
+      C2 + 4/5/6              : lost 0/49, median $17,872, p10 $2,632, worst $1,423, traded 39% / green 16% of sessions
+      C3 + gold + 4/5/6       : lost 0/49, median $17,696, p10 $2,068, worst $1,019, traded 42% / green 16% of sessions
+      C4 + gold + 4/5/6 + ORB : lost 0/49, median $17,992, p10 $2,055, worst $1,019, traded 49% / green 19% of sessions
+      C5 + 4/5/6 + ORB        : lost 0/49, median $18,198, p10 $2,604, worst $1,423, traded 46% / green 19% of sessions
+   unseen_nq:
+      C0 shipped              : lost 0/55, median $17,813, p10 $12,272, worst $7,010, traded 40% / green 16% of sessions
+      C2 + 4/5/6              : lost 0/55, median $26,362, p10 $15,886, worst $7,453, traded 40% / green 16% of sessions
+      C3 + gold + 4/5/6       : lost 0/55, median $26,911, p10 $17,606, worst $7,539, traded 43% / green 17% of sessions
+      C4 + gold + 4/5/6 + ORB : lost 0/55, median $30,870, p10 $22,171, worst $10,238, traded 54% / green 22% of sessions
+      C5 + 4/5/6 + ORB        : lost 0/55, median $30,112, p10 $19,315, worst $8,873, traded 51% / green 21% of sessions
+   2011-14:
+      C0 shipped              : lost 0/39, median $1,359, p10 $130, worst $-681, traded 35% / green 13% of sessions
+      C2 + 4/5/6              : lost 0/39, median $1,361, p10 $130, worst $-681, traded 35% / green 13% of sessions
+      C5 + 4/5/6 + ORB        : lost 0/39, median $1,494, p10 $130, worst $-681, traded 37% / green 14% of sessions
+3. pass (no more starts lost than shipped, medians above the stack without the ORB): True
