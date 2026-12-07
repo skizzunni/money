@@ -1,0 +1,62 @@
+dev:
+   costs +0 tick a side: C0 shipped        : lost 0/49, median $12,976, p10 $2,632, worst $1,423, lowest cushion $648
+   costs +0 tick a side: C3 (gold + 4/5/6): lost 0/49, median $17,696, p10 $2,068, worst $1,019, lowest cushion $648
+   costs +0 tick a side: + ORB shipped ORB : lost 0/49, median $17,992, p10 $2,055, worst $1,019, lowest cushion $648
+   costs +0 tick a side: + ORB start +$2,000: lost 0/49, median $13,472, p10 $1,605, worst $1,019, lowest cushion $648  <- FAILS
+   costs +0 tick a side: + ORB start +$5,000: lost 0/49, median $16,834, p10 $2,068, worst $1,019, lowest cushion $648  <- FAILS
+   costs +0 tick a side: + ORB cap 75      : lost 0/49, median $17,840, p10 $2,055, worst $1,019, lowest cushion $648
+   costs +0 tick a side: + ORB cap 125     : lost 0/49, median $17,870, p10 $2,055, worst $1,019, lowest cushion $648
+   costs +0 tick a side: + ORB ADX 15      : lost 0/49, median $15,585, p10 $2,055, worst $1,019, lowest cushion $648  <- FAILS
+   costs +0 tick a side: + ORB ADX 25      : lost 0/49, median $17,765, p10 $2,116, worst $1,019, lowest cushion $648
+   costs +0 tick a side: + ORB stop 0.25 ATR: lost 0/49, median $18,029, p10 $2,060, worst $1,019, lowest cushion $648
+   costs +0 tick a side: + ORB stop 0.35 ATR: lost 0/49, median $17,992, p10 $2,052, worst $1,019, lowest cushion $648
+   costs +0 tick a side: + ORB target 2.5x : lost 0/49, median $17,792, p10 $2,055, worst $1,019, lowest cushion $648
+   costs +0 tick a side: + ORB target 3.5x : lost 0/49, median $17,952, p10 $2,055, worst $1,019, lowest cushion $648
+   costs +1 tick a side: C0 shipped        : lost 0/49, median $12,772, p10 $2,093, worst $1,354, lowest cushion $631
+   costs +1 tick a side: C3 (gold + 4/5/6): lost 0/49, median $16,380, p10 $1,366, worst $-238, lowest cushion $631
+   costs +1 tick a side: + ORB shipped ORB : lost 0/49, median $14,544, p10 $1,366, worst $-238, lowest cushion $631  <- FAILS
+unseen_nq:
+   costs +0 tick a side: C0 shipped        : lost 0/55, median $17,813, p10 $12,272, worst $7,010, lowest cushion $733
+   costs +0 tick a side: C3 (gold + 4/5/6): lost 0/55, median $26,911, p10 $17,606, worst $7,539, lowest cushion $733
+   costs +0 tick a side: + ORB shipped ORB : lost 0/55, median $30,870, p10 $22,171, worst $10,238, lowest cushion $733
+   costs +0 tick a side: + ORB start +$2,000: lost 0/55, median $30,220, p10 $16,401, worst $9,923, lowest cushion $626
+   costs +0 tick a side: + ORB start +$5,000: lost 0/55, median $30,003, p10 $19,967, worst $9,923, lowest cushion $733
+   costs +0 tick a side: + ORB cap 75      : lost 0/55, median $30,545, p10 $20,229, worst $9,567, lowest cushion $733
+   costs +0 tick a side: + ORB cap 125     : lost 0/55, median $31,739, p10 $21,674, worst $9,304, lowest cushion $733
+   costs +0 tick a side: + ORB ADX 15      : lost 0/55, median $30,944, p10 $22,437, worst $10,144, lowest cushion $733
+   costs +0 tick a side: + ORB ADX 25      : lost 0/55, median $30,472, p10 $21,668, worst $9,477, lowest cushion $733
+   costs +0 tick a side: + ORB stop 0.25 ATR: lost 0/55, median $30,890, p10 $22,170, worst $10,199, lowest cushion $733
+   costs +0 tick a side: + ORB stop 0.35 ATR: lost 0/55, median $30,870, p10 $22,171, worst $10,238, lowest cushion $733
+   costs +0 tick a side: + ORB target 2.5x : lost 0/55, median $30,738, p10 $21,861, worst $9,828, lowest cushion $733
+   costs +0 tick a side: + ORB target 3.5x : lost 0/55, median $30,902, p10 $21,994, worst $9,833, lowest cushion $733
+   costs +1 tick a side: C0 shipped        : lost 0/55, median $16,388, p10 $10,577, worst $5,887, lowest cushion $699
+   costs +1 tick a side: C3 (gold + 4/5/6): lost 0/55, median $23,444, p10 $15,961, worst $5,302, lowest cushion $709
+   costs +1 tick a side: + ORB shipped ORB : lost 0/55, median $28,232, p10 $15,914, worst $4,858, lowest cushion $709
+2011-14:
+   costs +0 tick a side: C0 shipped        : lost 0/39, median $1,359, p10 $130, worst $-681, lowest cushion $154
+   costs +0 tick a side: C2 (4/5/6)       : lost 0/39, median $1,361, p10 $130, worst $-681, lowest cushion $154
+   costs +0 tick a side: + ORB shipped ORB : lost 0/39, median $1,494, p10 $130, worst $-681, lowest cushion $154
+   costs +0 tick a side: + ORB start +$2,000: lost 0/39, median $1,112, p10 $130, worst $-681, lowest cushion $154  <- FAILS
+   costs +0 tick a side: + ORB start +$5,000: lost 0/39, median $1,361, p10 $130, worst $-681, lowest cushion $154  <- FAILS
+   costs +0 tick a side: + ORB cap 75      : lost 0/39, median $1,358, p10 $130, worst $-681, lowest cushion $154  <- FAILS
+   costs +0 tick a side: + ORB cap 125     : lost 0/39, median $1,529, p10 $130, worst $-681, lowest cushion $154
+   costs +0 tick a side: + ORB ADX 15      : lost 0/39, median $1,494, p10 $130, worst $-681, lowest cushion $154
+   costs +0 tick a side: + ORB ADX 25      : lost 0/39, median $1,494, p10 $130, worst $-681, lowest cushion $154
+   costs +0 tick a side: + ORB stop 0.25 ATR: lost 0/39, median $1,487, p10 $130, worst $-681, lowest cushion $154
+   costs +0 tick a side: + ORB stop 0.35 ATR: lost 0/39, median $1,494, p10 $130, worst $-681, lowest cushion $154
+   costs +0 tick a side: + ORB target 2.5x : lost 0/39, median $1,494, p10 $130, worst $-681, lowest cushion $154
+   costs +0 tick a side: + ORB target 3.5x : lost 0/39, median $1,494, p10 $130, worst $-681, lowest cushion $154
+   costs +1 tick a side: C0 shipped        : lost 0/39, median $1,125, p10 $215, worst $-739, lowest cushion $74
+   costs +1 tick a side: C2 (4/5/6)       : lost 0/39, median $1,176, p10 $215, worst $-739, lowest cushion $74
+   costs +1 tick a side: + ORB shipped ORB : lost 0/39, median $1,237, p10 $215, worst $-739, lowest cushion $74
+pass (1 and 2): False
+4. 2026-06-29 to 2026-11-23 (report only; the ORB alone 35 days, $1,724 at 1 MNQ):
+   from $50,000: shipped $11,892 (lowest cushion $1,652); 4/5/6 + ORB $16,749 (lowest cushion $1,652); lost False / False
+   from $53,500: shipped $14,755 (lowest cushion $3,192); 4/5/6 + ORB $26,629 (lowest cushion $3,173); lost False / False
+5. window by window: the stack with the ORB less without it (C4 - C3; 2011-14 C5 - C2)
+   dev costs +0: the ORB helps 41% of 49 windows, mean $-7, median $+0, worst $-6,198, best $+3,509
+   dev costs +1: the ORB helps 35% of 49 windows, mean $-245, median $+0, worst $-5,008, best $+2,550
+   unseen_nq costs +0: the ORB helps 91% of 55 windows, mean $+3,914, median $+4,115, worst $-2,433, best $+7,559
+   unseen_nq costs +1: the ORB helps 89% of 55 windows, mean $+3,919, median $+4,127, worst $-3,322, best $+8,941
+   2011-14 costs +0: the ORB helps 23% of 39 windows, mean $+329, median $+0, worst $-1,029, best $+3,017
+   2011-14 costs +1: the ORB helps 18% of 39 windows, mean $+132, median $+0, worst $-1,009, best $+1,604

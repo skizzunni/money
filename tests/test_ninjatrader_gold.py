@@ -280,3 +280,36 @@ def test_gold_wrong_chart_trades_nothing(sim, tmp_path, minutes, props, want):  
     assert sum(want in x for x in out if x.startswith("P,")) == 1
     assert any(want in x for x in out if x.startswith("D,"))
     assert _gtrades(run(sim, path, MaxContracts=3, StartProfit=5000))
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_gold_account_flattened_outside_sends_nothing(sim, tmp_path):  # noqa: F811
+    """Docs 217: the account flattened outside the strategy during a gold trade: no "No stop" market exit (it would open
+    a new position with no stop), no time exit, no new entry; it says so."""
+    days = synthetic_gold()
+    path = tmp_path / "g.csv"
+    write_gold(days, path)
+    live = {"SimRealtimeFrom": 276 * 20, "MaxContracts": 1, "StartProfit": 5000, "CushionGuard": 0}
+    base = _gtrades(run(sim, path, **live))
+    t = next(t for t in base if int(t[1]) > 276 * 20 and int(t[3]) - int(t[1]) >= 4)
+    e, side = int(t[1]), int(t[0])
+    out = run(sim, path, **live, SimForeignPosition=f"{e + 1}:{10**7}:{-side}", SimBrokerCancelStopAt=e + 1)
+    orders = [x.split(",")[1:] for x in out if x.startswith("O,")]
+    assert not [o for o in orders if int(o[0]) > e + 1]
+    assert not [t for t in _gtrades(out) if t[5] == "No stop"]
+    assert any("flattened outside the strategy" in x for x in out if x.startswith("P,"))
+    assert any("STOPPED" in x for x in out if x.startswith("D,"))
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_gold_late_fill_still_out_by_1415(sim, tmp_path):  # noqa: F811
+    """Docs 217: an entry whose fill is reported bars later: the 14:15 exit still comes the same day."""
+    days = synthetic_gold()
+    path = tmp_path / "g.csv"
+    idx = write_gold(days, path)
+    out = run(sim, path, MaxContracts=1, StartProfit=5000, SimHoldEntryBars=2)
+    tt = _gtrades(out)
+    assert any(t[5] == "Time exit" for t in tt)
+    for t in tt:
+        (d0, _), (d1, k1) = idx[int(t[1])], idx[int(t[3])]
+        assert d1 == d0 and days[d1]["mm"][k1] <= 1215

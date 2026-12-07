@@ -163,6 +163,7 @@ namespace NinjaTrader.NinjaScript
     public enum EntryHandling { AllEntries, UniqueEntries }
     public enum StopTargetHandling { PerEntryExecution, ByStrategyPosition }
     public enum RealtimeErrorHandling { IgnoreAllErrors, StopCancelClose, StopCancelCloseIgnoreRejects }
+    public enum ConnectionLossHandling { KeepRunning, Recalculate, StopStrategy }
     public enum Priority { High, Low, Medium }
 
     [AttributeUsage(AttributeTargets.Property)]
@@ -258,6 +259,7 @@ namespace NinjaTrader.NinjaScript.Strategies
         public bool IsExitOnSessionCloseStrategy, TraceOrders, IsInstantiatedOnEachOptimizationIteration;
         public int ExitOnSessionCloseSeconds;  // not modelled: the stand-in has no trading-hours template
         public StartBehavior StartBehavior;
+        public ConnectionLossHandling ConnectionLossHandling = ConnectionLossHandling.Recalculate;  // not modelled
         public RealtimeErrorHandling RealtimeErrorHandling;
         public Position Position = new Position();
         public SystemPerformance SystemPerformance = new SystemPerformance();
@@ -318,6 +320,9 @@ namespace NinjaTrader.NinjaScript.Strategies
         // have the broker cancel it on these bars (the position then has no stop until it is placed again)
         public bool SimStopUpdates { get; set; }
         public string SimCancelStopsAt { get; set; }
+        // tests: on this bar (before its stop / target checks) the broker cancels the open position's stops, whatever the
+        // strategy did; reported as Cancelled (the position has no stop until the strategy acts)
+        public int SimBrokerCancelStopAt { get; set; }
         void StopUpdate(Lot lot, OrderState st)
         {
             if (!SimStopUpdates)
@@ -602,6 +607,8 @@ namespace NinjaTrader.NinjaScript.Strategies
 
         public void ExitLong(string signalName, string fromEntrySignal) { Exit(1, signalName, fromEntrySignal); }
         public void ExitShort(string signalName, string fromEntrySignal) { Exit(-1, signalName, fromEntrySignal); }
+        public void ExitLong(string signalName) { Exit(1, signalName, ""); }  // the whole position
+        public void ExitShort(string signalName) { Exit(-1, signalName, ""); }
 
         // the strategy's closed trades, as NinjaTrader keeps them: all of them, and those closed live (RealTimeTrades)
         void Record(Lot lot, int i, double price, string why, int parts)
@@ -826,6 +833,14 @@ namespace NinjaTrader.NinjaScript.Strategies
                     pend.Clear();
                 }
                 FillLimits(i, o[i], h[i], l[i]);
+                if (SimBrokerCancelStopAt > 0 && i == SimBrokerCancelStopAt && Position.MarketPosition != MarketPosition.Flat)
+                    foreach (Lot lot in lots)
+                    {
+                        lot.Stop = double.NaN;
+                        Order so = new Order();
+                        so.Name = "Stop loss"; so.FromEntrySignal = lot.Name; so.Quantity = lot.Qty; so.OrderState = OrderState.Cancelled;
+                        OnOrderUpdate(so, 0, 0, lot.Qty, 0, 0, OrderState.Cancelled, Time[0], ErrorCode.NoError, "cancelled by the broker");
+                    }
                 // each lot's attached stop, then its take-profit
                 if (Position.MarketPosition != MarketPosition.Flat)
                 {

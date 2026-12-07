@@ -142,7 +142,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 NewsSkipFrom = 2;
                 NewsSkipTo = 3;
                 FomcSkip = true;  // docs 180
-                FomcDates = "2011-01-26,2011-03-15,2011-04-27,2011-06-22,2011-08-09,2011-09-21,2011-11-02,2011-12-13,2012-01-25,2012-03-13,2012-04-25,2012-06-20,2012-08-01,2012-09-13,2012-10-24,2012-12-12,2013-01-30,2013-03-20,2013-05-01,2013-06-19,2013-07-31,2013-09-18,2013-10-30,2013-12-18,2014-01-29,2014-03-19,2014-04-30,2014-06-18,2014-07-30,2014-09-17,2014-10-29,2014-12-17,2015-01-28,2015-03-18,2015-04-29,2015-06-17,2015-07-29,2015-09-17,2015-10-28,2015-12-16,2016-01-27,2016-03-16,2016-04-27,2016-06-15,2016-07-27,2016-09-21,2016-11-02,2016-12-14,2017-02-01,2017-03-15,2017-05-03,2017-06-14,2017-07-26,2017-09-20,2017-11-01,2017-12-13,2018-01-31,2018-03-21,2018-05-02,2018-06-13,2018-08-01,2018-09-26,2018-11-08,2018-12-19,2019-01-30,2019-03-20,2019-05-01,2019-06-19,2019-07-31,2019-09-18,2019-10-30,2019-12-11,2020-01-29,2020-04-29,2020-06-10,2020-07-29,2020-09-16,2020-11-05,2020-12-16,2021-01-27,2021-03-17,2021-04-28,2021-06-16,2021-07-28,2021-09-22,2021-11-03,2021-12-15,2022-01-26,2022-03-16,2022-05-04,2022-06-15,2022-07-27,2022-09-21,2022-11-02,2022-12-14,2023-02-01,2023-03-22,2023-05-03,2023-06-14,2023-07-26,2023-09-20,2023-11-01,2023-12-13,2024-01-31,2024-03-20,2024-05-01,2024-06-12,2024-07-31,2024-09-18,2024-11-07,2024-12-18,2025-01-29,2025-03-19,2025-05-07,2025-06-18,2025-07-30,2025-09-17,2025-10-29,2025-12-10,2026-01-28,2026-03-18,2026-04-29,2026-06-17,2026-07-29,2026-09-16,2026-10-28,2026-12-09,2027-01-27,2027-03-17,2027-04-28,2027-06-09,2027-07-28,2027-09-15,2027-10-27,2027-11-17";
+                FomcDates = "2011-01-26,2011-03-15,2011-04-27,2011-06-22,2011-08-09,2011-09-21,2011-11-02,2011-12-13,2012-01-25,2012-03-13,2012-04-25,2012-06-20,2012-08-01,2012-09-13,2012-10-24,2012-12-12,2013-01-30,2013-03-20,2013-05-01,2013-06-19,2013-07-31,2013-09-18,2013-10-30,2013-12-18,2014-01-29,2014-03-19,2014-04-30,2014-06-18,2014-07-30,2014-09-17,2014-10-29,2014-12-17,2015-01-28,2015-03-18,2015-04-29,2015-06-17,2015-07-29,2015-09-17,2015-10-28,2015-12-16,2016-01-27,2016-03-16,2016-04-27,2016-06-15,2016-07-27,2016-09-21,2016-11-02,2016-12-14,2017-02-01,2017-03-15,2017-05-03,2017-06-14,2017-07-26,2017-09-20,2017-11-01,2017-12-13,2018-01-31,2018-03-21,2018-05-02,2018-06-13,2018-08-01,2018-09-26,2018-11-08,2018-12-19,2019-01-30,2019-03-20,2019-05-01,2019-06-19,2019-07-31,2019-09-18,2019-10-30,2019-12-11,2020-01-29,2020-04-29,2020-06-10,2020-07-29,2020-09-16,2020-11-05,2020-12-16,2021-01-27,2021-03-17,2021-04-28,2021-06-16,2021-07-28,2021-09-22,2021-11-03,2021-12-15,2022-01-26,2022-03-16,2022-05-04,2022-06-15,2022-07-27,2022-09-21,2022-11-02,2022-12-14,2023-02-01,2023-03-22,2023-05-03,2023-06-14,2023-07-26,2023-09-20,2023-11-01,2023-12-13,2024-01-31,2024-03-20,2024-05-01,2024-06-12,2024-07-31,2024-09-18,2024-11-07,2024-12-18,2025-01-29,2025-03-19,2025-05-07,2025-06-18,2025-07-30,2025-09-17,2025-10-29,2025-12-10,2026-01-28,2026-03-18,2026-04-29,2026-06-17,2026-07-29,2026-09-16,2026-10-28,2026-12-09,2027-01-27,2027-03-17,2027-04-28,2027-06-09,2027-07-28,2027-09-15,2027-10-27,2027-11-17,2028-01-26";
                 CushionGuard = 1500;
                 GuardDayStopShare = 0.25;
                 TrailingDrawdown = 2000;
@@ -434,6 +434,7 @@ namespace NinjaTrader.NinjaScript.Strategies
         }
 
         bool wrongSaid;
+        bool halted;  // docs 217: the account was flattened outside the strategy: no more orders until re-enabled
 
         protected override void OnBarUpdate()
         {
@@ -445,9 +446,12 @@ namespace NinjaTrader.NinjaScript.Strategies
                     Draw.TextFixed(this, "clean_dash", "MNQ Clean Band | " + wrong, TextPosition.TopRight);
                 return;
             }
-            Bar();
+            if (!halted)
+                Bar();
             CheckNoStop(true);
-            if (State == State.Realtime || CurrentBar >= Bars.Count - 2)
+            if (halted)
+                Draw.TextFixed(this, "clean_dash", "MNQ Clean Band | STOPPED: the account was flattened outside the strategy - check Positions, then disable and re-enable it", TextPosition.TopRight);
+            else if (State == State.Realtime || CurrentBar >= Bars.Count - 2)
                 Dashboard();
         }
 
@@ -550,6 +554,11 @@ namespace NinjaTrader.NinjaScript.Strategies
 
             int flatAt = FlatBy(Time[0]);
             if (pos != 0 && end >= flatAt)  // out at the 15:55 open (a half day: 5 minutes before its early close)
+            {
+                Exit("Session end");
+                return;
+            }
+            if (mp != 0 && pos == 0 && gapPos == 0 && !exiting && end >= flatAt)  // docs 217: a fill reported late
             {
                 Exit("Session end");
                 return;
@@ -693,11 +702,13 @@ namespace NinjaTrader.NinjaScript.Strategies
         {
             int d = Position.MarketPosition == MarketPosition.Long ? 1 : Position.MarketPosition == MarketPosition.Short ? -1 : pos;
             bool gapLeg = gapPos != 0 && pos == 0;
-            string from = gapLeg ? (d > 0 ? "GapLong" : "GapShort") : (d > 0 ? "Long" : "Short");
+            // docs 217: neither leg known (its fill was reported late): the whole position
+            string from = pos == 0 && gapPos == 0 ? "" : gapLeg ? (d > 0 ? "GapLong" : "GapShort") : (d > 0 ? "Long" : "Short");
             exitRefused = false;
             exitBar = CurrentBar;
             exitFrom = from;
-            if (d > 0) ExitLong(why, from); else ExitShort(why, from);
+            if (from == "") { if (d > 0) ExitLong(why); else ExitShort(why); }
+            else if (d > 0) ExitLong(why, from); else ExitShort(why, from);
             exiting = true;
             pos = 0;
             gapPos = 0;
@@ -712,7 +723,8 @@ namespace NinjaTrader.NinjaScript.Strategies
             Print(Time[0] + "  Clean band: the exit was not filled - sending it again (" + (mp > 0 ? "long" : "short") + ")");
             exitRefused = false;
             exitBar = CurrentBar;
-            if (mp > 0) ExitLong("Exit retry", exitFrom); else ExitShort("Exit retry", exitFrom);
+            if (exitFrom == "") { if (mp > 0) ExitLong("Exit retry"); else ExitShort("Exit retry"); }
+            else if (mp > 0) ExitLong("Exit retry", exitFrom); else ExitShort("Exit retry", exitFrom);
             return true;
         }
 
@@ -780,6 +792,15 @@ namespace NinjaTrader.NinjaScript.Strategies
             if (!atClose && (DateTime.UtcNow - stopGoneUtc).TotalSeconds < 2.0)
                 return;
             stopGone = false;
+            // docs 217: the account flat while the strategy still holds its trade: the account was flattened outside it
+            // (Flatten, the prop firm): a market exit now would open a new position with no stop; stop sending orders
+            if (State == State.Realtime && PositionAccount != null && PositionAccount.MarketPosition == MarketPosition.Flat)
+            {
+                halted = true;
+                Print(Time[0] + "  Clean band: the stop is gone and the account is flat (flattened outside the strategy) - " +
+                      "no exit sent, no more orders until the strategy is disabled and enabled again");
+                return;
+            }
             Print(Time[0] + "  Clean band: no stop on the open position - closing it at market");
             Exit("No stop");
         }

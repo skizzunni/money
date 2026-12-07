@@ -740,7 +740,7 @@ def test_clean_band_fomc_days(sim, tmp_path):  # noqa: F811
 @pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
 def test_clean_band_fomc_list_running_out(sim, tmp_path):  # noqa: F811
     """Docs 185: within 30 days of the FOMC list's last date the chart and the Output window say to add next year's
-    dates (once in the Output window); the shipped list (to Nov 2027) and FomcSkip off say nothing; trades unchanged."""
+    dates (once in the Output window); the shipped list (to Jan 2028) and FomcSkip off say nothing; trades unchanged."""
     days = synthetic_days()
     path = tmp_path / "bars.csv"
     write_bars(days, path)
@@ -753,3 +753,39 @@ def test_clean_band_fomc_list_running_out(sim, tmp_path):  # noqa: F811
         assert not any("FOMC DATES" in x or "FOMC dates end" in x for x in o)
     assert [x for x in out if x.startswith("T,")] == [x for x in _run_all(sim, path, FomcDates="2026-01-28,2027-11-17")
                                                       if x.startswith("T,")]
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_clean_band_account_flattened_outside_sends_nothing(sim, tmp_path):  # noqa: F811
+    """Docs 217: the account flattened outside the strategy (Flatten, the prop firm) during a trade: its stop is gone
+    and the account is flat; no "No stop" market exit (it would open a new position with no stop), no stop move, no
+    time exit, no new entry; it says so in the Output window and on the chart."""
+    days = synthetic_days()
+    path = tmp_path / "bars.csv"
+    write_bars(days, path)
+    live = {"SimRealtimeFrom": 30 * 78, "MaxContracts": 1, "DayStop": 0}
+    trades = [x.split(",")[1:] for x in _run_all(sim, path, **live) if x.startswith("T,")]
+    t = next(t for t in trades if int(t[1]) > 30 * 78 and int(t[3]) - int(t[1]) >= 4)
+    e, side = int(t[1]), int(t[0])
+    out = _run_all(sim, path, **live, SimForeignPosition=f"{e + 1}:{10**7}:{-side}", SimBrokerCancelStopAt=e + 1)
+    orders = [x.split(",")[1:] for x in out if x.startswith("O,")]
+    assert not [o for o in orders if int(o[0]) > e + 1]
+    assert not [x for x in out if x.startswith("T,") and x.split(",")[6] == "No stop"]
+    assert any("flattened outside the strategy" in x for x in out if x.startswith("P,"))
+    assert any("STOPPED" in x for x in out if x.startswith("D,"))
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_clean_band_late_fill_still_out_the_same_day(sim, tmp_path):  # noqa: F811
+    """Docs 217: entries whose fill is reported bars later (a slow connection): every trade is still out the same
+    session, by the 15:55 exit at the latest, never carried to the next day."""
+    days = synthetic_days()
+    path = tmp_path / "bars.csv"
+    idx = write_bars(days, path)
+    out = _run_all(sim, path, MaxContracts=1, DayStop=0, SimHoldEntryBars=2)
+    tt = [x.split(",")[1:] for x in out if x.startswith("T,")]
+    assert len(tt) >= 10
+    assert not [x for x in out if "LOG:" in x or "Exception" in x]
+    for t in tt:
+        (d0, _), (d1, _) = idx[int(t[1])], idx[int(t[3])]
+        assert d1 == d0, t

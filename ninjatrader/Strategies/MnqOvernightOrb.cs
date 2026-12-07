@@ -12,9 +12,13 @@
 //   * the stop: that close less r, r = min(K (0.3) x the average true range of the last 15 regular sessions, MaxStop
 //     (100 points, $200 a MNQ)); the target: the close plus TargetX (3) x r; both on the tick grid, set with the entry;
 //   * out at market at the 15:25 bar's close (filled at the 15:30 open; a holiday's early close: 5 minutes before it);
-//     one trade a day; FOMC statement days off; no trade while the account is under CushionGuard $ above its floor.
+//     one trade a day (the day's first break only); FOMC statement days and early-close days off; no trade on a day
+//     that starts under CushionGuard $ above the account's floor.
 // research/zoo/orb_live.py orb_live is the same rule in Python and tests/test_ninjatrader_orb.py holds the two to
 // trade-for-trade agreement on the NinjaTrader stand-in.
+// RESULT (docs 216, 2026-12-07): optional. In the full stack it never lost an account or brought one closer to its
+// floor; it added about $3,900 a year in 2020-25 (91% of 12-month windows) and about nothing in 2011-19. A bet that
+// the fast markets of 2020-2026 continue, not a proven edge for every market.
 #region Using declarations
 using System;
 using System.Collections.Generic;
@@ -87,7 +91,8 @@ namespace NinjaTrader.NinjaScript.Strategies
         DateTime day = DateTime.MinValue;
         double onHigh, onLow, open0 = double.NaN, orHigh, orLow, cH, cL, atr = double.NaN;
         int onBars, bias, candles, cBars, cStart = -1;
-        bool tradedToday, fomcToday, allowed, entryPending, exiting, stopGone;
+        bool tradedToday, fomcToday, allowed, exiting, stopGone, halfDay;
+        bool halted;  // docs 217: the account was flattened outside the strategy: no more orders until it is re-enabled
         int pos;
         DateTime posDay = DateTime.MinValue, stopGoneUtc = DateTime.MinValue;
         int exitBar = -1;
@@ -112,6 +117,9 @@ namespace NinjaTrader.NinjaScript.Strategies
                 BarsRequiredToTrade = 0;
                 StartBehavior = StartBehavior.WaitUntilFlat;
                 RealtimeErrorHandling = RealtimeErrorHandling.StopCancelCloseIgnoreRejects;
+                // docs 217: the replayed history does not hold the live trade (the profit gate), so a reconnect must not
+                // recalculate (that would cancel the live stop and target): keep running with the orders in place
+                ConnectionLossHandling = ConnectionLossHandling.KeepRunning;
                 K = 0.3;
                 MaxStop = 100;
                 TargetX = 3.0;
@@ -128,7 +136,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 TrailingDrawdown = 2000;
                 HighestBalance = 0;
                 FomcSkip = true;
-                FomcDates = "2025-01-29,2025-03-19,2025-05-07,2025-06-18,2025-07-30,2025-09-17,2025-10-29,2025-12-10,2026-01-28,2026-03-18,2026-04-29,2026-06-17,2026-07-29,2026-09-16,2026-10-28,2026-12-09,2027-01-27,2027-03-17,2027-04-28,2027-06-09,2027-07-28,2027-09-15,2027-10-27,2027-11-17";
+                FomcDates = "2025-01-29,2025-03-19,2025-05-07,2025-06-18,2025-07-30,2025-09-17,2025-10-29,2025-12-10,2026-01-28,2026-03-18,2026-04-29,2026-06-17,2026-07-29,2026-09-16,2026-10-28,2026-12-09,2027-01-27,2027-03-17,2027-04-28,2027-06-09,2027-07-28,2027-09-15,2027-10-27,2027-11-17,2028-01-26";
             }
             else if (State == State.DataLoaded)
             {
@@ -238,6 +246,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             onHigh = double.MinValue; onLow = double.MaxValue; onBars = 0;
             open0 = double.NaN; bias = 0; candles = 0; cBars = 0; cStart = -1;
             tradedToday = false;
+            halfDay = false;
             fomcToday = FomcSkip && fomcSet != null && fomcSet.Contains(date.Date);
             atr = double.NaN;
             if (hist.Count >= 16)
@@ -273,7 +282,8 @@ namespace NinjaTrader.NinjaScript.Strategies
                     Draw.TextFixed(this, "orb_dash", "MNQ Overnight ORB | " + wrong, TextPosition.TopRight);
                 return;
             }
-            Bar();
+            if (!halted)
+                Bar();
             CheckNoStop(true);
             if (State == State.Realtime || CurrentBar >= Bars.Count - 2)
                 Draw.TextFixed(this, "orb_dash", "MNQ Overnight ORB | " + status + " | " + Contracts + " MNQ | today $" +
@@ -306,15 +316,14 @@ namespace NinjaTrader.NinjaScript.Strategies
                 pos = 0;
                 exiting = false;
             }
-            if (entryPending && mp != 0)
+            else if (pos == 0 && !exiting)  // the strategy's own position, however late its fill was reported (docs 217)
             {
                 pos = mp;
                 posDay = day;
             }
-            entryPending = false;
-            if (pos != 0 && posDay != day)  // the session ended before the exit: out now
+            if (pos != 0 && !exiting && posDay != day)  // the session ended before the exit: out now
                 Exit("Session end");
-            else if (pos != 0 && mm + 5 >= FlatBy(Time[0]) && mm < 1020)
+            else if (pos != 0 && !exiting && mm + 5 >= FlatBy(Time[0]) && mm < 1020)
                 Exit("Time exit");
             // the bar still counts for the ranges, the candles and the ADX below
 
@@ -334,6 +343,9 @@ namespace NinjaTrader.NinjaScript.Strategies
             rth.C = Close[0];
             if (mm == 570)
             {
+                // docs 217: a session ending before 16:00 (a holiday's early close) is not a research day (harness.rth5
+                // keeps sessions of 76+ bars): no trade, and its candles stay out of the ADX
+                halfDay = FlatBy(Time[0]) < ExitAt + 5;
                 open0 = Open[0];
                 bias = 0;
                 if (onBars >= 12 && onHigh > onLow)
@@ -357,20 +369,28 @@ namespace NinjaTrader.NinjaScript.Strategies
                 return;
             int end = cStart + 15;
             int j = candles++;
-            adx.Add(cH, cL, Close[0]);
             cStart = -1;
+            if (halfDay)
+            {
+                status = "early close today: no trade";
+                return;
+            }
+            adx.Add(cH, cL, Close[0]);
             if (j == 0)
             {
                 orHigh = cH; orLow = cL;
                 return;
             }
-            if (tradedToday || mp != 0 || exiting || !PlaceOrders)
+            if (tradedToday || mp != 0 || exiting || end > LastSignalAt)
                 return;
-            if (!Ready())
+            // the day's first break (the rule takes only the first): it counts even when the day's gate keeps the trade
+            // out, so the replayed history after a restart or reconnect never takes a second one (docs 217)
+            bool signal = bias != 0 && !double.IsNaN(atr) && bias * (Close[0] - (bias > 0 ? orHigh : orLow)) > 0 && adx.Value > AdxMin;
+            bool ready = Ready();  // also the dashboard's reason
+            if (!signal)
                 return;
-            if (end > LastSignalAt || end > FlatBy(Time[0]) - 15)  // a holiday's early close: no entry in its last minutes
-                return;
-            if (bias * (Close[0] - (bias > 0 ? orHigh : orLow)) <= 0 || !(adx.Value > AdxMin))
+            tradedToday = true;
+            if (!ready || !PlaceOrders)
                 return;
             double r = Math.Min(K * atr, MaxStop);
             double stop = Instrument.MasterInstrument.RoundToTickSize(Close[0] - bias * r);
@@ -379,8 +399,6 @@ namespace NinjaTrader.NinjaScript.Strategies
             SetStopLoss(name, CalculationMode.Price, stop, false);
             SetProfitTarget(name, CalculationMode.Price, target);
             if (bias > 0) EnterLong(Contracts, name); else EnterShort(Contracts, name);
-            entryPending = true;
-            tradedToday = true;
             status = "IN A TRADE: " + (bias > 0 ? "long" : "short") + ", stop " + stop.ToString("F2", CultureInfo.InvariantCulture) +
                      ", target " + target.ToString("F2", CultureInfo.InvariantCulture);
             Print(Time[0] + "  Overnight ORB: " + (bias > 0 ? "long " : "short ") + Contracts + " MNQ at the break of the 09:30-09:45 range, stop " +
@@ -483,6 +501,16 @@ namespace NinjaTrader.NinjaScript.Strategies
             if (!atClose && (DateTime.UtcNow - stopGoneUtc).TotalSeconds < 2.0)
                 return;
             stopGone = false;
+            // docs 217: the account flat while the strategy still holds its trade: the account was flattened outside it
+            // (Flatten, the prop firm): a market exit now would open a new position with no stop; stop sending orders
+            if (State == State.Realtime && PositionAccount != null && PositionAccount.MarketPosition == MarketPosition.Flat)
+            {
+                halted = true;
+                status = "STOPPED: the account was flattened outside the strategy - check Positions, then disable and re-enable it";
+                Print(Time[0] + "  Overnight ORB: the stop is gone and the account is flat (flattened outside the strategy) - " +
+                      "no exit sent, no more orders until the strategy is disabled and enabled again");
+                return;
+            }
             Print(Time[0] + "  Overnight ORB: no stop on the open position - closing it at market");
             Exit("No stop");
         }

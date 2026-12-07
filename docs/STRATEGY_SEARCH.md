@@ -1583,7 +1583,8 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    year).
 
 215. **The whole toolbox stacked on one account: band + gap, gold, 4 / 5 / 6 contracts and the capped ORB as its own
-   strategy; no start lost anywhere, the 2020-25 median $17,813 to $30,870** (2026-12-07, the user: "there are more
+   strategy; no start lost anywhere, the 2020-25 median $17,813 to $30,870 (216: the ORB's share holds in 2020-25
+   only)** (2026-12-07, the user: "there are more
    ways than one ... you can add multiple ideas into one strategy ... work towards that goal";
    `research/zoo/max_config.py`, `research/zoo/orb_live.py`, `verification/zoo/stage211_max_config.txt`,
    `stage212_orb_live.txt`). 214 added one idea at a time inside the bot; here every piece with an edge runs at once,
@@ -1620,11 +1621,64 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    exits; the profit gate, the cushion guard, FOMC days, a refused exit, wrong charts, too little history, a
    regular-hours chart); on the real MNQ Dec 26 bars, Jun 29 - Oct 16 2026: 24 of 24 trades the same.
 
-   Setup for C4 (all three on the same account, each on its own chart): MnqCleanBand on its 5-minute MNQ chart with
+   Setup for C4 (all three on the same account, each on its own chart; 216: the 4 / 5 / 6 steps recommended, the ORB optional): MnqCleanBand on its 5-minute MNQ chart with
    "4 contracts from" 6000, "5 contracts from" 8500, "6 contracts from" 11000 and "Most contracts" 6 (off by default:
    the user's choice); MgcOvernightCarry on a 5-minute MGC chart; MnqOvernightOrb on a second 5-minute MNQ chart with
    the ETH trading hours (it needs the overnight bars), defaults as shipped (1 MNQ from +$3,500, cushion guard $1,500,
    "Highest end-of-day balance" from the prop firm's dashboard as for the other two).
+
+216. **Stress test of 215 (fixed before running): the 4 / 5 / 6 steps are solid; the ORB's gain is an era bet (2020-26
+   yes, 2011-19 nothing); the ORB is optional, not recommended by the rule** (2026-12-07, the user: "until it's
+   perfect, until there's 0 mistakes"; `research/zoo/stack_stress.py`, `verification/zoo/stage213_stack_stress.txt`).
+   Pass rule: every ORB setting one step either side (start +$2,000 / +$5,000, cap 75 / 125 points, ADX 15 / 25, stop
+   0.25 / 0.35 ATR, target 2.5x / 3.5x) and every leg a tick worse each side ($1 a MNQ, $2 a MGC round trip): no start
+   lost and the median above the same stack without the ORB, on dev, unseen and 2011-14.
+   - No start lost in any variant on any set; the lowest end-of-day cushion is the same with and without the ORB (dev
+     $648, unseen $733, 2011-14 $154; with the extra tick $631 / $709 / $74): it never brings the account closer to
+     its floor.
+   - Unseen 2020-25: every variant beats the stack without the ORB (medians $30,003-31,739 vs $26,911; with the extra
+     tick $28,232 vs $23,444). Dev 2015-19 and 2011-14: 6 of 10 variants and the extra tick fail (dev start +$2,000
+     $13,472, ADX 15 $15,585, extra tick $14,544 against $16,380). **Fails.**
+   - Window by window (C4 less C3; 2011-14 C5 less C2): unseen the ORB helps in 91% of 55 windows, mean +$3,914; dev in
+     41% of 49, mean -$7; 2011-14 in 23% of 39, mean +$329 (most windows never reach +$3,500). With the extra tick: 89%
+     +$3,919 / 35% -$245 / 18% +$132.
+   - 2026-06-29 to 11-23 (one path, report only): from $53,500, shipped $14,755, + ORB $16,015, + 4/5/6 $25,370,
+     both $26,629; from $50,000: $11,892 / $13,423 / $13,189 / $16,749. The ORB alone 35 trades, $1,724.
+   - The 4 / 5 / 6 steps with the extra tick: dev $12,772 to $16,380 with gold (C3), unseen $16,388 to $23,444,
+     2011-14 $1,125 to $1,176; none lost; 205's plateau (steps earlier / later) already held.
+   Reading: the ORB earns in fast trending markets (2020-2026) and does nothing on average in quiet ones; it never
+   threatened an account. The 4 / 5 / 6 steps are the robust gain. Recommendation: switch on the 4 / 5 / 6 steps
+   (205); the ORB (MnqOvernightOrb) is built, tested and optional, the user's call as a bet that 2026's market
+   continues; not part of the recommended setup by the rule fixed before running.
+
+217. **An independent review of MnqOvernightOrb, and the same gaps closed in MnqCleanBand and MgcOvernightCarry**
+   (2026-12-07; a review agent read the C# against the Python reference without seeing my conclusions; every finding
+   checked, fixed and held by a test that fails on the old code and passes on the new):
+   - **Restart / reconnect after the day's first break (ORB):** the replayed history never trades under the +$3,500
+     gate, so a restart after a stopped-out trade could take the day's second break (the rule takes only the first),
+     and NinjaTrader's default reconnect (Recalculate) would cancel a live trade's stop and target while the replay
+     shows no trade. Fixed: the day's first break counts whether or not the gate lets it trade; the ORB keeps running
+     through a connection loss with its orders in place (ConnectionLossHandling KeepRunning).
+     `test_orb_restart_after_the_first_break_takes_no_second`.
+   - **A fill reported late (all three):** the time exit (ORB 15:30, band 15:55, gold 14:15) knew of the position only
+     if its fill showed on the very next bar; a fill reported later (a slow connection) left the trade to the
+     session-close backstop or the next day. Fixed: the exit goes by the strategy's position, whenever its fill came
+     (the band closes an unidentified position whole at 15:55). `test_orb_late_fill_still_out_by_1530`,
+     `test_clean_band_late_fill_still_out_the_same_day`, `test_gold_late_fill_still_out_by_1415`.
+   - **The account flattened outside the strategy (all three):** a manual Flatten or the prop firm closing the
+     position cancels the strategy's stop; the "No stop" safety exit then sent a market order against a position that
+     no longer existed, opening a new one with no stop. Fixed: when the stop is gone and the account is flat, no order is
+     sent; the strategy stops sending orders, the chart says STOPPED, the Output window says why; disable and enable it
+     to resume. `test_*_account_flattened_outside_sends_nothing`. One case it cannot tell apart: MnqCleanBand and the
+     ORB holding exactly opposite sizes (the account flat) when the broker cancels one stop; the strategy then stops
+     rather than send an order, and says so; check Positions when the chart says STOPPED.
+   - **Holiday early closes (ORB):** the research never trades a session under 76 bars; the ORB traded them. Fixed: no
+     trade on a day the session ends before 16:00, and its candles stay out of the ADX (both agree with the reference
+     again, trade for trade). `test_orb_no_trade_on_an_early_close`.
+   - Checked and fine: the ADX's seeding and indexing, the ATR's sessions, the overnight range's bars, the candles,
+     the stop and target, DST, Sunday's open, a missing 09:30 bar (no trade), the two MNQ strategies' separate
+     positions. The 2027 FOMC days match the Fed's revised calendar (announced 2026-11-12: Jan 27, Mar 17, Apr 28,
+     Jun 9, Jul 28, Sep 15, Oct 27 (a strategy-only meeting, skipped anyway), Nov 17); 2028-01-26 added to every list.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
@@ -1765,6 +1819,26 @@ NinjaTrader 8, on each funded account (both the same way):
    stopped out within minutes of 08:35 for about $20 a contract (at most $141 in 2009 - Mar 2025), and the 1 in 10 that
    runs to 14:15 makes about $400 a contract (section 110). A run of 10-20 small gold losses is normal, not a fault.
 
+9a. **Bigger sizes once well ahead (recommended, sections 205 and 216; off until you switch it on):** MnqCleanBand >
+   Properties > "3. Size": "Most contracts" **6**, "4 contracts from this profit $" **6000**, "5 contracts from" **8500**,
+   "6 contracts from" **11000**. Nothing changes until the account is +$6,000; the size steps back down by itself when
+   the profit falls under a step, and the day stop grows with it ($800 / $1,000 / $1,200). Gold stays at 3. Check the
+   account's own contract limit first (Take Profit Trader's help center, Rule 2, checked 2026-12-07: 50K, 6 standard
+   or 60 micro contracts; the most all three strategies here can hold at once is 7 MNQ + 3 MGC).
+
+9b. **The overnight-bias ORB (optional, sections 213-216; the user's call):** copy
+   `ninjatrader/Strategies/MnqOvernightOrb.cs` to the same folder, F5. Open a **second** MNQ 5-minute chart (the same
+   contract as MnqCleanBand's) with trading hours **CME US Index Futures ETH** (it needs the overnight bars; on a
+   regular-hours chart it says NO OVERNIGHT BARS and trades nothing), Days to load **30**. Right-click > Strategies >
+   **MnqOvernightOrb** > the same funded account, defaults, "Highest end-of-day balance so far" as step 7, Enabled. It
+   trades 1 MNQ at most once a day (the day's first break only), only once the account is +$3,500, skips FOMC days and
+   holiday early-close days, and is out by 15:30. The chart
+   says WAITING below +$3,500, NOT READY with under 16 sessions loaded, otherwise the day's side (longs or shorts only)
+   or why there is no trade. It runs beside MnqCleanBand: on the few days they hold opposite sides the account holds
+   the difference, and each strategy's own stop and target still work. It earned in 2020-2026 and about nothing on
+   average in 2011-2019 (section 216); it never brought an account closer to its floor. At the roll, move its chart to
+   the new contract with MnqCleanBand's.
+
 10. **The contract roll (MNQ: Thursday Dec 10 2026, 8 days before the Dec 18 expiry; then every March, June, September
    and December the same way).** The strategy needs 21 or more complete sessions (every 5-minute bar 09:30-16:00) on
    the chart it trades, so on the new contract:
@@ -1835,7 +1909,9 @@ NinjaTrader 8, on each funded account (both the same way):
    history and wait until flat (they do not take over a position already in the account). Compare Control Center >
    Positions (the account) with the Strategies tab (the strategy). If the account holds a position the strategy does not
    show, check its stop is working in Orders and close the position by hand before the session ends (MNQ by 15:55,
-   gold by 14:15); the strategy will not send its time exit for it.
+   gold by 14:15); the strategy will not send its time exit for it. If the chart says **STOPPED: the account was flattened outside
+   the strategy** (section 217), something closed the position outside the strategy (a Flatten, the prop firm): check
+   Positions and Orders, then disable and enable the strategy; it sends nothing until then.
 
 14. **After a session: check live against the backtest (section 175).** Control Center > New > Account Performance (the
    account, today, Generate) > Trades tab > right-click > Export, as a .csv. Then, from the repository folder:

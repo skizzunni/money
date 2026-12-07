@@ -46,7 +46,7 @@ namespace NinjaTrader.NinjaScript.Strategies
         Day today;
         int qty, pos;
         DateTime posDay = DateTime.MinValue;  // the trading day the open trade entered
-        bool tradedToday, entryPending, exiting, stopGone;
+        bool tradedToday, exiting, stopGone;
         DateTime stopGoneUtc = DateTime.MinValue;
         // docs/STRATEGY_SEARCH.md 169-170: an exit the broker refused is sent again; an entry's unfilled rest is cancelled
         int exitBar = -1;
@@ -216,6 +216,7 @@ namespace NinjaTrader.NinjaScript.Strategies
         }
 
         bool wrongSaid;
+        bool halted;  // docs 217: the account was flattened outside the strategy: no more orders until re-enabled
 
         protected override void OnBarUpdate()
         {
@@ -227,8 +228,11 @@ namespace NinjaTrader.NinjaScript.Strategies
                     Draw.TextFixed(this, "gold_dash", "MGC Overnight Carry | " + wrong, TextPosition.TopRight);
                 return;
             }
-            Bar();
+            if (!halted)
+                Bar();
             CheckNoStop(true);
+            if (halted)
+                status = "STOPPED: the account was flattened outside the strategy - check Positions, then disable and re-enable it";
             if (State == State.Realtime || CurrentBar >= Bars.Count - 2)
                 Draw.TextFixed(this, "gold_dash", "MGC Overnight Carry | " + status + " | " + qty + " MGC a trade | today $" +
                                TodayPnl().ToString("F0", CultureInfo.InvariantCulture), TextPosition.TopRight);
@@ -270,12 +274,11 @@ namespace NinjaTrader.NinjaScript.Strategies
                 pos = 0;
                 exiting = false;
             }
-            if (entryPending && mp != 0)
+            else if (pos == 0 && !exiting)  // the strategy's own position, however late its fill was reported (docs 217)
             {
                 pos = mp;
                 posDay = today.Date;
             }
-            entryPending = false;
 
             if (pos != 0 && posDay != today.Date)  // the session ended before the exit (a holiday's early close): out now
             {
@@ -317,7 +320,6 @@ namespace NinjaTrader.NinjaScript.Strategies
             string name = side > 0 ? "CarryLong" : "CarryShort";
             SetStopLoss(name, CalculationMode.Price, stop, false);
             if (side > 0) EnterLong(qty, name); else EnterShort(qty, name);
-            entryPending = true;
             tradedToday = true;
             Print(Time[0] + "  Gold carry: " + (side > 0 ? "long " : "short ") + qty + " MGC, overnight move " +
                   today.Move.ToString("F1", CultureInfo.InvariantCulture) + ", stop " + stop.ToString("F1", CultureInfo.InvariantCulture));
@@ -406,6 +408,15 @@ namespace NinjaTrader.NinjaScript.Strategies
             if (!atClose && (DateTime.UtcNow - stopGoneUtc).TotalSeconds < 2.0)
                 return;
             stopGone = false;
+            // docs 217: the account flat while the strategy still holds its trade: the account was flattened outside it
+            // (Flatten, the prop firm): a market exit now would open a new position with no stop; stop sending orders
+            if (State == State.Realtime && PositionAccount != null && PositionAccount.MarketPosition == MarketPosition.Flat)
+            {
+                halted = true;
+                Print(Time[0] + "  Gold carry: the stop is gone and the account is flat (flattened outside the strategy) - " +
+                      "no exit sent, no more orders until the strategy is disabled and enabled again");
+                return;
+            }
             Print(Time[0] + "  Gold carry: no stop on the open position - closing it at market");
             Exit("No stop");
         }
