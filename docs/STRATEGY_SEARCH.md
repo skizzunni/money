@@ -1750,6 +1750,29 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      account's drawdown reportedly trails intraday (open profit included) until it reaches $50,000, which sections
      1-218 did not model (they used end-of-day balances); measured next.
 
+220. **The order block toward the Asia high / low (the "CST model" clip): rejected** (2026-12-08; a TikTok clip
+   the user sent of a paid indicator, "TJR loves viewer's indicator": a long from a 5-minute order block / fair value
+   gap, the stop under it, the Asia high as the target, 4.8R). Sections 16, 17 and 193 had rejected the sweep / break
+   of structure / gap / equilibrium entries toward session levels; the order block as the entry is new. The
+   indicator's rules are not public: the standard order block on 5-minute bars (the clip's 15- and 30-second blocks
+   need tick data). `research/zoo/order_block.py`, `verification/zoo/stage216_order_block*.{csv,txt}`. Rules: a
+   5-minute fair value gap with a displacement candle, the last opposite candle of the 3 before it as the block, only
+   toward an untaken Asia high / low at least 1R away; a limit at the block's top or middle within 12 bars, the stop a
+   tick past the block (4-150 points), one trade a day, out at 15:55. Grid fixed before running, 24 variants (entry
+   top / mid, target the Asia level / 2R / 3R, a sweep of the other side first or not, entries until 11:00 / 15:00);
+   a pass needs PF > 1 on dev NQ, unseen NQ, unseen ES and the live MNQ months. (Corrected after the first run, before
+   any pick: the limit needs a tick through, and a bar reaching both the limit and the target fills; 4 passed before,
+   3 after.)
+   - **3 of 24 pass all four** (about 1.5 would by chance), all with the middle entry until 11:00. The best (middle,
+     Asia target, sweep first): PF 1.48 / 1.29 / 1.12 / 1.19 (dev / unseen / ES / live, 301 / 301 / 39 / 30 trades),
+     18% of trades win; on 2011-14 (fixed as a check) PF 1.07, +$772 a contract in 4 years; the no-sweep one 1.05, the
+     3R one 0.78.
+   - **The account test (fixed before running: added only if no set loses more starts and the median rises on all
+     three): fails.** Beside the band and gold on 12-month starts: dev median $12,739 to $15,927 but the worst start
+     $1,019 to $629; unseen $18,098 to $18,920 with the 10th percentile $13,122 to $10,798 and the worst $7,616 to
+     $3,217; 2011-14 median $1,359 to $1,002. No starts lost either way. An 18% win rate on a $2,000 cushion makes
+     the bad years worse for little more in the median. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

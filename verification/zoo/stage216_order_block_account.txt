@@ -1,0 +1,9 @@
+dev       shipped       : lost 0/49, median $12,739, p10 $2,458, worst $1,019, cushion low median $1,299, worst 5 days median $-1,767
+dev       + order block : lost 0/49, median $15,927, p10 $1,842, worst $629, cushion low median $1,108, worst 5 days median $-1,864
+dev       order block alone, 1 contract: 301 trades, $6,781
+unseen_nq shipped       : lost 0/55, median $18,098, p10 $13,122, worst $7,616, cushion low median $1,276, worst 5 days median $-2,252
+unseen_nq + order block : lost 0/55, median $18,920, p10 $10,798, worst $3,217, cushion low median $1,220, worst 5 days median $-2,637
+unseen_nq order block alone, 1 contract: 301 trades, $6,054
+2011-14   shipped       : lost 0/39, median $1,359, p10 $130, worst $-681, cushion low median $733, worst 5 days median $-927
+2011-14   + order block : lost 0/39, median $1,002, p10 $50, worst $-681, cushion low median $610, worst 5 days median $-945
+2011-14   order block alone, 1 contract: 225 trades, $772
