@@ -1,0 +1,34 @@
+dev:
+   3 from day 1 no cap    : pass within 1/2/3/6 months 6%, 22%, 34%, 64%; fail 0%; sessions to pass median 60; best day $1,500+ in 46%
+   3 from day 1 cap $1,000: pass within 1/2/3/6 months 9%, 27%, 39%, 68%; fail 0%; sessions to pass median 55; best day $1,500+ in 26%
+   3 from day 1 cap $1,200: pass within 1/2/3/6 months 9%, 27%, 39%, 68%; fail 0%; sessions to pass median 55; best day $1,500+ in 26%
+   3 from day 1 cap $1,400: pass within 1/2/3/6 months 9%, 25%, 37%, 67%; fail 0%; sessions to pass median 58; best day $1,500+ in 34%
+   2 from day 1 no cap    : pass within 1/2/3/6 months 3%, 19%, 34%, 65%; fail 0%; sessions to pass median 62; best day $1,500+ in 49%
+   2 from day 1 cap $1,000: pass within 1/2/3/6 months 5%, 20%, 35%, 68%; fail 0%; sessions to pass median 62; best day $1,500+ in 38%
+   2 from day 1 cap $1,200: pass within 1/2/3/6 months 5%, 22%, 36%, 68%; fail 0%; sessions to pass median 62; best day $1,500+ in 41%
+   2 from day 1 cap $1,400: pass within 1/2/3/6 months 5%, 22%, 36%, 67%; fail 0%; sessions to pass median 60; best day $1,500+ in 41%
+unseen_nq:
+   3 from day 1 no cap    : pass within 1/2/3/6 months 12%, 35%, 47%, 73%; fail 0%; sessions to pass median 44; best day $1,500+ in 56%
+   3 from day 1 cap $1,000: pass within 1/2/3/6 months 20%, 42%, 57%, 82%; fail 0%; sessions to pass median 40; best day $1,500+ in 57%
+   3 from day 1 cap $1,200: pass within 1/2/3/6 months 19%, 41%, 55%, 82%; fail 0%; sessions to pass median 43; best day $1,500+ in 61%
+   3 from day 1 cap $1,400: pass within 1/2/3/6 months 16%, 39%, 54%, 81%; fail 0%; sessions to pass median 44; best day $1,500+ in 62%
+   2 from day 1 no cap    : pass within 1/2/3/6 months 8%, 36%, 54%, 81%; fail 0%; sessions to pass median 48; best day $1,500+ in 57%
+   2 from day 1 cap $1,000: pass within 1/2/3/6 months 14%, 41%, 60%, 87%; fail 0%; sessions to pass median 45; best day $1,500+ in 46%
+   2 from day 1 cap $1,200: pass within 1/2/3/6 months 12%, 39%, 59%, 85%; fail 0%; sessions to pass median 45; best day $1,500+ in 53%
+   2 from day 1 cap $1,400: pass within 1/2/3/6 months 10%, 39%, 57%, 84%; fail 0%; sessions to pass median 46; best day $1,500+ in 56%
+2011-14:
+   3 from day 1 no cap    : pass within 1/2/3/6 months 7%, 18%, 23%, 38%; fail 0%; sessions to pass median 44; best day $1,500+ in 27%
+   3 from day 1 cap $1,000: pass within 1/2/3/6 months 7%, 18%, 23%, 40%; fail 0%; sessions to pass median 46; best day $1,500+ in 21%
+   3 from day 1 cap $1,200: pass within 1/2/3/6 months 7%, 18%, 24%, 40%; fail 0%; sessions to pass median 48; best day $1,500+ in 22%
+   3 from day 1 cap $1,400: pass within 1/2/3/6 months 7%, 18%, 24%, 39%; fail 0%; sessions to pass median 46; best day $1,500+ in 22%
+   2 from day 1 no cap    : pass within 1/2/3/6 months 5%, 17%, 23%, 46%; fail 0%; sessions to pass median 65; best day $1,500+ in 0%
+   2 from day 1 cap $1,000: pass within 1/2/3/6 months 6%, 17%, 25%, 46%; fail 0%; sessions to pass median 63; best day $1,500+ in 0%
+   2 from day 1 cap $1,200: pass within 1/2/3/6 months 5%, 17%, 23%, 46%; fail 0%; sessions to pass median 65; best day $1,500+ in 0%
+   2 from day 1 cap $1,400: pass within 1/2/3/6 months 5%, 17%, 23%, 46%; fail 0%; sessions to pass median 65; best day $1,500+ in 0%
+verdict (pass within 60 sessions higher than no cap on every set, no more failed):
+   3 from day 1 cap $1,000: no (dev +5%, unseen_nq +10%, 2011-14 +0%)
+   3 from day 1 cap $1,200: no (dev +5%, unseen_nq +7%, 2011-14 +0%)
+   3 from day 1 cap $1,400: no (dev +3%, unseen_nq +7%, 2011-14 +0%)
+   2 from day 1 cap $1,000: ADD (dev +1%, unseen_nq +6%, 2011-14 +1%)
+   2 from day 1 cap $1,200: no (dev +2%, unseen_nq +4%, 2011-14 +0%)
+   2 from day 1 cap $1,400: no (dev +2%, unseen_nq +3%, 2011-14 +0%)

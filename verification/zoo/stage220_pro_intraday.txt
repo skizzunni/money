@@ -1,0 +1,12 @@
+dev:
+   eod                   : lost 0/49, median $12,739, p10 $2,458, worst $1,019, closest to the floor median $1,299, worst $648
+   intraday              : lost 1/49, median $12,739, p10 $2,021, worst $-581, closest to the floor median $1,136, worst $9
+   intraday, guard knows : lost 0/49, median $12,457, p10 $2,288, worst $1,090, closest to the floor median $1,136, worst $38
+unseen_nq:
+   eod                   : lost 0/55, median $18,098, p10 $13,122, worst $7,616, closest to the floor median $1,276, worst $733
+   intraday              : lost 0/55, median $18,098, p10 $13,122, worst $7,616, closest to the floor median $1,015, worst $132
+   intraday, guard knows : lost 0/55, median $17,752, p10 $11,165, worst $8,210, closest to the floor median $1,018, worst $466
+2011-14:
+   eod                   : lost 0/39, median $1,359, p10 $130, worst $-681, closest to the floor median $733, worst $154
+   intraday              : lost 6/39, median $1,359, p10 $-798, worst $-1,574, closest to the floor median $520, worst $20
+   intraday, guard knows : lost 0/39, median $1,449, p10 $418, worst $-309, closest to the floor median $608, worst $104

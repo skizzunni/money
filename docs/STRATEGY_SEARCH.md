@@ -1807,6 +1807,47 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    range is rare even on 1-minute bars (33-52 trades in five years at 3x, none at 5x) and those lose on unseen NQ and
    ES. A screen of picked chart moments is not a record. Not used.
 
+223. **A day profit cap for the Test: added as an option** (2026-12-08, the user: "any new ideas?").
+   `research/zoo/eval_cap.py`, `verification/zoo/stage219_eval_cap.txt`. The Test's 50% consistency rule (section 219)
+   raises the target after a $1,500+ day, which half the Tests with 3 contracts have. A cap: no new MNQ entry once
+   MnqCleanBand's own closed P/L for the day is +$cap (gold is a separate strategy; the trade that crosses the cap
+   keeps its full result). Fixed before running: caps $1,000 / $1,200 / $1,400 against none, 3 or 2 contracts from day
+   one, the guard on, section 219's Tests; worth adding only if the pass rate within 60 sessions rises on every set
+   with no more failed. (The first run counted gold's P/L toward the cap; rerun with the band's own P/L, as the C#
+   counts it, before building: the same results within a point.)
+
+   | Tests passed within 1 / 2 / 3 / 6 months | dev 2015-19 | unseen 2020-25 | 2011-14 |
+   |---|---|---|---|
+   | 3 contracts from day one, no cap | 6 / 22 / 34 / 64% | 12 / 35 / 47 / 73% | 7 / 18 / 23 / 38% |
+   | 3 contracts from day one, $1,000 cap | 9 / 27 / 39 / 68% | 20 / 42 / 57 / 82% | 7 / 18 / 23 / 40% |
+   | 2 contracts from day one, $1,000 cap | 5 / 20 / 35 / 68% | 14 / 41 / 60 / 87% | 6 / 17 / 25 / 46% |
+
+   No Test failed with or without a cap. The $1,000 cap with 3 contracts: the pass within 60 sessions +5 points (dev),
+   +10 (unseen), +0 (2011-14, a tie: so by the rule as written it does not clear the bar); with 2 contracts +1 / +6 /
+   +1 (clears it). Neither is worse anywhere; 3 contracts and the cap pass soonest on dev and unseen (median 40
+   sessions on unseen, against 44 without the cap). Added to MnqCleanBand.cs and the Pine band as "Day profit cap"
+   (group "2. Risk", 0 = off, the default): `test_clean_band_day_profit_cap` and a Pine parity case, each failing
+   with the cap's check removed. Recommended **only during the Test** ($1,000); off in the PRO account (sections 1-218
+   measured no cap, and section 94 found protecting gains lowers the year).
+
+224. **The PRO account's drawdown trailing intraday: the guard must see it** (2026-12-08). Take Profit Trader's
+   Classic plan reportedly trails the PRO account's $2,000 drawdown intraday, open profit included, until it reaches
+   the $50,000 start (third-party summaries and a search snippet of TPT's own plans page). Sections 1-223 used
+   end-of-day balances. `research/zoo/pro_intraday.py`, `verification/zoo/stage220_pro_intraday.txt`: each trade's
+   best open profit from its bars (the exit bar's range counted, gross: a higher, conservative peak), the shipped setup
+   (band + gold, the guard) on 12-month starts, the end-of-day mode checked to reproduce `bad_runs.runs` exactly.
+   Modes fixed before running:
+
+   | the floor / what the guard reads | dev 2015-19 lost, median, worst | unseen 2020-25 | 2011-14 |
+   |---|---|---|---|
+   | end-of-day / end-of-day (sections 1-223) | 0/49, $12,739, $1,019 | 0/55, $18,098, $7,616 | 0/39, $1,359, -$681 |
+   | **intraday / end-of-day (the bots as set up)** | **1/49**, $12,739, -$581 | 0/55, $18,098, $7,616 | **6/39**, $1,359, -$1,574 |
+   | intraday / intraday (the guard sees the true floor) | 0/49, $12,457, $1,090 | 0/55, $17,752, $8,210 | 0/39, $1,449, -$309 |
+
+   On an intraday-trailing account the guard reading end-of-day balances thinks the cushion is bigger than it is: 7
+   starts lost (in the weak 2011-14 years and one in 2015-19). With the guard reading the floor the firm uses, none,
+   for $282 / $346 of median on dev / unseen (2011-14 +$90).
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
@@ -1966,6 +2007,12 @@ NinjaTrader 8, on each funded account (both the same way):
    the difference, and each strategy's own stop and target still work. It earned in 2020-2026 and about nothing on
    average in 2011-2019 (section 216); it never brought an account closer to its floor. At the roll, move its chart to
    the new contract with MnqCleanBand's.
+
+9c. **During the prop firm's Test (Take Profit Trader's Classic Test; sections 219 and 223):** MnqCleanBand >
+   Step2At **0** and Step3At **0** (3 contracts from day one, never more), Day profit cap **1000**, everything else as
+   above (the cushion guard on, "Highest end-of-day balance" kept current). The Output window's settings line shows
+   "day profit cap $1000"; the chart says "profit cap $1000: done for today" once it binds. **Once the Test is passed,
+   on the new PRO account: Step2At 2000, Step3At 3500, Day profit cap 0** (the shipped settings).
 
 10. **The contract roll (MNQ: Thursday Dec 10 2026, 8 days before the Dec 18 expiry; then every March, June, September
    and December the same way).** The strategy needs 21 or more complete sessions (every 5-minute bar 09:30-16:00) on

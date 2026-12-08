@@ -45,7 +45,7 @@ TARGET, DD, MIN_DAYS, HORIZON, EVERY, PICK_BY = 3000.0, 2000.0, 5, 126, 5, 60
 
 
 def tests(t, all_days, steps, day_qty, extra=None, strong=None, guard=1500.0, strong_below=1000.0, lock=True,
-          day_limit=0.0, max_q=3):
+          day_limit=0.0, max_q=3, day_cap=0.0):
     """bad_runs.runs' day loop on Test starts. Returns rows (result, sessions, days traded, best day)."""
     days = [r["d"] for r in all_days]
     byday = {d: g.usd.to_numpy() for d, g in t.groupby("d")}
@@ -80,10 +80,14 @@ def tests(t, all_days, steps, day_qty, extra=None, strong=None, guard=1500.0, st
                 q = min(q, 1) if on else q
                 ad = adds.get(d, np.zeros(0)) if not on else np.zeros(0)
                 ad = np.concatenate([np.zeros(len(g) - len(ad)), ad]) if g is not None and len(ad) < len(g) else ad
+                n_gold = len(exday[d]) if (d in exday and bal - 50000.0 >= 0.0 and not on) else 0
+                gold_pl = 0.0
                 for k_, usd in enumerate(g if g is not None else []):
-                    if day_pl <= -ds:
+                    if day_pl <= -ds or (day_cap and k_ >= n_gold and day_pl - gold_pl >= day_cap):  # docs 223: no new MNQ entry once MNQ's day is up day_cap $
                         break
                     day_pl += usd * (min(q + int(ad[k_]), max(q, max_q)) if len(ad) and q >= 1 else q)
+                    if k_ < n_gold:
+                        gold_pl = day_pl
                     if bal + day_pl <= floor:
                         dead = True
                         break

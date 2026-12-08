@@ -45,6 +45,7 @@ vwapEntry = input.bool(false, "Entries also need the close on VWAP's side")
 maxMove = input.float(1.1, "No entry once the day has moved this many usual ranges its way (0 = off)", minval = 0, step = 0.1)
 rangePos = input.float(0.65, "Entry close at least this far up the day's range (long; short mirrored; 0 = off)", minval = 0, maxval = 1, step = 0.05)
 dayStop = input.float(600, "Day stop: no new entry once the day is down $ (0 = off)", minval = 0)
+dayCap = input.float(0, "Day profit cap: no new entry once the day is up $ (0 = off; 1000 during the prop firm's Test)", minval = 0)  // docs 223
 cushionGuard = input.float(1500, "Cushion guard: below this $ above the floor, 1 contract and a smaller day stop (0 = off)", minval = 0)
 guardShare = input.float(0.25, "Cushion guard: the day stop as this share of the cushion", minval = 0.05, maxval = 1, step = 0.05)
 trailDD = input.float(2000, "The account's trailing drawdown $", minval = 100)
@@ -312,7 +313,7 @@ if inRth and ready and not carryOut
                     strategy.close(bandId, comment = "Back inside")
                 else
                     stopPx := nw
-            else if pos == 0 and not tNoOpen and endMin <= lastEntry and endMin < flatAt and tradesToday < maxTrades and (dsToday <= 0 or strategy.netprofit - dayStartNet > -dsToday)
+            else if pos == 0 and not tNoOpen and endMin <= lastEntry and endMin < flatAt and tradesToday < maxTrades and (dsToday <= 0 or strategy.netprofit - dayStartNet > -dsToday) and (dayCap <= 0 or strategy.netprofit - dayStartNet < dayCap)
                 want = close > up ? 1 : close < dn ? -1 : 0
                 if want != 0 and vwapEntry and want * (close - vwapNow) <= 0
                     want := 0

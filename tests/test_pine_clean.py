@@ -35,6 +35,9 @@ def bars_of(days: list) -> tuple[pd.DataFrame, list]:
       "Gap: no trade when the 09:30 bar's range is over this x its 14-session average (0 = off)": 0},
      {"lad_r": 0.0, "gap": {**GAP, "max_bar": 0.0}}),
     ({}, {"day_stop": 600.0, "steps": ((0, 1), (2000, 2), (3500, 3))}),
+    ({"2 contracts from this profit $": 0, "3 contracts from this profit $": 0,  # docs 223: the Test settings with the cap
+      "Day profit cap: no new entry once the day is up $ (0 = off; 1000 during the prop firm's Test)": 150},
+     {"day_stop": 600.0, "steps": ((0, 2), (0, 3)), "day_cap": 150.0}),
     ({"Most contracts": 1, "Day stop: no new entry once the day is down $ (0 = off)": 0, "Gap trade only from this profit $ (0 = always)": 0,
       "Profit already made at the start $": 100000}, {"start": 100000.0}),
 ])

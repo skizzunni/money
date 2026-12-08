@@ -111,6 +111,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 LastEntry = 840;
                 MaxTradesPerDay = 9;
                 DayStop = 600;
+                DayProfitCap = 0;  // docs 223: off; $1,000 during the Take Profit Trader Test (the consistency rule)
                 MaxContracts = 3;
                 FixedContracts = 0;
                 Step2At = 2000;
@@ -182,7 +183,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 Print("Clean band settings: " + Instrument.FullName + ", " + BarsPeriod.Value + " " + BarsPeriod.BarsPeriodType +
                       ", account " + (Account == null ? "none" : Account.Name) + ", trend " + TrendDays + " days, hard stop $" +
                       HardStop + ", break-even at " + BreakEvenAt + "x, last entry " + (LastEntry / 60) + ":" + (LastEntry % 60).ToString("00") +
-                      ", day stop $" + DayStop + ", up to " + MaxContracts + " MNQ (2 from +$" + Step2At + ", 3 from +$" + Step3At +
+                      ", day stop $" + DayStop + (DayProfitCap > 0 ? ", day profit cap $" + DayProfitCap : "") + ", up to " + MaxContracts + " MNQ (2 from +$" + Step2At + ", 3 from +$" + Step3At +
                       (Step4At > 0 ? ", 4 from +$" + Step4At + (Step5At > 0 ? ", 5 from +$" + Step5At + (Step6At > 0 ? ", 6 from +$" + Step6At : "") : "") +
                        " (day stop $" + DayStop + " x contracts / 3 above 3)" : "") +
                       (StretchAddAt > 0 ? ", +1 on a break " + StretchAddAt + " sigma past the band" : "") + ")");
@@ -472,6 +473,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                          " | " + qty + " MNQ a trade, gap trade " + (gapToday ? "on" : "off") +
                          " | today $" + (CumProfit - dayCumStart).ToString("F0", CultureInfo.InvariantCulture) +
                          (dayStopToday > 0 && CumProfit - dayCumStart <= -dayStopToday ? " (day stop: done for today)" : "") +
+                         (DayProfitCap > 0 && CumProfit - dayCumStart >= DayProfitCap ? " (profit cap $" + DayProfitCap.ToString("F0", CultureInfo.InvariantCulture) + ": done for today)" : "") +
                          (guarded ? " | CUSHION GUARD: $" + cushion.ToString("F0", CultureInfo.InvariantCulture) + " above the floor, 1 contract, day stop $" +
                                     dayStopToday.ToString("F0", CultureInfo.InvariantCulture) + (strongOnly ? ", strong breaks only" : "") : "") +
                          " | news " + (!NewsDays ? "off" : double.IsNaN(newsSpike) ? "n/a (needs an ETH chart)" :
@@ -615,6 +617,8 @@ namespace NinjaTrader.NinjaScript.Strategies
             if (mp != 0 || end > LastEntry || end >= flatAt || tradesToday >= MaxTradesPerDay || !PlaceOrders || today.NoOpen)
                 return;
             if (dayStopToday > 0 && CumProfit - dayCumStart <= -dayStopToday)
+                return;
+            if (DayProfitCap > 0 && CumProfit - dayCumStart >= DayProfitCap)  // docs 223: done for the day once up DayProfitCap $
                 return;
             if (early && tradesToday >= EarlyMaxTrades)
                 return;
@@ -873,6 +877,11 @@ namespace NinjaTrader.NinjaScript.Strategies
         [Range(0, 10000)]
         [Display(Name = "Day stop: no new entry once the day is down $ (0 = off)", Order = 3, GroupName = "2. Risk")]
         public double DayStop { get; set; }
+
+        [NinjaScriptProperty]
+        [Range(0, 100000)]
+        [Display(Name = "Day profit cap: no new entry once the day is up $ (0 = off; 1000 during the prop firm's Test)", Order = 8, GroupName = "2. Risk")]
+        public double DayProfitCap { get; set; }
 
         [NinjaScriptProperty]
         [Range(0, 20)]

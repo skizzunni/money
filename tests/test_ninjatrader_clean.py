@@ -103,7 +103,7 @@ class Guard:
 
 def py_trades(days: list, idx: list, day_stop: float = 0.0, steps=None, gap_from: float | None = 0.0,
               start: float = 0.0, gap: dict | None = None, max_q: int | None = None, add_at: float = 1.5,
-              guard: Guard | None = None, fomc: bool = True, fomc_days=None, **p) -> list:
+              guard: Guard | None = None, fomc: bool = True, fomc_days=None, day_cap: float = 0.0, **p) -> list:
     """The reference trades as (direction, entry bar, entry, exit, contracts), with the account rules the C# applies:
     contracts by the profit at the day's start, the gap leg (first in the day) once the profit reaches gap_from, the day
     stop across both."""
@@ -134,6 +134,8 @@ def py_trades(days: list, idx: list, day_stop: float = 0.0, steps=None, gap_from
         dse = ds * max(1.0, q / 3.0) if ds and cap > 3 and q > 3 else ds  # docs 205: above 3 contracts, x contracts / 3
         for n_, (side, eb, epx, xpx, _why, *_) in enumerate(legs):
             if dse and day <= -dse:
+                break
+            if day_cap and day >= day_cap:  # docs 223: DayProfitCap, no new entry once the day is up day_cap $
                 break
             qq = q  # a band entry StretchAddAt sigmas past the band: one more contract, at most MaxContracts
             if n_ >= ng and add_at and S.band_stretch(days, i, side, eb, cfg["k"], cfg.get("sig_min", 0)) >= add_at:
@@ -282,6 +284,28 @@ def test_clean_band_defaults_with_account_rules(sim, tmp_path):  # noqa: F811
     assert set(_qty(sim, path, StartProfit=10**5)) == {"3"}  # never more than MaxContracts
     assert _qty(sim, path, StartProfit=0)[0] == "1"  # a fresh account starts at 1
     assert set(_qty(sim, path, StartProfit=10**5, MaxContracts=1)) == {"1"}
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_clean_band_day_profit_cap(sim, tmp_path):  # noqa: F811
+    """Docs 223: the Test settings (Step2At = Step3At = 0: 3 contracts from day one) with DayProfitCap: no new entry once
+    the day's closed P/L is up the cap (the trade that crosses it keeps its full result). NinjaTrader matches the
+    reference trade for trade and contract for contract; the cap changes the trades; off (0, the default) changes nothing."""
+    days = fixture_days()
+    path = tmp_path / "bars.csv"
+    idx = write_bars(days, path)
+    steps = ((0, 2), (0, 3))
+    props = dict(Step2At=0, Step3At=0)
+    base = py_trades(days, idx, day_stop=600.0, steps=steps)
+    for cap in (50.0, 150.0):
+        nt = run_nt(sim, path, DayProfitCap=cap, **props)
+        ref = py_trades(days, idx, day_stop=600.0, steps=steps, day_cap=cap)
+        got = [(int(t[0]), int(t[1]), round(float(t[2]), 6), round(float(t[4]), 6)) for t in nt]
+        assert len(ref) > 20 and got == [(s, b, e, x) for s, b, e, x, _q in ref], cap
+        assert [int(x) for x in _qty(sim, path, DayProfitCap=cap, **props)] == [q for *_, q in ref], cap
+        assert ref != base, cap  # the cap binds on some days (and the account path differs after)
+    off = run_nt(sim, path, **props)
+    assert [(int(t[0]), int(t[1]), round(float(t[2]), 6), round(float(t[4]), 6)) for t in off] == [(s, b, e, x) for s, b, e, x, _q in base]
 
 
 @pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
