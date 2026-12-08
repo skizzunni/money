@@ -1,0 +1,11 @@
+2011-14 (fixed as a check): PF 1.07, 259 trades, net $1,566 a contract
+3. news stand-in: 2474 days with both, Spearman 0.83; cut-offs [1.73 2.51 3.87]; no-trade (2-3x) days 376, both flag 163; 6x+ days 257, both 192
+dev       shipped       : lost 0/49, median $12,739, p10 $2,458, worst $1,019, cushion low median $1,299, worst 5 days median $-1,767
+dev       + drive rev   : lost 0/49, median $13,997, p10 $1,735, worst $596, cushion low median $1,088, worst 5 days median $-2,059
+dev       drive reversal alone, 1 contract: 354 trades, $296
+unseen_nq shipped       : lost 0/55, median $18,098, p10 $13,122, worst $7,616, cushion low median $1,276, worst 5 days median $-2,252
+unseen_nq + drive rev   : lost 0/55, median $19,375, p10 $5,568, worst $1,236, cushion low median $1,231, worst 5 days median $-2,469
+unseen_nq drive reversal alone, 1 contract: 256 trades, $3,410
+2011-14   shipped       : lost 0/39, median $1,359, p10 $130, worst $-681, cushion low median $733, worst 5 days median $-927
+2011-14   + drive rev   : lost 0/39, median $1,312, p10 $-483, worst $-1,554, cushion low median $567, worst 5 days median $-1,188
+2011-14   drive reversal alone, 1 contract: 259 trades, $1,566

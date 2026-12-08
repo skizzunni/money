@@ -1859,6 +1859,31 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      The Pine copies do not have it (TradingView is not the account). With it on, "Highest end-of-day balance" means
      the highest balance including open profit: the firm's drawdown level + $2,000 on its dashboard.
 
+225. **The opening-drive reversal "snipe": rejected** (2026-12-08; the user's screenshot of today's NQ, 3 NQ short
+   from 26,706 shown +$11,660: "you need to be able to snipe trades like these"). Today from the 09:30 open (26,573)
+   a 250-point drive to 26,821.5 by 09:50 through the London high (26,742), one 5-minute bar back to 26,624, 26,482
+   by 11:00. The shipped band made no trade (the drive topped before its first check at 10:00). Sections 16, 17, 193,
+   211, 220 and 222 had rejected the sweep / break-of-structure / close-back-inside / order-block / climax entries;
+   new here is the entry as a resting stop order a tick past the bar that made the high, which fills as the reversal
+   starts (`research/zoo/drive_reversal.py`, `verification/zoo/stage221_drive_reversal*.{csv,txt}`). Rules fixed
+   before running: the session high at least 0.25 / 0.4 x the 14-session average range above the open and past the
+   London, Asia or prior day's high; entry "stop" (a sell stop a tick under the high bar's low, moved with each new
+   high), "engulf" (a close under the high bar's low, in at the next open) or "choch" (a close under the low of the 3
+   bars before the high); the stop a tick past the high, 4-100 points; target the 09:30 open, the London low (at
+   least 1R away, untaken) or 2R; nothing from 10:30 / 11:30; one trade a day; both sides. A pass needs PF > 1 on dev
+   NQ, unseen NQ, unseen ES and the live MNQ months.
+   - **On today the stop entry takes the trade** (short 26,766.75 at 09:55, out at the open 26,573: +194 points with
+     the 0.25 drive; the 0.4 drive is not met, 0.38). The close-confirmed entries skip today: their stop is 198 points.
+   - **Over the years the snipe loses: median PF 0.86 / 0.85 / 1.00 / 0.54** (dev / unseen NQ / ES / live; engulf
+     1.05 / 0.96 / 1.09 / 1.23, choch 0.88 / 0.54 / 0.77 / 0). In a drive that keeps going, every pullback under a
+     high bar's low fills the order and the next push stops it. 1 of 36 passes all four (about what chance gives):
+     0.25 drive, engulf, London-low target, until 10:30, PF 1.01 / 1.14 / 1.09 / 1.27 (354 / 256 / 121 / 16 trades);
+     2011-14 (fixed as a check) PF 1.07.
+   - **The account test (as section 220, fixed before running) fails**: beside band + gold the dev median $12,739 to
+     $13,997 but the worst start $1,019 to $596; unseen median $18,098 to $19,375 with the 10th percentile $13,122 to
+     $5,568 and the worst $7,616 to $1,236; 2011-14 median $1,359 to $1,312. No starts lost either way. Not used:
+     the screenshot's trade is one day picked after the fact; the rule that takes it loses money over the years.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
