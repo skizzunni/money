@@ -1,0 +1,52 @@
+dev (225 Test starts, every 5th session):
+   shipped steps MNQ   : pass within 1/2/3/6 months 0%, 6%, 17%, 50%; fail 0%; sessions to pass median 73; best day $1,500+ in 29%
+   shipped steps MNQ   , no cushion guard (a check): pass within 1/2/3/6 months 1%, 7%, 22%, 60%; fail 0%; sessions to pass median 74; best day $1,500+ in 24%
+   shipped steps MNQ   , floor not locked at $50,000: pass within 1/2/3/6 months 0%, 5%, 12%, 46%; fail 0%; sessions to pass median 80; best day $1,500+ in 28%
+   shipped steps MNQ   , $1,000 daily loss limit: pass within 1/2/3/6 months 0%, 6%, 17%, 50%; fail 0%; sessions to pass median 73; best day $1,500+ in 29%
+   shipped steps + gold: pass within 1/2/3/6 months 0%, 5%, 17%, 53%; fail 0%; sessions to pass median 74; best day $1,500+ in 32%
+   2 from day 1  MNQ   : pass within 1/2/3/6 months 3%, 19%, 34%, 66%; fail 0%; sessions to pass median 62; best day $1,500+ in 51%
+   2 from day 1  MNQ   , no cushion guard (a check): pass within 1/2/3/6 months 3%, 23%, 41%, 76%; fail 1%; sessions to pass median 60; best day $1,500+ in 52%
+   2 from day 1  MNQ   , floor not locked at $50,000: pass within 1/2/3/6 months 3%, 18%, 29%, 59%; fail 0%; sessions to pass median 64; best day $1,500+ in 51%
+   2 from day 1  MNQ   , $1,000 daily loss limit: pass within 1/2/3/6 months 3%, 19%, 34%, 66%; fail 0%; sessions to pass median 62; best day $1,500+ in 51%
+   2 from day 1  + gold: pass within 1/2/3/6 months 3%, 19%, 34%, 65%; fail 0%; sessions to pass median 62; best day $1,500+ in 49%
+   3 from day 1  MNQ   : pass within 1/2/3/6 months 5%, 20%, 34%, 64%; fail 0%; sessions to pass median 60; best day $1,500+ in 47%
+   3 from day 1  MNQ   , no cushion guard (a check): pass within 1/2/3/6 months 6%, 24%, 47%, 74%; fail 11%; sessions to pass median 54; best day $1,500+ in 51%
+   3 from day 1  MNQ   , floor not locked at $50,000: pass within 1/2/3/6 months 5%, 17%, 26%, 56%; fail 0%; sessions to pass median 68; best day $1,500+ in 40%
+   3 from day 1  MNQ   , $1,000 daily loss limit: pass within 1/2/3/6 months 5%, 20%, 34%, 64%; fail 0%; sessions to pass median 60; best day $1,500+ in 47%
+   3 from day 1  + gold: pass within 1/2/3/6 months 6%, 22%, 34%, 64%; fail 0%; sessions to pass median 60; best day $1,500+ in 46%
+unseen_nq (249 Test starts, every 5th session):
+   shipped steps MNQ   : pass within 1/2/3/6 months 4%, 23%, 42%, 84%; fail 0%; sessions to pass median 64; best day $1,500+ in 36%
+   shipped steps MNQ   , no cushion guard (a check): pass within 1/2/3/6 months 4%, 24%, 45%, 91%; fail 0%; sessions to pass median 64; best day $1,500+ in 40%
+   shipped steps MNQ   , floor not locked at $50,000: pass within 1/2/3/6 months 4%, 21%, 35%, 80%; fail 0%; sessions to pass median 70; best day $1,500+ in 27%
+   shipped steps MNQ   , $1,000 daily loss limit: pass within 1/2/3/6 months 4%, 23%, 42%, 84%; fail 0%; sessions to pass median 64; best day $1,500+ in 36%
+   shipped steps + gold: pass within 1/2/3/6 months 4%, 24%, 44%, 88%; fail 0%; sessions to pass median 64; best day $1,500+ in 35%
+   2 from day 1  MNQ   : pass within 1/2/3/6 months 8%, 31%, 48%, 78%; fail 0%; sessions to pass median 53; best day $1,500+ in 53%
+   2 from day 1  MNQ   , no cushion guard (a check): pass within 1/2/3/6 months 8%, 36%, 58%, 88%; fail 10%; sessions to pass median 51; best day $1,500+ in 61%
+   2 from day 1  MNQ   , floor not locked at $50,000: pass within 1/2/3/6 months 8%, 31%, 45%, 75%; fail 0%; sessions to pass median 53; best day $1,500+ in 47%
+   2 from day 1  MNQ   , $1,000 daily loss limit: pass within 1/2/3/6 months 8%, 31%, 48%, 78%; fail 0%; sessions to pass median 53; best day $1,500+ in 53%
+   2 from day 1  + gold: pass within 1/2/3/6 months 8%, 36%, 54%, 81%; fail 0%; sessions to pass median 48; best day $1,500+ in 57%
+   3 from day 1  MNQ   : pass within 1/2/3/6 months 12%, 37%, 50%, 78%; fail 0%; sessions to pass median 44; best day $1,500+ in 53%
+   3 from day 1  MNQ   , no cushion guard (a check): pass within 1/2/3/6 months 13%, 41%, 57%, 77%; fail 20%; sessions to pass median 39; best day $1,500+ in 66%
+   3 from day 1  MNQ   , floor not locked at $50,000: pass within 1/2/3/6 months 8%, 28%, 41%, 70%; fail 0%; sessions to pass median 54; best day $1,500+ in 53%
+   3 from day 1  MNQ   , $1,000 daily loss limit: pass within 1/2/3/6 months 12%, 37%, 50%, 78%; fail 0%; sessions to pass median 44; best day $1,500+ in 53%
+   3 from day 1  + gold: pass within 1/2/3/6 months 12%, 35%, 47%, 73%; fail 0%; sessions to pass median 44; best day $1,500+ in 56%
+2011-14 (179 Test starts, every 5th session):
+   shipped steps MNQ   : pass within 1/2/3/6 months 1%, 3%, 7%, 25%; fail 0%; sessions to pass median 90; best day $1,500+ in 0%
+   shipped steps MNQ   , no cushion guard (a check): pass within 1/2/3/6 months 1%, 3%, 8%, 35%; fail 5%; sessions to pass median 90; best day $1,500+ in 0%
+   shipped steps MNQ   , floor not locked at $50,000: pass within 1/2/3/6 months 1%, 3%, 7%, 24%; fail 0%; sessions to pass median 86; best day $1,500+ in 0%
+   shipped steps MNQ   , $1,000 daily loss limit: pass within 1/2/3/6 months 1%, 3%, 7%, 25%; fail 0%; sessions to pass median 90; best day $1,500+ in 0%
+   2 from day 1  MNQ   : pass within 1/2/3/6 months 5%, 17%, 23%, 46%; fail 0%; sessions to pass median 65; best day $1,500+ in 0%
+   2 from day 1  MNQ   , no cushion guard (a check): pass within 1/2/3/6 months 5%, 17%, 26%, 55%; fail 20%; sessions to pass median 66; best day $1,500+ in 5%
+   2 from day 1  MNQ   , floor not locked at $50,000: pass within 1/2/3/6 months 5%, 17%, 22%, 43%; fail 0%; sessions to pass median 63; best day $1,500+ in 0%
+   2 from day 1  MNQ   , $1,000 daily loss limit: pass within 1/2/3/6 months 5%, 17%, 23%, 46%; fail 0%; sessions to pass median 65; best day $1,500+ in 0%
+   3 from day 1  MNQ   : pass within 1/2/3/6 months 7%, 18%, 23%, 38%; fail 0%; sessions to pass median 44; best day $1,500+ in 27%
+   3 from day 1  MNQ   , no cushion guard (a check): pass within 1/2/3/6 months 7%, 24%, 34%, 60%; fail 22%; sessions to pass median 55; best day $1,500+ in 42%
+   3 from day 1  MNQ   , floor not locked at $50,000: pass within 1/2/3/6 months 7%, 17%, 22%, 36%; fail 0%; sessions to pass median 50; best day $1,500+ in 26%
+   3 from day 1  MNQ   , $1,000 daily loss limit: pass within 1/2/3/6 months 7%, 18%, 23%, 38%; fail 0%; sessions to pass median 44; best day $1,500+ in 27%
+pick (highest pass rate within 60 sessions on the worst set; MNQ alone counts 2011-14, with gold dev and unseen only):
+   3 from day 1  + gold: worst-set pass 32%  (32%, 47%)
+   2 from day 1  + gold: worst-set pass 32%  (32%, 53%)
+   3 from day 1  MNQ   : worst-set pass 23%  (32%, 49%, 23%)
+   2 from day 1  MNQ   : worst-set pass 22%  (32%, 47%, 22%)
+   shipped steps + gold: worst-set pass 15%  (15%, 41%)
+   shipped steps MNQ   : worst-set pass 7%  (15%, 39%, 7%)

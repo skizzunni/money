@@ -1720,6 +1720,36 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      the only money that is yours, so that trade-off is yours to make. It assumes an end-of-day trailing floor that
      stops at $50,000 (TPT's lock at the start balance); an intraday-trailing product would need its own run.
 
+219. **Passing the Classic 50K Test** (2026-12-08; the user is in TPT's Classic Test now). The Test, from
+   third-party summaries (TPT's own pages refuse automated reads; check your dashboard): pass at +$3,000; a $2,000
+   drawdown trailing end-of-day balances; the 50% consistency rule (no day may be half or more of the total profit:
+   a $1,800 day means the Test needs more than $3,600); 3 or 5 trading days at least (5 used); up to 6 contracts;
+   sources disagree on a $1,000 daily loss limit (checked as a variant: no change to any result, the $600 day stop ends the day first).
+   `research/zoo/eval_pass.py`, `verification/zoo/stage215_eval_pass.txt`: a Test started every 5th session, run to
+   126 sessions (the Test has no time limit, only its monthly fee); pick fixed before running: the highest pass rate
+   within 60 sessions on the worst set. (Corrected after the first run, before any pick: that run's "3 contracts"
+   let strong breaks take a 4th, past the user's 3; the sizes are now the step settings, never past 3.)
+
+   | MnqCleanBand sizes in the Test | passed within 1 / 2 / 3 / 6 months, dev 2015-19 | unseen 2020-25 | 2011-14 | failed |
+   |---|---|---|---|---|
+   | shipped steps (1, 2 from +$2,000) | 0 / 6 / 17 / 50% | 4 / 23 / 42 / 84% | 1 / 3 / 7 / 25% | 0% |
+   | Step2At 0 (2 from day one) | 3 / 19 / 34 / 66% | 8 / 31 / 48 / 78% | 5 / 17 / 23 / 46% | 0% |
+   | Step2At 0 and Step3At 0 (3 from day one) | 5 / 20 / 34 / 64% | 12 / 37 / 50 / 78% | 7 / 18 / 23 / 38% | 0% |
+
+   - **No Test start failed at any size**, because the cushion guard is on (1 contract once the balance is within
+     $1,500 of the floor, strong breaks only within $1,000). The check without the guard: 3 contracts from day one
+     fail 11% (dev), 20% (unseen), 22% (2011-14). **Keep the guard on and "Highest end-of-day balance" current.**
+   - **The shipped steps are slow in the Test**: they trade 1 contract until +$2,000, and the Test ends at +$3,000.
+     The pick: 2 or 3 contracts from day one tie on the worst set (32%, gold on; 22-23% MNQ alone on 2011-14); 3 from
+     day one passes sooner (median 44 sessions on unseen against 48-53 for 2, 64 for the shipped steps) at the same 0%
+     failed, and is within the user's 3. Gold changes little (on or off).
+   - The consistency rule binds often: with 3 contracts about half the Tests have a $1,500+ day and then need more
+     than twice that day in total; nothing to set, it only makes the Test longer.
+   - **After passing, set the steps back** (Step2At 2000, Step3At 3500): the PRO account starts again at $50,000
+     with real money at stake, and sections 1-218 measured the shipped steps there. On the Classic plan the PRO
+     account's drawdown reportedly trails intraday (open profit included) until it reaches $50,000, which sections
+     1-218 did not model (they used end-of-day balances); measured next.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
