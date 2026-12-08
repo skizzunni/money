@@ -1794,6 +1794,19 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    half the band's trades and most of its profit come after 11:00 or after the second trade. The bot already keeps
    the discipline these rules are for (a day stop, no revenge trades: it trades only its rules). None added.
 
+222. **"Absorption bubbles" on 1-minute bars: rejected** (2026-12-08; a TikTok the user sent: TradingView's
+   community "Absorption Bubbles" / "Pro Scalper" on NQ 1-minute charts, BUY at a heavy-volume bubble at the low after
+   a selloff, "win rate 82.35%, +$5,840"). Section 203 had tested absorption on 5-minute bars, where it almost never
+   happens; this is the 1-minute version on NQ 2015-25 and ES 2020-24 1-minute history (the live MNQ export has no
+   volume: no live check). `research/zoo/absorption_1m.py`, `verification/zoo/stage218_absorption_1m.csv`. Rules fixed
+   before running, 16 variants: a bar at a new low (high) of the day from 09:35 to 15:00 with volume 3x / 5x its
+   minute's 14-session average, any range (the climax) or at most the average range (absorption), faded at the next
+   open or after a bar closing the trade's way, the stop past the bubble bar (2-40 points), 1R / 2R, up to 3 a day; a
+   pass needs PF > 1 on all three sets and 100+ dev trades. **0 of 16 pass; none makes money on unseen NQ.** The climax
+   fade: PF 0.50-0.96 dev, 0.52-0.91 unseen, 0.44-0.79 ES, 21-46% of trades win (not 82%). Heavy volume with a small
+   range is rare even on 1-minute bars (33-52 trades in five years at 3x, none at 5x) and those lose on unseen NQ and
+   ES. A screen of picked chart moments is not a record. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
