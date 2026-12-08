@@ -1680,6 +1680,46 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      positions. The 2027 FOMC days match the Fed's revised calendar (announced 2026-11-12: Jan 27, Mar 17, Apr 28,
      Jun 9, Jul 28, Sep 15, Oct 27 (a strategy-only meeting, skipped anyway), Nov 17); 2028-01-26 added to every list.
 
+218. **Take Profit Trader's news rule, and when to take payouts** (2026-12-08; the user: "any new ideas"):
+   - **The news rule.** Third-party summaries of TPT PRO's rules (its help center refuses automated reads) list a
+     news rule: no open position and no working order from 1 minute before to 1 minute after the FOMC statement
+     (14:00 ET), NFP and CPI (08:30 ET). MnqCleanBand trades only from 09:30 and takes no trade on FOMC days (section
+     180); MnqOvernightOrb enters from 09:45 and skips FOMC days. **MgcOvernightCarry held its trade from 08:35 to
+     14:15 on FOMC days too, through the 14:00 statement.** Fixed: gold takes no trade on FOMC days (FomcSkip, on by
+     default, and the same FomcDates list as the band, group "5. News"); the chart says so. `test_gold_skips_fomc_days`.
+     Its cost in the research (Apr 2009 - Feb 2025): 9 gold trades on FOMC days, 1 winner, together +$345 a contract out
+     of the gold's $5,294 a contract, given up for keeping the account inside the rule. Check the exact news rule in
+     your TPT dashboard: if your product lists more releases, the 08:35 gold entry and the 09:30 MNQ entries are
+     still outside a 1-minute window round 08:30.
+   - **When to take payouts** (`research/zoo/payouts.py`, `verification/zoo/stage214_payouts.txt`). TPT PRO pays
+     daily, 80% to the trader, only from the balance above $52,000. A payout lowers the balance, and with it the bot's
+     size (it sizes from the profit over $50,000) and the guard's cushion. Fixed before running: at each week's last
+     session, take out everything above $50,000 + keep, for keep $2,000 (the buffer: the most cash soonest), $3,500
+     (3 contracts stay), $6,000 / $8,500 / $11,000 (4 / 5 / 6 stay), $15,000, or never; cash over a 12-month start =
+     80% of the payouts + 80% of the balance above $52,000 at the end (a lost account keeps only its payouts). Pick:
+     the highest dev + unseen median cash among the keep levels that lose no more starts than never, on every set.
+     Median cash over 12 months (10th percentile):
+
+     | keep in the account | dev 2015-19, sizes 1-3 | unseen 2020-25, sizes 1-3 | dev, + 4/5/6 | unseen, + 4/5/6 |
+     |---|---|---|---|---|
+     | $2,000 (take all) | $5,000 ($445) | $5,705 ($4,752) | $5,074 ($445) | $5,523 ($4,655) |
+     | $3,500 | $8,145 ($368) | $9,944 ($6,812) | $7,844 ($368) | $9,804 ($7,371) |
+     | $6,000 | | | $8,380 ($366) | $13,597 ($8,746) |
+     | $8,500 | | | $9,152 ($366) | $15,859 ($10,831) |
+     | $11,000 | | | $12,120 ($366) | $18,577 ($11,879) |
+     | $15,000 | $8,591 ($366) | $12,878 ($8,898) | $12,557 ($366) | $18,791 ($12,183) |
+     | never (until the year's end) | $8,591 ($366) | $12,878 ($8,898) | $12,557 ($366) | $19,675 ($12,485) |
+
+     No start was lost at any keep level on any set (2011-14 included, where the account mostly stays under $52,000
+     and every level pays about $0). **Taking everything above the buffer each week costs about half the year's
+     cash** ($5,000-5,700 against $8,600-19,700), because the size and the cushion go with it. The pick: **leave the
+     profit in** (sizes 1-3: keep $15,000, the same as never on dev and unseen; with the 4 / 5 / 6 steps: never).
+     If you want money out during the year, keep at least $11,000 in with the steps on: it pays out a median $12,070
+     in-year on unseen and costs about 6% of the year's median ($18,577 against $19,675). The research cannot price
+     what money left in a prop account risks outside the strategy (a rule breach, the firm's own terms); payouts are
+     the only money that is yours, so that trade-off is yours to make. It assumes an end-of-day trailing floor that
+     stops at $50,000 (TPT's lock at the start balance); an intraday-trailing product would need its own run.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
@@ -1817,7 +1857,8 @@ NinjaTrader 8, on each funded account (both the same way):
    OK once 14 complete sessions are loaded (NOT READY with fewer). It trades at most once a day
    (08:35 to 14:15) and sizes from the same account balance as MNQ. Expect most gold trades to lose: about 9 in 10 are
    stopped out within minutes of 08:35 for about $20 a contract (at most $141 in 2009 - Mar 2025), and the 1 in 10 that
-   runs to 14:15 makes about $400 a contract (section 110). A run of 10-20 small gold losses is normal, not a fault.
+   runs to 14:15 makes about $400 a contract (section 110). A run of 10-20 small gold losses is normal, not a fault. No
+   gold trade on FOMC days (the 14:00 Fed statement falls inside its hold; TPT's news rule, section 218).
 
 9a. **Bigger sizes once well ahead (recommended, sections 205 and 216; off until you switch it on):** MnqCleanBand >
    Properties > "3. Size": "Most contracts" **6**, "4 contracts from this profit $" **6000**, "5 contracts from" **8500**,

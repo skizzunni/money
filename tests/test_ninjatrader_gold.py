@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "research" / "zoo"))
 import mk_search as K  # noqa: E402
 
 TICK, PV = 0.1, 10.0
+FOMC_DAYS = set(pd.to_datetime(pd.read_csv(ROOT / "research" / "fomc_dates.csv").date).dt.date)
 
 
 def synthetic_gold(n: int = 120, seed: int = 5) -> list:
@@ -66,14 +67,17 @@ def run(sim, path: Path, **props) -> list:  # noqa: F811
 
 
 def py_trades(days: list, idx: list, steps=None, start: float = 0.0, max_q: int = 1, guard: float = 1500.0,
-              highest: float = 0.0) -> list:
-    """The reference: carry with the shipped settings, contracts by the profit at the day's start, no trade while the
-    balance is under `guard` $ above the floor (the highest day-start balance less $2,000, at most $50,000)."""
+              highest: float = 0.0, fomc=None) -> list:
+    """The reference: carry with the shipped settings, contracts by the profit at the day's start, no trade on an FOMC
+    statement day (docs 218; `fomc`, default research/fomc_dates.csv), no trade while the balance is under `guard` $ above the floor (the highest day-start balance less $2,000, at most $50,000)."""
     pos_of = {v: i for i, v in enumerate(idx)}
     out, cum, hwm = [], start, max(50000.0, highest)
+    fomc = FOMC_DAYS if fomc is None else fomc
     for i in range(len(days)):
         bal = 50000.0 + cum
         hwm = max(hwm, bal)
+        if days[i]["d"] in fomc:
+            continue
         if guard and bal - min(hwm - 2000.0, 50000.0) < guard:
             continue
         q = 1
@@ -190,7 +194,7 @@ def test_gold_carry_out_before_an_early_close(sim, tmp_path, mode):  # noqa: F81
     days = synthetic_gold(n=400)
     path = tmp_path / "gold.csv"
     idx = write_gold(days, path)
-    full = [x.split(",")[1:] for x in run(sim, path, MaxContracts=1) if x.startswith("T,")]
+    full = [x.split(",")[1:] for x in run(sim, path, MaxContracts=1, FomcSkip="false") if x.startswith("T,")]
     out_at = 1180 if mode == "template" else 1150  # 13:40 / 13:10 New York, minutes from 18:00 the evening before
     halves = [idx[int(t[1])][0] for t in full if days[idx[int(t[3])][0]]["mm"][idx[int(t[3])][1]] >= out_at][:3]
     assert len(halves) >= 2
@@ -209,7 +213,7 @@ def test_gold_carry_out_before_an_early_close(sim, tmp_path, mode):  # noqa: F81
             days[i][k] = days[i][k][keep]
     idx = write_gold(days, path)
     early = {"SimEarlyClose": ",".join(f"{days[i]['d']:%Y-%m-%d} 13:45" for i in halves)} if mode == "template" else {}
-    lines = run(sim, path, MaxContracts=1, **early)
+    lines = run(sim, path, MaxContracts=1, FomcSkip="false", **early)
     tt = [x.split(",")[1:] for x in lines if x.startswith("T,")]
     assert not [x for x in lines if "LOG:" in x or "Exception" in x]
     for i in halves:
@@ -313,3 +317,20 @@ def test_gold_late_fill_still_out_by_1415(sim, tmp_path):  # noqa: F811
     for t in tt:
         (d0, _), (d1, k1) = idx[int(t[1])], idx[int(t[3])]
         assert d1 == d0 and days[d1]["mm"][k1] <= 1215
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_gold_skips_fomc_days(sim, tmp_path):  # noqa: F811
+    """Docs 218: Take Profit Trader PRO's news rule (no position or working order from 1 minute before to 1 minute after
+    the 14:00 FOMC statement): no gold trade on an FOMC day; three days gold traded, listed as FOMC days, lose their
+    trade and nothing else changes; FomcSkip off trades them."""
+    days = synthetic_gold()
+    path = tmp_path / "g.csv"
+    idx = write_gold(days, path)
+    free = got_trades(run(sim, path, MaxContracts=1, FomcSkip="false"))
+    assert free == py_trades(days, idx, fomc=set())
+    traded = sorted({days[idx[t[1]][0]]["d"] for t in free})[:3]
+    lines = run(sim, path, MaxContracts=1, FomcDates=",".join(f"{d:%Y-%m-%d}" for d in traded))
+    got = got_trades(lines)
+    assert got == py_trades(days, idx, fomc=set(traded))
+    assert len(got) == len(free) - 3

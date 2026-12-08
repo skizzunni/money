@@ -1,0 +1,39 @@
+dev:
+   sizes 1-3 keep $2,000  : lost 0/49, cash median $5,000, p10 $445, worst $0, mean $4,317; paid out in-year median $5,000
+   sizes 1-3 keep $3,500  : lost 0/49, cash median $8,145, p10 $368, worst $0, mean $6,843; paid out in-year median $6,855
+   sizes 1-3 keep $15,000 : lost 0/49, cash median $8,591, p10 $366, worst $0, mean $8,180; paid out in-year median $0
+   sizes 1-3 never        : lost 0/49, cash median $8,591, p10 $366, worst $0, mean $8,180; paid out in-year median $0
+   + 4/5/6   keep $2,000  : lost 0/49, cash median $5,074, p10 $445, worst $0, mean $4,415; paid out in-year median $5,074
+   + 4/5/6   keep $3,500  : lost 0/49, cash median $7,844, p10 $368, worst $0, mean $6,738; paid out in-year median $7,400
+   + 4/5/6   keep $6,000  : lost 0/49, cash median $8,380, p10 $366, worst $0, mean $8,737; paid out in-year median $7,640
+   + 4/5/6   keep $8,500  : lost 0/49, cash median $9,152, p10 $366, worst $0, mean $10,163; paid out in-year median $6,938
+   + 4/5/6   keep $11,000 : lost 0/49, cash median $12,120, p10 $366, worst $0, mean $11,428; paid out in-year median $6,717
+   + 4/5/6   keep $15,000 : lost 0/49, cash median $12,557, p10 $366, worst $0, mean $12,227; paid out in-year median $4,443
+   + 4/5/6   never        : lost 0/49, cash median $12,557, p10 $366, worst $0, mean $12,261; paid out in-year median $0
+unseen_nq:
+   sizes 1-3 keep $2,000  : lost 0/55, cash median $5,705, p10 $4,752, worst $2,678, mean $5,921; paid out in-year median $5,579
+   sizes 1-3 keep $3,500  : lost 0/55, cash median $9,944, p10 $6,812, worst $3,917, mean $9,943; paid out in-year median $8,992
+   sizes 1-3 keep $15,000 : lost 0/55, cash median $12,878, p10 $8,898, worst $4,492, mean $12,737; paid out in-year median $2,962
+   sizes 1-3 never        : lost 0/55, cash median $12,878, p10 $8,898, worst $4,492, mean $12,737; paid out in-year median $0
+   + 4/5/6   keep $2,000  : lost 0/55, cash median $5,523, p10 $4,655, worst $2,678, mean $5,784; paid out in-year median $5,484
+   + 4/5/6   keep $3,500  : lost 0/55, cash median $9,804, p10 $7,371, worst $3,786, mean $10,137; paid out in-year median $8,772
+   + 4/5/6   keep $6,000  : lost 0/55, cash median $13,597, p10 $8,746, worst $4,335, mean $13,501; paid out in-year median $10,570
+   + 4/5/6   keep $8,500  : lost 0/55, cash median $15,859, p10 $10,831, worst $4,431, mean $16,146; paid out in-year median $11,538
+   + 4/5/6   keep $11,000 : lost 0/55, cash median $18,577, p10 $11,879, worst $4,431, mean $18,245; paid out in-year median $12,070
+   + 4/5/6   keep $15,000 : lost 0/55, cash median $18,791, p10 $12,183, worst $4,431, mean $19,237; paid out in-year median $9,896
+   + 4/5/6   never        : lost 0/55, cash median $19,675, p10 $12,485, worst $4,431, mean $19,621; paid out in-year median $0
+2011-14:
+   sizes 1-3 keep $2,000  : lost 0/39, cash median $80, p10 $0, worst $0, mean $705; paid out in-year median $80
+   sizes 1-3 keep $3,500  : lost 0/39, cash median $0, p10 $0, worst $0, mean $771; paid out in-year median $0
+   sizes 1-3 keep $15,000 : lost 0/39, cash median $0, p10 $0, worst $0, mean $908; paid out in-year median $0
+   sizes 1-3 never        : lost 0/39, cash median $0, p10 $0, worst $0, mean $908; paid out in-year median $0
+   + 4/5/6   keep $2,000  : lost 0/39, cash median $80, p10 $0, worst $0, mean $711; paid out in-year median $80
+   + 4/5/6   keep $3,500  : lost 0/39, cash median $0, p10 $0, worst $0, mean $842; paid out in-year median $0
+   + 4/5/6   keep $6,000  : lost 0/39, cash median $0, p10 $0, worst $0, mean $984; paid out in-year median $0
+   + 4/5/6   keep $8,500  : lost 0/39, cash median $0, p10 $0, worst $0, mean $981; paid out in-year median $0
+   + 4/5/6   keep $11,000 : lost 0/39, cash median $0, p10 $0, worst $0, mean $935; paid out in-year median $0
+   + 4/5/6   keep $15,000 : lost 0/39, cash median $0, p10 $0, worst $0, mean $921; paid out in-year median $0
+   + 4/5/6   never        : lost 0/39, cash median $0, p10 $0, worst $0, mean $921; paid out in-year median $0
+pick (no more starts lost than never, on every set; highest dev + unseen median cash):
+   sizes 1-3: keep $15,000 (eligible: [2000, 3500, 15000, 'never'])
+   + 4/5/6: never (eligible: [2000, 3500, 6000, 8500, 11000, 15000, 'never'])
