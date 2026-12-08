@@ -1773,6 +1773,27 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      $3,217; 2011-14 median $1,359 to $1,002. No starts lost either way. An 18% win rate on a $2,000 cushion makes
      the bad years worse for little more in the median. Not used.
 
+221. **The carousel's trading rules: none added** (2026-12-08; a TikTok carousel the user sent: "the only strategies
+   you need: opening range breakout, pullback to VWAP, failed breakout" and "the only trading rules you need: trade
+   only 09:30-11:00, at most 2 trades a day, at most $500 daily loss, a 30-minute cooldown after a loss"). The three
+   setups were tested before: the opening range breakout (MnqOvernightOrb, sections 207-217), the VWAP pullback and
+   the failed breakout (section 211: Conti's VWAP pullback PF 0.78 / 0.86 / 0.84, the sweep and close back inside
+   0.54 / 0.46 / 0.44). The rules on the shipped setup (band + gold, the guard, the news rule) over 12-month starts,
+   fixed before running (`research/zoo/carousel_rules.py`, `verification/zoo/stage217_carousel_rules.txt`; added only
+   if no set loses more starts and the median rises on dev, unseen and 2011-14). Median change against shipped:
+
+   | rule | dev 2015-19 | unseen 2020-25 | 2011-14 |
+   |---|---|---|---|
+   | no entry from 11:00 | -$9,833 | -$9,106 | +$1,739 |
+   | at most 2 trades a day | -$4,927 | -$4,743 | +$2,026 |
+   | 30-minute cooldown after a loss | +$228 | -$1,430 | +$923 |
+   | $500 day stop (shipped $600) | -$1,409 | -$37 | -$1 |
+   | all four | -$8,677 | -$10,060 | +$2,001 |
+
+   No starts lost either way. The rules help only in the weak 2011-14 era and cost half the year or more in 2015-25:
+   half the band's trades and most of its profit come after 11:00 or after the second trade. The bot already keeps
+   the discipline these rules are for (a day stop, no revenge trades: it trades only its rules). None added.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

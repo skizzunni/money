@@ -1,0 +1,27 @@
+dev:
+   shipped         : lost 0/49, median $12,739, p10 $2,458, worst $1,019; band trades 1129 (PF 1.67), longest losing-day run median 7
+   11:00 cutoff    : lost 0/49, median $2,906, p10 $547, worst $-837; band trades 566 (PF 1.88), longest losing-day run median 8
+   2 a day         : lost 0/49, median $7,813, p10 $1,641, worst $1,136; band trades 849 (PF 1.74), longest losing-day run median 8
+   30-min cooldown : lost 0/49, median $12,967, p10 $3,020, worst $2,015; band trades 962 (PF 1.78), longest losing-day run median 7
+   $500 day stop   : lost 0/49, median $11,330, p10 $2,139, worst $1,019; band trades 1129 (PF 1.67), longest losing-day run median 7
+   all four        : lost 0/49, median $4,062, p10 $892, worst $-171; band trades 514 (PF 1.85), longest losing-day run median 9
+unseen_nq:
+   shipped         : lost 0/55, median $18,098, p10 $13,122, worst $7,616; band trades 1365 (PF 1.68), longest losing-day run median 8
+   11:00 cutoff    : lost 0/55, median $8,991, p10 $1,167, worst $-1,200; band trades 658 (PF 1.76), longest losing-day run median 7
+   2 a day         : lost 0/55, median $13,355, p10 $7,275, worst $1,300; band trades 956 (PF 1.73), longest losing-day run median 8
+   30-min cooldown : lost 0/55, median $16,668, p10 $10,075, worst $7,421; band trades 1162 (PF 1.69), longest losing-day run median 8
+   $500 day stop   : lost 0/55, median $18,061, p10 $12,482, worst $7,866; band trades 1365 (PF 1.68), longest losing-day run median 8
+   all four        : lost 0/55, median $8,038, p10 $1,209, worst $-1,014; band trades 594 (PF 1.83), longest losing-day run median 8
+2011-14:
+   shipped         : lost 0/39, median $1,359, p10 $130, worst $-681; band trades 875 (PF 1.34), longest losing-day run median 10
+   11:00 cutoff    : lost 0/39, median $3,098, p10 $934, worst $-131; band trades 419 (PF 1.60), longest losing-day run median 9
+   2 a day         : lost 0/39, median $3,385, p10 $1,107, worst $822; band trades 690 (PF 1.48), longest losing-day run median 10
+   30-min cooldown : lost 0/39, median $2,282, p10 $274, worst $-285; band trades 759 (PF 1.37), longest losing-day run median 10
+   $500 day stop   : lost 0/39, median $1,358, p10 $130, worst $-681; band trades 875 (PF 1.34), longest losing-day run median 10
+   all four        : lost 0/39, median $3,360, p10 $1,221, worst $820; band trades 388 (PF 1.68), longest losing-day run median 9
+verdict (no more starts lost on any set and a higher median on all three):
+   11:00 cutoff    : no (median change dev -9,833, unseen_nq -9,106, 2011-14 +1,739)
+   2 a day         : no (median change dev -4,927, unseen_nq -4,743, 2011-14 +2,026)
+   30-min cooldown : no (median change dev +228, unseen_nq -1,430, 2011-14 +923)
+   $500 day stop   : no (median change dev -1,409, unseen_nq -37, 2011-14 -1)
+   all four        : no (median change dev -8,677, unseen_nq -10,060, 2011-14 +2,001)
