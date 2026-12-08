@@ -1847,6 +1847,17 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    On an intraday-trailing account the guard reading end-of-day balances thinks the cushion is bigger than it is: 7
    starts lost (in the weak 2011-14 years and one in 2015-19). With the guard reading the floor the firm uses, none,
    for $282 / $346 of median on dev / unseen (2011-14 +$90).
+   - **Added to all three bots: "The drawdown trails intraday" (IntradayTrailing, group "7. Cushion guard" in
+     MnqCleanBand, "4. Cushion guard" in MgcOvernightCarry and MnqOvernightOrb; off by default).** On, the guard's high
+     mark also takes the account's equity at each bar's best price while a trade is open at the bar's close, and the
+     balance after each exit; the next day's guard then measures from the floor the firm uses. Live it reads the
+     account's net liquidation value (every strategy's open trades, at the bar's close) plus this position's extra
+     at the bar's high / low. `test_clean_band_intraday_trailing`, `test_gold_intraday_trailing`,
+     `test_orb_intraday_trailing`: trade for trade (and contract for contract) with a reference raising its high mark
+     on the same bars; each fails with the tracking switched off, the band's also with the bar's close in place of its
+     high / low. Not covered by a test: the live net-liquidation path (the stand-in's account value does not move).
+     The Pine copies do not have it (TradingView is not the account). With it on, "Highest end-of-day balance" means
+     the highest balance including open profit: the firm's drawdown level + $2,000 on its dashboard.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
@@ -2012,7 +2023,10 @@ NinjaTrader 8, on each funded account (both the same way):
    Step2At **0** and Step3At **0** (3 contracts from day one, never more), Day profit cap **1000**, everything else as
    above (the cushion guard on, "Highest end-of-day balance" kept current). The Output window's settings line shows
    "day profit cap $1000"; the chart says "profit cap $1000: done for today" once it binds. **Once the Test is passed,
-   on the new PRO account: Step2At 2000, Step3At 3500, Day profit cap 0** (the shipped settings).
+   on the new PRO account: Step2At 2000, Step3At 3500, Day profit cap 0** (the shipped settings), and if the PRO
+   account's drawdown trails intraday (Take Profit Trader's Classic PRO, by its rules page): **"The drawdown trails
+   intraday" on in every bot** (MnqCleanBand, MgcOvernightCarry, MnqOvernightOrb if used), "Highest ... balance"
+   set to the dashboard's drawdown level + $2,000 (section 224: 7 starts lost without it, none with it).
 
 10. **The contract roll (MNQ: Thursday Dec 10 2026, 8 days before the Dec 18 expiry; then every March, June, September
    and December the same way).** The strategy needs 21 or more complete sessions (every 5-minute bar 09:30-16:00) on

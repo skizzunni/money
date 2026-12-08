@@ -135,6 +135,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 CushionGuard = 1500;
                 TrailingDrawdown = 2000;
                 HighestBalance = 0;
+                IntradayTrailing = false;  // docs 224: on for a drawdown that trails open profit (Take Profit Trader Classic PRO)
                 FomcSkip = true;
                 FomcDates = "2025-01-29,2025-03-19,2025-05-07,2025-06-18,2025-07-30,2025-09-17,2025-10-29,2025-12-10,2026-01-28,2026-03-18,2026-04-29,2026-06-17,2026-07-29,2026-09-16,2026-10-28,2026-12-09,2027-01-27,2027-03-17,2027-04-28,2027-06-09,2027-07-28,2027-09-15,2027-10-27,2027-11-17,2028-01-26";
             }
@@ -208,6 +209,28 @@ namespace NinjaTrader.NinjaScript.Strategies
         }
 
         double CumProfit { get { return SystemPerformance.AllTrades.TradesPerformance.Currency.CumProfit; } }
+
+        // docs 224: a drawdown that trails intraday (open profit included, as Take Profit Trader's Classic PRO account):
+        // the high mark also takes the account's equity at each bar's best price for an open position, so the next day's
+        // guard measures from the floor the firm uses (as MnqCleanBand's)
+        void TrackIntradayPeak()
+        {
+            if (!IntradayTrailing || double.IsNaN(hwm) || (State == State.Realtime && !hwmLive))
+                return;
+            MarketPosition m = Position.MarketPosition;
+            double best = m == MarketPosition.Flat ? 0 : Position.GetUnrealizedProfitLoss(PerformanceUnit.Currency, m == MarketPosition.Long ? High[0] : Low[0]);
+            if (State == State.Realtime && UseAccountBalanceLive && Account != null)
+            {
+                double liq = Account.Get(AccountItem.NetLiquidation, Currency.UsDollar);
+                if (liq > 0)
+                {
+                    double atClose = m == MarketPosition.Flat ? 0 : Position.GetUnrealizedProfitLoss(PerformanceUnit.Currency, Close[0]);
+                    hwm = Math.Max(hwm, liq + best - atClose);
+                    return;
+                }
+            }
+            hwm = Math.Max(hwm, StartBalance + StartProfit + CumProfit + best);
+        }
 
         double Profit()
         {
@@ -284,6 +307,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             }
             if (!halted)
                 Bar();
+            TrackIntradayPeak();
             CheckNoStop(true);
             if (State == State.Realtime || CurrentBar >= Bars.Count - 2)
                 Draw.TextFixed(this, "orb_dash", "MNQ Overnight ORB | " + status + " | " + Contracts + " MNQ | today $" +
@@ -588,6 +612,10 @@ namespace NinjaTrader.NinjaScript.Strategies
         [Range(0, 10000000)]
         [Display(Name = "Highest end-of-day balance so far $ (from the prop firm's dashboard; 0 = the start balance)", Order = 3, GroupName = "4. Cushion guard")]
         public double HighestBalance { get; set; }
+
+        [NinjaScriptProperty]
+        [Display(Name = "The drawdown trails intraday, open profit included (Take Profit Trader Classic PRO; then the highest balance above is the highest including open profit)", Order = 4, GroupName = "4. Cushion guard")]
+        public bool IntradayTrailing { get; set; }
 
         [NinjaScriptProperty]
         [Display(Name = "FOMC days (the 14:00 Fed statement): no trade", Order = 1, GroupName = "5. News")]

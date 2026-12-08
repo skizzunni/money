@@ -103,7 +103,7 @@ class Guard:
 
 def py_trades(days: list, idx: list, day_stop: float = 0.0, steps=None, gap_from: float | None = 0.0,
               start: float = 0.0, gap: dict | None = None, max_q: int | None = None, add_at: float = 1.5,
-              guard: Guard | None = None, fomc: bool = True, fomc_days=None, day_cap: float = 0.0, **p) -> list:
+              guard: Guard | None = None, fomc: bool = True, fomc_days=None, day_cap: float = 0.0, intraday=None, **p) -> list:
     """The reference trades as (direction, entry bar, entry, exit, contracts), with the account rules the C# applies:
     contracts by the profit at the day's start, the gap leg (first in the day) once the profit reaches gap_from, the day
     stop across both."""
@@ -140,8 +140,16 @@ def py_trades(days: list, idx: list, day_stop: float = 0.0, steps=None, gap_from
             qq = q  # a band entry StretchAddAt sigmas past the band: one more contract, at most MaxContracts
             if n_ >= ng and add_at and S.band_stretch(days, i, side, eb, cfg["k"], cfg.get("sig_min", 0)) >= add_at:
                 qq = min(q + 1, cap)
+            if intraday is not None:  # docs 224: the high mark takes each bar's best price while the position is open at its close
+                gh, gl, exit_bar = intraday
+                ge = pos_of[(i, eb)]
+                ext = gh[ge:exit_bar[ge]] if side > 0 else gl[ge:exit_bar[ge]]
+                if len(ext):
+                    guard.hwm = max(guard.hwm, guard.base + cum + day + float(max(side * (ext - epx))) * 2.0 * qq)
             pnl = ((xpx - epx) * side * 2.0 - 2 * 0.62) * qq  # $0.62 a side, as the stand-in books it
             day += pnl
+            if intraday is not None:
+                guard.hwm = max(guard.hwm, guard.base + cum + day)  # the closed balance at the exit bar's close
             out.append((side, pos_of[(i, eb)], round(epx, 6), round(xpx, 6), qq))
         cum += day
     return out
@@ -306,6 +314,32 @@ def test_clean_band_day_profit_cap(sim, tmp_path):  # noqa: F811
         assert ref != base, cap  # the cap binds on some days (and the account path differs after)
     off = run_nt(sim, path, **props)
     assert [(int(t[0]), int(t[1]), round(float(t[2]), 6), round(float(t[4]), 6)) for t in off] == [(s, b, e, x) for s, b, e, x, _q in base]
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_clean_band_intraday_trailing(sim, tmp_path):  # noqa: F811
+    """Docs 224: IntradayTrailing: the guard's high mark also takes the equity at each bar's best price while a trade is
+    open (and the closed balance after each exit), so the floor follows open profit as an intraday-trailing account's
+    does. NinjaTrader matches the reference trade for trade and contract for contract (the reference raising its high
+    mark on the same bars: the entry bar to the bar before the exit fill), the guard binds on different days than with
+    the end-of-day floor, and off (the default) changes nothing."""
+    days = fixture_days()
+    path = tmp_path / "bars.csv"
+    idx = write_bars(days, path)
+    gh = np.array([days[d]["h"][k] for d, k in idx])
+    gl = np.array([days[d]["l"][k] for d, k in idx])
+    steps = ((0, 2), (0, 3))
+    props = dict(Step2At=0, Step3At=0, StartProfit=500)
+    eod = py_trades(days, idx, day_stop=600.0, steps=steps, start=500.0)
+    off = run_nt(sim, path, **props)
+    assert [(int(t[0]), int(t[1]), round(float(t[2]), 6), round(float(t[4]), 6)) for t in off] == [(s, b, e, x) for s, b, e, x, _q in eod]
+    nt = run_nt(sim, path, IntradayTrailing=True, **props)
+    exit_bar = {int(t[1]): int(t[3]) for t in nt}
+    ref = py_trades(days, idx, day_stop=600.0, steps=steps, start=500.0, intraday=(gh, gl, exit_bar))
+    got = [(int(t[0]), int(t[1]), round(float(t[2]), 6), round(float(t[4]), 6)) for t in nt]
+    assert len(ref) > 20 and got == [(s, b, e, x) for s, b, e, x, _q in ref]
+    assert [int(x) for x in _qty(sim, path, IntradayTrailing=True, **props)] == [q for *_, q in ref]
+    assert ref != eod  # the intraday floor changes the guard's days
 
 
 @pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")

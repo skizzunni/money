@@ -67,7 +67,7 @@ def run(sim, path: Path, **props) -> list:  # noqa: F811
 
 
 def py_trades(days: list, idx: list, steps=None, start: float = 0.0, max_q: int = 1, guard: float = 1500.0,
-              highest: float = 0.0, fomc=None) -> list:
+              highest: float = 0.0, fomc=None, intraday=None) -> list:
     """The reference: carry with the shipped settings, contracts by the profit at the day's start, no trade on an FOMC
     statement day (docs 218; `fomc`, default research/fomc_dates.csv), no trade while the balance is under `guard` $ above the floor (the highest day-start balance less $2,000, at most $50,000)."""
     pos_of = {v: i for i, v in enumerate(idx)}
@@ -86,8 +86,16 @@ def py_trades(days: list, idx: list, steps=None, start: float = 0.0, max_q: int 
                 q = qq
         q = min(q, max_q)
         for side, kb, e, x, _why, _xb in K.carry(days, i, TICK):
+            if intraday is not None:  # docs 224: the high mark takes each bar's best price while the trade is open at its close
+                gh, gl, exit_bar = intraday
+                ge = pos_of[(i, kb)]
+                ext = gh[ge:exit_bar[ge]] if side > 0 else gl[ge:exit_bar[ge]]
+                if len(ext):
+                    hwm = max(hwm, 50000.0 + cum + float(max(side * (ext - e))) * PV * q)
             cum += ((x - e) * side * PV - 2 * 0.62) * q
             out.append((side, pos_of[(i, kb)], round(e, 6), round(x, 6), q))
+            if intraday is not None:
+                hwm = max(hwm, 50000.0 + cum)
     return out
 
 
@@ -183,6 +191,25 @@ def test_gold_carry_cushion_guard(sim, tmp_path):  # noqa: F811
     assert free == py_trades(days, idx, start=-1200.0, guard=0)
     assert len(free) > len(got)
     assert any("CUSHION GUARD" in x for x in lines if x.startswith("D,")) or not got
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_gold_intraday_trailing(sim, tmp_path):  # noqa: F811
+    """Docs 224: IntradayTrailing: the guard's high mark also takes each bar's best price while the trade is open at
+    its close (and the balance after each exit). Trade for trade and contract for contract with the reference (3
+    contracts from day one); it changes the guard's days here; off (the default) is the end-of-day reference."""
+    days = gold_days()
+    path = tmp_path / "gold.csv"
+    idx = write_gold(days, path)
+    gh = np.array([days[d]["h"][k] for d, k in idx])
+    gl = np.array([days[d]["l"][k] for d, k in idx])
+    props = dict(MaxContracts=3, Step2At=0, Step3At=0, StartProfit=600)
+    eod = py_trades(days, idx, steps=((0, 2), (0, 3)), start=600.0, max_q=3)
+    assert got_trades(run(sim, path, **props)) == eod
+    lines = run(sim, path, IntradayTrailing="true", **props)
+    exit_bar = {int(t[1]): int(t[3]) for t in (x.split(",")[1:] for x in lines if x.startswith("T,"))}
+    ref = py_trades(days, idx, steps=((0, 2), (0, 3)), start=600.0, max_q=3, intraday=(gh, gl, exit_bar))
+    assert got_trades(lines) == ref and ref != eod
 
 
 @pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")

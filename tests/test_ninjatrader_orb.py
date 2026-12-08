@@ -80,7 +80,7 @@ def research_days(days: list) -> list:
 
 
 def py_trades(days: list, start: float = 5000.0, start_at: float = 3500.0, guard: float = 1500.0, fomc=(),
-              highest: float = 0.0) -> list:
+              highest: float = 0.0, intraday=None) -> list:
     """The reference: orb_live at 1 MNQ, on a day only when the profit at the day's start is at least start_at and the
     balance is at least `guard` $ above the floor (the highest day-start balance less $2,000, at most $50,000)."""
     rd = research_days(days)
@@ -97,8 +97,16 @@ def py_trades(days: list, start: float = 5000.0, start_at: float = 3500.0, guard
         if cum < start_at or (guard and bal - min(hwm - 2000.0, 50000.0) < guard) or d["d"] in fomc:
             continue
         for side, kb, e, x, _why, xb in OL.orb_live(rd, i, TICK):
+            if intraday is not None:  # docs 224: the high mark takes each bar's best price while the trade is open at its close
+                gh, gl = intraday
+                ge, gx = rows[(d["di"], d["first"] + kb)], rows[(d["di"], d["first"] + xb)]
+                ext = gh[ge:gx] if side > 0 else gl[ge:gx]
+                if len(ext):
+                    hwm = max(hwm, 50000.0 + cum + float(max(side * (ext - e))) * PV)
             cum += (x - e) * side * PV - 2 * FEE
             out.append((side, rows[(d["di"], d["first"] + kb)], round(e, 6), rows[(d["di"], d["first"] + xb)], round(x, 6)))
+            if intraday is not None:
+                hwm = max(hwm, 50000.0 + cum)
     return out
 
 
@@ -146,6 +154,24 @@ def test_orb_waits_for_the_profit_and_the_cushion(sim, tmp_path):  # noqa: F811
     free = got_trades(run(sim, path, FomcSkip="false", StartAt=0, StartProfit=800, HighestBalance=52000, CushionGuard=0))
     assert free == py_trades(days, start=800.0, start_at=0.0, highest=52000.0, guard=0)
     assert len(free) > len(low)
+
+
+@pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")
+def test_orb_intraday_trailing(sim, tmp_path):  # noqa: F811
+    """Docs 224: IntradayTrailing: the guard's high mark also takes each bar's best price while the trade is open at
+    its close (and the balance after each exit). Trade for trade with the reference; it changes the guard's days here;
+    off (the default) is the end-of-day reference."""
+    days = synthetic_mnq()
+    path = tmp_path / "mnq.csv"
+    idx = write_mnq(days, path)
+    gh = np.array([days[d]["h"][k] for d, k in idx])
+    gl = np.array([days[d]["l"][k] for d, k in idx])
+    props = dict(FomcSkip="false", StartAt=0, StartProfit=600)
+    eod = py_trades(days, start=600.0, start_at=0.0)
+    assert got_trades(run(sim, path, **props)) == eod
+    lines = run(sim, path, IntradayTrailing="true", **props)
+    ref = py_trades(days, start=600.0, start_at=0.0, intraday=(gh, gl))
+    assert got_trades(lines) == ref and ref != eod
 
 
 @pytest.mark.skipif(DOTNET is None, reason="needs the .NET SDK")

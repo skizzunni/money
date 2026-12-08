@@ -148,6 +148,7 @@ namespace NinjaTrader.NinjaScript.Strategies
                 GuardDayStopShare = 0.25;
                 TrailingDrawdown = 2000;
                 HighestBalance = 0;
+                IntradayTrailing = false;  // docs 224: on for a drawdown that trails open profit (Take Profit Trader Classic PRO)
                 GuardStrongOnlyBelow = 1000;
                 GuardStrongOnlyStretch = 1.5;
             }
@@ -397,6 +398,30 @@ namespace NinjaTrader.NinjaScript.Strategies
             dayStopToday = guarded ? Math.Max(100, Math.Min(ds, GuardDayStopShare * cushion)) : DayStop;
         }
 
+        // docs 224: a drawdown that trails intraday (open profit included, as Take Profit Trader's Classic PRO account):
+        // the high mark also takes the account's equity at each bar's best price for an open position, so the next day's
+        // guard measures from the floor the firm uses. Live: the account's net liquidation value (all strategies' open
+        // trades, at the bar's close) plus this position's extra at the bar's high / low; the replay: the start profit,
+        // the closed trades and this position at the bar's high / low.
+        void TrackIntradayPeak()
+        {
+            if (!IntradayTrailing || double.IsNaN(hwm) || (State == State.Realtime && !hwmLive))
+                return;
+            MarketPosition m = Position.MarketPosition;
+            double best = m == MarketPosition.Flat ? 0 : Position.GetUnrealizedProfitLoss(PerformanceUnit.Currency, m == MarketPosition.Long ? High[0] : Low[0]);
+            if (State == State.Realtime && UseAccountBalanceLive && Account != null)
+            {
+                double liq = Account.Get(AccountItem.NetLiquidation, Currency.UsDollar);
+                if (liq > 0)
+                {
+                    double atClose = m == MarketPosition.Flat ? 0 : Position.GetUnrealizedProfitLoss(PerformanceUnit.Currency, Close[0]);
+                    hwm = Math.Max(hwm, liq + best - atClose);
+                    return;
+                }
+            }
+            hwm = Math.Max(hwm, StartBalance + StartProfit + CumProfit + best);
+        }
+
         // a mild-news day (spike in [NewsSkipFrom, NewsSkipTo)): no trades; a big-news day (>= NewsBigAt): a contract more,
         // never past MaxContracts. Unknown spike (an RTH chart, a missing bar): the day as usual.
         void ApplyNews()
@@ -449,6 +474,7 @@ namespace NinjaTrader.NinjaScript.Strategies
             }
             if (!halted)
                 Bar();
+            TrackIntradayPeak();
             CheckNoStop(true);
             if (halted)
                 Draw.TextFixed(this, "clean_dash", "MNQ Clean Band | STOPPED: the account was flattened outside the strategy - check Positions, then disable and re-enable it", TextPosition.TopRight);
@@ -934,6 +960,10 @@ namespace NinjaTrader.NinjaScript.Strategies
         [Range(0, 10000000)]
         [Display(Name = "Highest end-of-day balance so far $ (from the prop firm's dashboard; 0 = the start balance)", Order = 4, GroupName = "7. Cushion guard")]
         public double HighestBalance { get; set; }
+
+        [NinjaScriptProperty]
+        [Display(Name = "The drawdown trails intraday, open profit included (Take Profit Trader Classic PRO; then the highest balance above is the highest including open profit)", Order = 7, GroupName = "7. Cushion guard")]
+        public bool IntradayTrailing { get; set; }
 
         [NinjaScriptProperty]
         [Display(Name = "Gap trade (09:35-09:55)", Order = 1, GroupName = "5. Gap trade")]
