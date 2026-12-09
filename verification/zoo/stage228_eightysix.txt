@@ -1,0 +1,13 @@
+dev: 600 setup days of 1290 (47%); the overnight extreme taken by 12:00 on 81.7%, by 16:00 on 86.0% (the clip: 94.3%)
+unseen_nq: 708 setup days of 1420 (50%); the overnight extreme taken by 12:00 on 82.8%, by 16:00 on 86.0% (the clip: 94.3%)
+unseen_es: 251 setup days of 502 (50%); the overnight extreme taken by 12:00 on 80.5%, by 16:00 on 86.5% (the clip: 94.3%)
+2011-14: 514 setup days of 1069 (48%); the overnight extreme taken by 12:00 on 80.4%, by 16:00 on 85.2% (the clip: 94.3%)
+live: 47 setup days of 102 (46%); the overnight extreme taken by 12:00 on 80.9%, by 16:00 on 85.1% (the clip: 94.3%)
+entry  stop  dev_pf  dev_trades  dev_win  unseen_nq_pf  unseen_nq_trades  unseen_nq_win  unseen_es_pf  unseen_es_trades  unseen_es_win  2011-14_pf  2011-14_trades  2011-14_win  live_pf  live_trades  live_win
+ open   0.1    0.90         442    0.355          0.85               501          0.351          0.75               186          0.344        0.40             349        0.258     0.30           31     0.290
+ open   0.2    1.13         433    0.536          0.76               451          0.479          1.01               185          0.519        0.40             349        0.350     0.52           29     0.517
+dip10   0.1    1.01         461    0.289          0.91               543          0.298          0.85               204          0.289        0.58             402        0.251     1.01           37     0.324
+dip10   0.2    1.17         452    0.473          0.98               494          0.451          1.00               203          0.438        0.52             402        0.358     0.97           34     0.529
+dip20   0.1    1.02         403    0.233          1.03               473          0.247          0.81               171          0.216        0.44             350        0.171     1.01           30     0.300
+dip20   0.2    1.05         396    0.384          0.94               432          0.373          1.04               170          0.388        0.51             350        0.297     1.20           29     0.448
+pass all five: 0 of 6

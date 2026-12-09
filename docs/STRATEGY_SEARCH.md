@@ -1992,6 +1992,39 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      has no edge, and thousands of trades a year at a 0.1% stop pay the spread away. The clip's +4.98% is one chart
      window. Not used.
 
+232. **The "86 model" (overnight high after a 09:30 open near it): rejected** (2026-12-09; a TikTok the user sent,
+   @quanliquidity1 "How to Trade the NY AM Session", a paid "P2P 86 Model" indicator on MNQ; its table: 09:30 above the
+   midnight open, the overnight high formed after the low, 09:30 within 25% of the overnight range below the high, "H:
+   94.3%"; a "Golden Ticket" long after a dip, the target the overnight high). `research/zoo/eightysix.py`,
+   `verification/zoo/stage228_eightysix.{csv,txt}`. The audio could not be transcribed here, so the rules are the ones
+   on screen. Rules fixed before running: that setup (short the mirror); first the claim (how often the overnight
+   extreme trades from 09:30 to 12:00 / 16:00), then a trade: in at 09:35 or a limit 10% / 20% of the overnight range
+   below the 09:30 open (09:35-11:00), the stop 10% / 20% of the range (at most 150 points), the target the overnight
+   extreme, out at 12:00; grid 6; pass PF > 1 on all five sets.
+   - **The 94.3% is 81-83% by 12:00 and 85-86% by 16:00** on every set (dev, unseen NQ, ES, 2011-14, live; the setup
+     on 46-50% of days). **0 of 6 trades pass:** PF 0.30-1.20, every one under 1 on 2011-14 (0.40-0.58) and most
+     under 1 on unseen NQ (0.76-1.03). An 82% chance of touching a level 0-25% of the range away is paid for by the
+     18% that run the other way: the stop that survives the dip is about as big as the move left. Not used.
+
+233. **Midnight "daily high / low zones": rejected** (2026-12-09; screenshots of a TikTok the user sent, @chebito87:
+   "an indicator that predicts the daily high and low", zones drawn at 12:00 AM, longs at the low zone with the target
+   the high zone; "90% winrate over 4 years" on a chart of "daily extreme inside zone (%)", High / Low near 90% and Both
+   near 80%; another chart about 90% of days within +-0.25 ADR20 of the forecast centre). `research/zoo/daily_zones.py`,
+   `verification/zoo/stage229_daily_zones.{csv,txt}`. The "90%" is the share of days the day's high landed inside a
+   zone, not a trade win rate, and the forecast itself is not shown, so this tests the plainest one: the midnight open
+   plus / minus the median distance to the day's high / low in ADR20s over the previous 250 days (nothing from the day
+   itself). Rules fixed before running: the day 00:00-16:00; zones the centres +- w ADR20; a limit at the low zone's top
+   ("edge") or centre, the stop a tick under the zone, the target the high zone's bottom (short the mirror), the first
+   zone reached, out at 15:55; grid 8 (w 0.10 / 0.25 x edge / centre x from 00:00 / 09:30); pass PF > 1 on all five.
+   - **The plain forecast covers 50-57% of highs, 44-51% of lows and 26-33% of both at +-0.25 ADR20**, not 90 / 90 / 80.
+     Either the paid indicator forecasts far better than anything seen in this project, or its chart measures something
+     easier (a zone drawn or moved after the fact, or a wider zone); a +-0.25 ADR20 zone is already half an average
+     day's range wide.
+   - **0 of 8 trades pass.** Every variant loses on 2011-14 (PF 0.39-0.63); from 00:00 most also lose on unseen NQ
+     and ES. Closest: the 09:30 centre entry at w 0.10, PF 1.33 dev / 1.33 unseen NQ / 1.47 ES / 2.17 live (12 trades)
+     but 0.46 on 2011-14, a 21-33% win rate. It fails the rule fixed before running and is not re-tuned. A w 0.25 edge
+     trade risks $1,450-1,930 at 3 MNQ on average, nearly the whole $2,000 trail. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
