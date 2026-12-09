@@ -1976,6 +1976,22 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      +$129 unseen, +$132 ES, +$3,141 2011-14 (a tie on three sets). The shipped setting ranks 5th / 8th / 9th / 5th of
      24 fixed ones by net, within 4-17% of the best in hindsight. Not used: the band keeps fixed settings.
 
+231. **The stochastic crossover scalp ("LongShort PRO v2" clip): rejected** (2026-12-09; a TikTok screen recording the
+   user sent, "The best indicator that I know": TradingView's "LongShort PRO v2" on spot gold 1-minute around 03:00 New
+   York on Nov 6 2026, its settings on screen: %K crossing %D below 20 (LONG) / above 80 (SHORT) on the 1-minute and
+   30-second timeframes, both directions, stop 0.1%, target 0.2%; its table +$2,487.79, +4.98% on $50,000; never tested
+   here: a stochastic oscillator). `research/zoo/stoch_scalp.py`, `verification/zoo/stage227_stoch_scalp.{csv,txt}`.
+   Rules fixed before running (the 30-second timeframe is not held: the 1-minute signal alone): stochastic 14 / 5 bars
+   (%K 3-bar, %D 3-bar), in at the next open plus a tick, one position at a time, stop / target 0.1 / 0.2% (as shown)
+   or 0.2 / 0.4%, out after 240 bars or the session's end, all hours (but the daily break) or the day session; 1-minute
+   bars, prices at today's level; MGC / MNQ / MES at $0.62 a side.
+   - **All 48 market-variant pairs lose: PF 0.72-0.98** on gold 2009-17 and 2018 - Mar 2025, NQ 2015-19 and 2020 - Jun
+     2025, ES 2020-24 and the live MNQ export; 1,000-10,000 trades a year; at 1 MGC on gold 2018-25 -$12,700 to
+     -$131,000. Before any cost (no fees, no slippage; the clip's settings) the signal is break-even: gold PF 1.08 /
+     1.00, NQ 0.97 / 0.97, ES 0.99, live 0.94; 34-37% of trades reach 2R where 33% breaks even. The stochastic cross
+     has no edge, and thousands of trades a year at a 0.1% stop pay the spread away. The clip's +4.98% is one chart
+     window. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
