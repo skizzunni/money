@@ -2055,6 +2055,26 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    - The same check on the shipped legs: `harness.walk` books a stop on the fill bar the same way, but none of the band
      and gap trades entered at or past their stop (0 of 1,145 on 2015-19, 0 of 1,397 on 2020-25).
 
+235. **The strong low after a break of structure, bought on the inducement sweep: rejected** (2026-12-09; a TikTok
+   the user sent, @thetradinglab: "don't sell the break of a low"; the low that made the break of the last high is
+   the "strong low", the smaller lows above it are liquidity; price sweeps the inducement low, taps a zone at the
+   strong low and runs past the high). `research/zoo/swing_inducement.py`,
+   `verification/zoo/stage231_swing_inducement.{csv,txt}`. Sections 16, 17, 193, 220 and 234 tried other entries.
+   Rules fixed before running, bar by bar on 5-minute bars as a bot with resting orders:
+   - Swings: n-bar pivots (n 3 / 5). A break of structure: a close past the last swing. The strong low: the extreme
+     from that swing to the break; its zone runs from that bar's low to the higher of its open / close.
+   - The inducement: the latest swing confirmed after the break, above the strong low. Once it is swept, a limit
+     rests at the zone's top from the next bar. The stop is a tick past the strong low (at most 150 NQ / 30 ES / 30
+     gold points); the target 2R / 3R / the high since the break. A close past the strong low cancels the setup.
+   - Fills and exits: an open past the limit fills at the open; an open past the stop is out at once. One position
+     at a time; out at 16:50; $0.62 a side.
+   - Grid 6. Pass: PF > 1 on NQ 2015-19, NQ 2020 - Jun 2025, ES 2020-24 and the live MNQ months.
+   - **0 of 6 pass:** PF 0.71-0.94 on every NQ / ES / gold set (live MNQ 0.75-1.07, 151-252 trades). With a 2R
+     target 29.5-31.4% of trades win, below the 33.3% that breaks even before any cost. Thousands of trades (2,400-7,400
+     a set), so this is not a thin sample. Not used.
+   - The same message's other clip, @viptrading2026's "Market Prediction Indicator" (an "AI trading signal" SELL
+     label with a 2.8R box), shows no rule and cannot be tested.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
