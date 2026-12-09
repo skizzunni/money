@@ -1,0 +1,7 @@
+asia_long trades: 2189, $21,447 at 1 MGC
+dev       shipped     : lost 0/49, median $12,739, p10 $2,458, worst $1,019  (asia alone: 439 days, $5,718 at 1 MGC)
+dev       + asia_long : lost 12/49, median $10,868, p10 $-3,936, worst $-6,054  (asia alone: 439 days, $5,718 at 1 MGC)
+unseen_nq shipped     : lost 0/55, median $18,098, p10 $13,122, worst $7,616  (asia alone: 547 days, $-1,679 at 1 MGC)
+unseen_nq + asia_long : lost 18/55, median $12,251, p10 $-2,372, worst $-3,511  (asia alone: 547 days, $-1,679 at 1 MGC)
+2011-14   shipped     : lost 0/39, median $1,359, p10 $130, worst $-681  (asia alone: 762 days, $11,377 at 1 MGC)
+2011-14   + asia_long : lost 12/39, median $855, p10 $-2,164, worst $-2,579  (asia alone: 762 days, $11,377 at 1 MGC)

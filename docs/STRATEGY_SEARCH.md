@@ -2089,6 +2089,39 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      the noise and the costs take it. Stops at the strong low: PF 0.80-0.95 on NQ / ES (32-35% win at 2R, about
      break-even before costs); live MNQ 0.94-1.08. Gold 0.33-0.91. 1,300-15,500 trades a set. Not used.
 
+237. **The VIX and the band: nothing to filter** (2026-12-09, the user: "keep testing new ideas"). Sections 149-154
+   sorted the band's days by realized range; the VIX is the options market's forecast. `research/zoo/vix_regime.py`,
+   `verification/zoo/stage235_vix_regime.txt`. The shipped band + gap trades by the prior close's VIX, its 1-year
+   percentile, VIX / VIX3M, the VIX's daily change and VIX9D / VIX, in fifths; dev to look, unseen to check.
+   - Every fifth of every measure is profitable on both: PF 1.15-3.50 on dev, 1.38-3.02 on unseen. More dollars come
+     on higher-VIX days (bigger moves), and the PF does not follow. The orderings do not repeat: the VIX's daily change
+     puts dev's worst fifth (falling VIX, PF 1.36) as unseen's best (3.02). No filter or size rule; the band does not
+     depend on a volatility regime.
+
+238. **Intraday periodicity (the same half-hour's direction on past days): rejected** (2026-12-09; Heston, Korajczyk
+   and Sadka 2010 find it in stocks). `research/zoo/slot_periodicity.py`, `verification/zoo/stage233_slot_periodicity.{csv,txt}`.
+   Rules fixed before running: 13 half-hours 09:30-16:00; a slot trades its own mean's way over the last L days (L
+   20 / 60 / 250) when |t| >= 1 / 2, or yesterday's same slot's way (L 1); in at the slot's open, out at its close, a
+   tick each way, $0.62 a side. Pass: PF > 1 on dev, unseen NQ, ES, 2011-14 and live.
+   - **0 of 7 pass:** PF 0.55-1.11 (dev 0.75-0.93, unseen NQ 0.79-0.95, ES 0.55-0.86); yesterday's slot alone PF
+     0.86-0.95 over 1,300-17,700 trades. Index futures' half-hours do not repeat.
+
+239. **Gold by the clock (long in Asian / London hours, short in New York hours): rejected on the account**
+   (2026-12-09; gold's return has been found to come outside New York hours, e.g. around the London fix). Section 226
+   tested NQ's overnight drift; gold's is new. Take Profit Trader's day runs 18:00-16:55, so an evening-to-morning hold
+   is inside one day. `research/zoo/gold_clock.py`, `verification/zoo/stage234_gold_clock{.csv,.txt,_account.txt}`.
+   Rules fixed before running: long 18:05-03:00, 03:00-08:20, 18:05-08:20; short 08:20-13:30, 10:00-13:30; long
+   13:30-16:50; no stop or 0.5%; spot gold at today's $4,500, 1 MGC, a tick each way, $0.62 a side. Pass: PF > 1 on
+   2009-17 and 2018 - Mar 2025.
+   - 3 of 12 pass, barely: long 18:05-03:00 with no stop (PF 1.16 / 1.07, 5 / 9 and 7 / 8 years up, about $1,900 /
+     $500 a year at 1 MGC), the whole night long (1.02 / 1.02), short 08:20-13:30 with the 0.5% stop (1.09 / 1.02).
+     On Yahoo's GC=F of the last 60 days: 0.66 / 0.80 / 1.36.
+   - **The account test** (fixed before running; the pick, the highest 2009-17 PF: 18:05-03:00 long, no stop; sized
+     like the gold leg, beside band + gold carry): **fails badly.** Lost starts 0 to 12 of 49 (dev), 0 to 18 of 55
+     (unseen), 0 to 12 of 39 (2011-14); the median falls on all three ($12,739 to $10,868, $18,098 to $12,251, $1,359
+     to $855). Over unseen's account days the hold lost $1,679 at 1 MGC. A 9-hour gold hold with no stop, at up to 3
+     MGC, is too much for a $2,000 trail. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
