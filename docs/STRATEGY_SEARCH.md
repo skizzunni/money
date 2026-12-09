@@ -2070,7 +2070,7 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      at a time; out at 16:50; $0.62 a side.
    - Grid 6. Pass: PF > 1 on NQ 2015-19, NQ 2020 - Jun 2025, ES 2020-24 and the live MNQ months.
    - **0 of 6 pass:** PF 0.71-0.94 on every NQ / ES / gold set (live MNQ 0.75-1.07, 151-252 trades). With a 2R
-     target 29.5-31.4% of trades win, below the 33.3% that breaks even before any cost. Thousands of trades (2,400-7,400
+     target 29.5-31.4% of trades win (live 31-32.5%), below the 33.3% that breaks even before any cost. Thousands of trades (2,400-7,400
      a set), so this is not a thin sample. Not used.
    - The same message's other clip, @viptrading2026's "Market Prediction Indicator" (an "AI trading signal" SELL
      label with a 2.8R box), shows no rule and cannot be tested.
