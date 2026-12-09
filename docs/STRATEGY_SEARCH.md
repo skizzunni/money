@@ -2025,6 +2025,44 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      but 0.46 on 2011-14, a 21-33% win rate. It fails the rule fixed before running and is not re-tuned. A w 0.25 edge
      trade risks $1,450-1,930 at 3 MNQ on average, nearly the whole $2,000 trail. Not used.
 
+234. **Fresh supply / demand zones on gold: passes, behind the +$3,500 gate** (2026-12-09; a TikTok screen recording
+   the user sent, @salmanxaulab "Xau_lab": MT5 XAUUSD 12-minute, a "BUY ZONE" at the base a rally left from and a
+   "SELL ZONE" at the base a drop left from, a limit fill at each and about $50-60 each way). The zones are drawn by
+   hand, so this tests the standard rule. Section 220's order block (5-minute NQ toward the Asia levels) was different.
+   `research/zoo/supply_demand.py`, `research/zoo/supply_demand_checks.py`,
+   `verification/zoo/stage230_supply_demand{.csv,.txt,_account.txt,_follow.txt,_checks.txt}`.
+   Rules fixed before running: 12-minute bars, ATR the previous 50 bars' mean range; a leg out is a bar with a body
+   of at least 1.5 ATR, the base the bar before it (no gap between them), the zone the base's low to high (at most
+   1.5 ATR); live once a close within 6 bars is k ATR (3 / 5) past the zone without coming back; then 5 days, first
+   touch only. On 1-minute bars: a limit at the near edge (a tick through), the stop a tick past the far edge (at most
+   30 gold points), the target 2R / 3R / the leg's extreme; one position at a time; no entries 16:30-18:00, out at
+   16:50. Gold at today's $4,500 level, 1 MGC, $0.62 a side. Grid 6. Pass: PF > 1 on gold 2009-17 and 2018 - Mar 2025.
+   - **6 of 6 pass on gold.** k 3 2R: PF 2.10 / 1.85, 1,994 / 1,319 trades, 46% / 43% win, about 180-220 trades a
+     year, +$26,748 at 1 MGC over 2018 - Mar 2025. k 5: PF 1.15-1.45. As a check, NQ / ES k 3: PF 1.18-1.43 (2015-19,
+     2020-25, ES 2020-24) but 0.79-0.91 on 44 live MNQ trades, and only shorts work on NQ 2020-25. Gold only.
+   - **Checks (after the grid):**
+     - A placebo (the same rules at random 12-minute bars, no leg out): PF 0.97 / 0.96 on gold, 0.91 / 1.04 on NQ.
+       The fills do not make the edge; the zones do.
+     - Every year is above PF 1.38 from 2009 to 2024. Jan-Mar 2025 is 0.88 (-$154).
+     - Both sides work (long 1.97 / 1.76, short 2.04 / 1.85), and every hour of the day is above PF 1.
+     - With every fill and exit 0.3 / 0.5 / 1.0 point worse: PF 1.89 / 1.74 / 1.38 and 1.63 / 1.50 / 1.19. The data
+       is spot gold, not MGC.
+     - The median loss is $39-40 at 1 MGC; 1 in 10 losses is $67-71 or more.
+     - Yahoo's GC=F futures bars, after the data: 5-minute Sep 29 - Dec 8 2026, PF 2.18 on 42 trades (+$1,729 at 1
+       MGC); 1-minute Nov 15 - Dec 8, PF 0.75 on 8 trades (-$120).
+   - **The account test** (fixed before running): the pick by the usual rule, k 3 2R (the highest dev PF), on 1 MGC
+     beside band + gold. None on FOMC days or the news no-trade days; none held over a gold carry trade (130 dropped);
+     2011-14 with the zones as the only extra. Rule: added only if no set loses more starts and the median rises on
+     all three. **It fails:** the median rises to $23,951 / $26,626 / $14,426 (from $12,739 / $18,098 / $1,359), but
+     2 of 49 dev starts are lost, against 0. 2 / 3 MGC (for information): 4 / 5 dev starts lost.
+   - **The follow-up passes** (fixed before running): the same zone trades only once the account is +$3,500 over
+     $50,000, the gate from sections 213 and 229, not re-picked; gold's carry unchanged from +$0. No starts lost on any
+     set (0/49, 0/55, 0/39). Median $12,739 to $16,866 dev (+32%), $18,098 to $23,460 unseen (+30%), $1,359 to $1,535
+     2011-14 (+13%). The worst start improves on unseen ($7,616 to $10,812) and is the same elsewhere. 2 MGC behind the
+     gate (for information): $20,992 / $27,477 / $1,535, no starts lost, but unseen's worst start falls to $6,538.
+   - Passed for an option: a separate gold zone strategy on 1 MGC that trades only while the account is at least
+     $53,500 (the NinjaTrader file is the next step).
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

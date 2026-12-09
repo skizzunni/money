@@ -1,0 +1,28 @@
+placebo gold_2009_17 {'pf': 0.969, 'trades': 1555, 'net': -1250, 'win': 0.348, 'per_year': 177}
+placebo gold_2018_25 {'pf': 0.963, 'trades': 1257, 'net': -1172, 'win': 0.344, 'per_year': 174}
+placebo nq_2015_19 {'pf': 0.912, 'trades': 890, 'net': -2776, 'win': 0.352, 'per_year': 179}
+placebo nq_2020_25 {'pf': 1.041, 'trades': 974, 'net': 1798, 'win': 0.363, 'per_year': 177}
+gold_2009_17 PF by year: {2009: np.float64(2.02), 2010: np.float64(1.76), 2011: np.float64(2.1), 2012: np.float64(2.18), 2013: np.float64(2.52), 2014: np.float64(2.77), 2015: np.float64(2.39), 2016: np.float64(1.38), 2017: np.float64(1.92)}
+ net by year: {2009: 4868, 2010: 4842, 2011: 6966, 2012: 6905, 2013: 9048, 2014: 8140, 2015: 6863, 2016: 2368, 2017: 3237}
+ PF by NY hour: {0: np.float64(2.58), 1: np.float64(3.49), 2: np.float64(1.6), 3: np.float64(1.48), 4: np.float64(1.71), 5: np.float64(1.69), 6: np.float64(1.14), 7: np.float64(1.49), 8: np.float64(1.67), 9: np.float64(2.32), 10: np.float64(1.75), 11: np.float64(2.53), 12: np.float64(2.77), 13: np.float64(1.86), 14: np.float64(3.58), 15: np.float64(2.75), 16: np.float64(1.69), 18: np.float64(3.49), 19: np.float64(1.89), 20: np.float64(2.38), 21: np.float64(1.02), 22: np.float64(2.32), 23: np.float64(2.83)}
+ loss 1 MGC: median -39.9 worst decile -70.7
+ every fill / exit 0.3 worse: {'pf': 1.89, 'trades': 1981, 'net': 47310, 'win': 0.447, 'per_year': 226}
+ every fill / exit 0.5 worse: {'pf': 1.743, 'trades': 1972, 'net': 42729, 'win': 0.441, 'per_year': 225}
+ every fill / exit 1.0 worse: {'pf': 1.384, 'trades': 1953, 'net': 26657, 'win': 0.417, 'per_year': 222}
+gold_2018_25 PF by year: {2018: np.float64(2.13), 2019: np.float64(2.24), 2020: np.float64(1.56), 2021: np.float64(2.24), 2022: np.float64(1.86), 2023: np.float64(1.78), 2024: np.float64(1.63), 2025: np.float64(0.88)}
+ net by year: {2018: 4519, 2019: 4833, 2020: 2908, 2021: 4302, 2022: 4500, 2023: 2699, 2024: 3141, 2025: -154}
+ PF by NY hour: {0: np.float64(0.62), 1: np.float64(1.79), 2: np.float64(1.61), 3: np.float64(1.28), 4: np.float64(2.0), 5: np.float64(2.22), 6: np.float64(2.04), 7: np.float64(1.28), 8: np.float64(1.67), 9: np.float64(1.9), 10: np.float64(1.82), 11: np.float64(1.87), 12: np.float64(1.61), 13: np.float64(3.0), 14: np.float64(1.46), 15: np.float64(2.01), 16: np.float64(4.98), 18: np.float64(1.26), 19: np.float64(3.61), 20: np.float64(1.88), 21: np.float64(2.12), 22: np.float64(2.03), 23: np.float64(2.04)}
+ loss 1 MGC: median -39.0 worst decile -67.1
+ every fill / exit 0.3 worse: {'pf': 1.632, 'trades': 1312, 'net': 22117, 'win': 0.418, 'per_year': 182}
+ every fill / exit 0.5 worse: {'pf': 1.502, 'trades': 1302, 'net': 19014, 'win': 0.416, 'per_year': 181}
+ every fill / exit 1.0 worse: {'pf': 1.194, 'trades': 1284, 'net': 8884, 'win': 0.387, 'per_year': 178}
+gold_2009_17 long {'pf': 1.968, 'trades': 1015, 'net': 24262, 'win': 0.462, 'per_year': 116}
+gold_2009_17 short {'pf': 2.043, 'trades': 1070, 'net': 27727, 'win': 0.439, 'per_year': 122}
+gold_2018_25 long {'pf': 1.756, 'trades': 655, 'net': 11995, 'win': 0.414, 'per_year': 91}
+gold_2018_25 short {'pf': 1.846, 'trades': 722, 'net': 14558, 'win': 0.434, 'per_year': 100}
+nq_2015_19 long {'pf': 1.257, 'trades': 477, 'net': 4361, 'win': 0.415, 'per_year': 96}
+nq_2015_19 short {'pf': 1.411, 'trades': 596, 'net': 8415, 'win': 0.414, 'per_year': 120}
+nq_2020_25 long {'pf': 0.884, 'trades': 448, 'net': -3431, 'win': 0.393, 'per_year': 82}
+nq_2020_25 short {'pf': 1.501, 'trades': 634, 'net': 14246, 'win': 0.435, 'per_year': 116}
+GC=F 1m 2026-11-15 - 2026-12-08 {'pf': 0.753, 'trades': 8, 'net': -120, 'win': 0.375, 'per_year': 32}
+GC=F 5m 2026-09-29 - 2026-12-08 {'pf': 2.178, 'trades': 42, 'net': 1729, 'win': 0.5, 'per_year': 168}

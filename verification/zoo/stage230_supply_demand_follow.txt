@@ -1,0 +1,10 @@
+3. news stand-in: 2474 days with both, Spearman 0.83; cut-offs [1.73 2.51 3.87]; no-trade (2-3x) days 376, both flag 163; 6x+ days 257, both 192
+dev       shipped                     : lost 0/49, median $12,739, p10 $2,458, worst $1,019, cushion low median $1,299
+dev       + zones 1 MGC from +$3,500  : lost 0/49, median $16,866, p10 $2,640, worst $1,019, cushion low median $1,299
+dev       + zones 2 MGC from +$3,500  : lost 0/49, median $20,992, p10 $2,743, worst $1,019, cushion low median $1,299
+unseen_nq shipped                     : lost 0/55, median $18,098, p10 $13,122, worst $7,616, cushion low median $1,276
+unseen_nq + zones 1 MGC from +$3,500  : lost 0/55, median $23,460, p10 $15,544, worst $10,812, cushion low median $1,276
+unseen_nq + zones 2 MGC from +$3,500  : lost 0/55, median $27,477, p10 $14,298, worst $6,538, cushion low median $1,276
+2011-14   shipped                     : lost 0/39, median $1,359, p10 $130, worst $-681, cushion low median $733
+2011-14   + zones 1 MGC from +$3,500  : lost 0/39, median $1,535, p10 $130, worst $-681, cushion low median $733
+2011-14   + zones 2 MGC from +$3,500  : lost 0/39, median $1,535, p10 $130, worst $-681, cushion low median $733
