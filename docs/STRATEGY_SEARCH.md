@@ -2140,6 +2140,23 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      trade, but the extra risk comes exactly when a trade has given back its gain, and the $600 day stop and the size
      steps turn that into lower account results. Not used.
 
+241. **The order-flow "delta flip" after a morning drive: rejected** (2026-12-09; a TikTok the user sent,
+   "DeltaDynamics ... first ever order flow on TradingView": NQ on Nov 25 2026, a 09:30-09:50 selloff with the delta
+   bars selling, the delta turning to buying at the 09:55 low, a long that runs up). True delta needs bid / ask
+   trades; on bars the standard stand-in is the close location (volume x (2 (close - low) / (high - low) - 1)).
+   Section 225 entered the drive reversal on price, 222 on volume spikes; the delta flip as the trigger is new.
+   `research/zoo/delta_flip.py`, `verification/zoo/stage237_delta_flip.{csv,txt}`. Rules fixed before running
+   (1-minute regular-hours bars with volume: NQ 2015-19, NQ 2020 - Jun 2025, ES 2020-24):
+   - The drive: by 11:30 the day's low D x the 14-session average range under the 09:30 open (D 0.25 / 0.4; short
+     the mirror).
+   - The trigger: the stand-in summed over the last W bars (5 / 10) turns from selling to buying, the close above the
+     low; in at the next open.
+   - The stop a tick past the day's low (4-100 NQ points); the target the 09:30 open (at least 1R) or 2R; one trade a
+     day; grid 8. Pass: PF > 1 on all three.
+   - **0 of 8 pass:** NQ PF 0.79-0.99 on both periods (dev best 0.99, unseen 0.79-0.96), ES 0.76-1.14; 17-36% of
+     trades win. When the selling eases on a drive day, the drive mostly goes on. The clip shows one day. The live
+     MNQ export has no volume, so there is no live check. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
