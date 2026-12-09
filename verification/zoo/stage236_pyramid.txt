@@ -1,0 +1,21 @@
+dev       shipped     : lost 0/49, median $12,739, p10 $2,458, worst $1,019, cushion low median $1,299
+dev       early +0.1% : lost 0/49, median $12,533, p10 $2,530, worst $-325, cushion low median $1,123
+dev       early +0.2% : lost 0/49, median $11,204, p10 $2,561, worst $940, cushion low median $1,100
+dev       at3 +0.1%   : lost 0/49, median $12,331, p10 $2,410, worst $1,019, cushion low median $1,286
+dev       at3 +0.2%   : lost 0/49, median $11,644, p10 $2,352, worst $1,019, cushion low median $1,286
+dev       both +0.1%  : lost 0/49, median $11,706, p10 $2,562, worst $-325, cushion low median $1,089
+dev       both +0.2%  : lost 0/49, median $10,222, p10 $2,361, worst $907, cushion low median $1,098
+unseen_nq shipped     : lost 0/55, median $18,098, p10 $13,122, worst $7,616, cushion low median $1,276
+unseen_nq early +0.1% : lost 0/55, median $19,334, p10 $10,568, worst $678, cushion low median $1,175
+unseen_nq early +0.2% : lost 0/55, median $19,162, p10 $12,373, worst $5,631, cushion low median $1,143
+unseen_nq at3 +0.1%   : lost 0/55, median $17,498, p10 $11,331, worst $7,695, cushion low median $1,294
+unseen_nq at3 +0.2%   : lost 0/55, median $16,638, p10 $9,855, worst $6,969, cushion low median $1,276
+unseen_nq both +0.1%  : lost 0/55, median $17,551, p10 $7,552, worst $741, cushion low median $1,181
+unseen_nq both +0.2%  : lost 0/55, median $17,504, p10 $10,278, worst $5,068, cushion low median $1,153
+2011-14   shipped     : lost 0/39, median $1,359, p10 $130, worst $-681, cushion low median $733
+2011-14   early +0.1% : lost 0/39, median $2,054, p10 $352, worst $-1,234, cushion low median $566
+2011-14   early +0.2% : lost 0/39, median $1,605, p10 $201, worst $-267, cushion low median $711
+2011-14   at3 +0.1%   : lost 0/39, median $1,344, p10 $117, worst $-681, cushion low median $733
+2011-14   at3 +0.2%   : lost 0/39, median $1,603, p10 $146, worst $-681, cushion low median $733
+2011-14   both +0.1%  : lost 0/39, median $2,092, p10 $196, worst $-1,234, cushion low median $636
+2011-14   both +0.2%  : lost 0/39, median $1,490, p10 $165, worst $-398, cushion low median $711

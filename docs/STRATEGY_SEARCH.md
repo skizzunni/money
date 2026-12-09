@@ -2122,6 +2122,24 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      to $855). Over unseen's account days the hold lost $1,679 at 1 MGC. A 9-hour gold hold with no stop, at up to 3
      MGC, is too much for a $2,000 trail. Not used.
 
+240. **Adding a contract to a winning band / gap trade (pyramiding, within 3 contracts): rejected** (2026-12-09).
+   Section 207 noted a video's pyramiding but never tried it on the band; sections 30 / 56 add on a strong break at the
+   entry. `research/zoo/pyramid_look.py`, `research/zoo/pyramid.py`,
+   `verification/zoo/stage236_pyramid{_look,}.txt`.
+   - **The add alone** (1 contract in at the level + a tick, out with the trade; the level traded on a bar before the
+     exit's): at +0.1% from the entry it comes on 41-59% of trades with PF 1.67 / 1.90 / 1.65 / 1.34 / 4.19 (dev /
+     unseen NQ / ES / 2011-14 / live), as good as the base trade. At +0.2%: 1.41 / 1.66 / 1.73 / 1.29 / 3.59.
+   - **The account test**, fixed before running, 6 variants, none while guarded:
+     - "early": while a trade's size is under 3, one more at the level;
+     - "at3": at 3, in with 2 and the third at the level;
+     - "both"; each at +0.1% and +0.2%.
+     Pass: no more starts lost, and the median up on dev, unseen and 2011-14.
+   - **0 of 6 pass:** no starts lost anywhere, but dev's median falls in every variant ($12,739 to $10,222-12,533).
+     "early +0.1%" raises unseen ($18,098 to $19,334) and 2011-14 ($1,359 to $2,054) but drops unseen's worst start
+     from $7,616 to $678 and dev's from $1,019 to -$325. "at3" lowers the median on dev and unseen. The add pays per
+     trade, but the extra risk comes exactly when a trade has given back its gain, and the $600 day stop and the size
+     steps turn that into lower account results. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

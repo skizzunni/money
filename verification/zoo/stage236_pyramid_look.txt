@@ -1,0 +1,5 @@
+dev: 1129 band/gap trades, base PF 1.67 | a10: added on 580 (51%) PF 1.67 mean $34 | a20: added on 410 (36%) PF 1.41 mean $26 | a30: added on 275 (24%) PF 1.32 mean $24
+unseen_nq: 1365 band/gap trades, base PF 1.68 | a10: added on 757 (55%) PF 1.9 mean $50 | a20: added on 570 (42%) PF 1.66 mean $44 | a30: added on 427 (31%) PF 1.58 mean $42
+unseen_es: 387 band/gap trades, base PF 1.16 | a10: added on 159 (41%) PF 1.65 mean $15 | a20: added on 109 (28%) PF 1.73 mean $18 | a30: added on 82 (21%) PF 1.64 mean $17
+live: 66 band/gap trades, base PF 3.98 | a10: added on 39 (59%) PF 4.19 mean $132 | a20: added on 33 (50%) PF 3.59 mean $125 | a30: added on 24 (36%) PF 4.94 mean $155
+2011-14: 875 band/gap trades, base PF 1.34 | a10: added on 443 (51%) PF 1.34 mean $18 | a20: added on 291 (33%) PF 1.29 mean $18 | a30: added on 203 (23%) PF 1.1 mean $7
