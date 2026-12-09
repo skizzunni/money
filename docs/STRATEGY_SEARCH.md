@@ -1904,6 +1904,25 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      $13,122 to $1,060 on unseen; 2011-14 $1,359 to $1,407. At 3 contracts a stopped night costs $600, the whole day
      stop, before the band's first check, and the small losses hold the account under the size steps. Not used.
 
+227. **Fading the first touch of a high-volume node (the "bully NQ with order flow" clip): rejected** (2026-12-09; a
+   TikTok screen recording the user sent, @orderflow.sniper: NQ on a 15-second chart, a short of 1 NQ at a level
+   marked "HVN LEVEL" with resting sell orders on the heatmap and an "ABSORPTION" bubble, +$1,290; a second short at
+   the same level +$1,135; a long at the next level down +$545). Section 194 had rejected the prior day's point of
+   control and value-area edges, section 222 the 1-minute absorption bubble alone; new here: every high-volume node
+   (each local peak of the volume profile) and the touch with heavy volume at the node. The heatmap (resting orders)
+   needs order-book data, not held here. `research/zoo/hvn_fade.py`, `verification/zoo/stage223_hvn_fade.{csv,txt}`.
+   Rules fixed before running: the prior 1 / 5 sessions' 1-minute profile in bins of 0.02% of price, smoothed over 5
+   bins, a node the highest bin within 10 either side and above the 70th percentile; a touch from 09:45 to 15:00 after
+   15 bars at least a tick away; entry a resting limit at the node ("limit", the clip's trade), a touch bar closing
+   back in the far half of its range ("reject"), or with 2x the minute's volume ("absorb"), in at the next open; the
+   stop 15 / 30 points past the node (at NQ 26,000), risk at most 60; target 2R or the next node; up to 3 a day; a
+   pass needs PF > 1 on dev NQ, unseen NQ and ES (1-minute with volume) and 100+ dev trades.
+   - **0 of 24 pass. The clip's trade, the resting limit at the node: PF 0.88-1.06 dev, 0.83-1.04 unseen NQ, 0.40-0.87
+     ES** (1,100-1,400 dev trades, 16-35% winners). Heavy volume at a 1-day node holds on NQ (PF 1.15-1.23 dev,
+     1.02-1.36 unseen, about 45 trades a year, +$1,100 to +$3,000 a contract in 5 years) but not on ES (0.58-0.72),
+     the same split as section 226's drift: no general edge, and too small to change the account. Median PF by entry
+     (dev / unseen / ES): limit 0.96 / 0.94 / 0.63, reject 1.08 / 0.95 / 0.89, absorb 1.08 / 1.05 / 0.61. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
