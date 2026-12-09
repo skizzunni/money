@@ -1,5 +1,6 @@
 # ruff: noqa: E501, E731
-"""Docs 234's checks on the zone rule (k 3, 2R), run after the grid: a placebo (the same rules at random 12-minute
+"""Docs 234's checks on the zone rule (k 3, 2R), run after the grid on the version with the fill bug (their output,
+verification/zoo/stage230_supply_demand_bug_checks.txt, is void; run now they use the fixed run()): a placebo (the same rules at random 12-minute
 bars, no leg out), the years, the hours, the sides, worse fills (every fill / exit 0.3 / 0.5 / 1.0 point worse), and
 Yahoo's GC=F bars of the last 30 / 60 days.
 

@@ -22,7 +22,11 @@ Rules fixed before running:
 Pass: PF > 1 on gold 2009-17 and 2018 - Mar 2025 (the clip's market); NQ 2015-19 / 2020 - Jun 2025, ES 2020-24 and the
 live MNQ months shown. A pass goes to the account test beside band + gold.
 
-    ZOO_DATA=<data dir> python zoo/supply_demand.py   (from research/)
+Correction (the same day): run() first booked a stop on the fill bar at the stop price even when the fill (an open
+through the whole zone) was already past it, a sure "profit"; that made the first run's pass (docs 234). Fixed in
+run(); run_live() trades the zones bar by bar as a bot would. Both fail.
+
+    ZOO_DATA=<data dir> python zoo/supply_demand.py [v2] [account | follow]   (from research/; v2: run_live)
 """
 from __future__ import annotations
 
@@ -36,7 +40,8 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 import stoch_scalp as SS  # noqa: E402
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "..", "verification", "zoo", "stage230_supply_demand.csv")
+V2 = "v2" in sys.argv  # docs 234 follow-up: bar by bar (run_live), as the bot trades
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "verification", "zoo", "stage230_supply_demand" + ("_v2" if V2 else "") + ".csv")
 CAP = {"gold": 30.0, "nq": 150.0, "es": 30.0}
 NS_MIN = 60_000_000_000
 
@@ -97,8 +102,12 @@ def run(df, mkt, tick, pv, k, tgt):
             continue
         e = min(o[i], near) if side > 0 else max(o[i], near)
         stp = far - side * tick
-        r = abs(e - stp)
-        if r <= 0 or r > CAP[mkt]:
+        r = side * (e - stp)
+        if r <= 0:  # (fixed 2026-12-09) opened through the whole zone: the limit fills at the open, the stop at once
+            res.append((ix[i], -tick * pv - 2 * 0.62, ix[i]))
+            free = i + 1
+            continue
+        if r > CAP[mkt]:
             continue
         if tgt == "ext":
             tp = ext
@@ -127,6 +136,75 @@ def run(df, mkt, tick, pv, k, tgt):
     return pd.DataFrame(res, columns=["t", "usd", "tx"])
 
 
+def run_live(df, mkt, tick, pv, k, tgt):
+    """Docs 234 follow-up: the same rules bar by bar, as a bot with resting orders trades them (run() took the zones in
+    the order they went live). Each 1-minute bar while flat: the live zones whose near edge the bar trades through are
+    touched; one touched zone takes the trade (the one nearest the bar's open: the price reaches it first); every other
+    zone touched on that bar, and every zone touched while a trade is open or in the no-entry window, is used up; a bar
+    touching zones on both sides takes no trade. Zones live 5 days. The trade as run()."""
+    ix = df.index
+    t = ix.as_unit("ns").asi8
+    o, h, lo, c = (df[x].to_numpy() for x in ("open", "high", "low", "close"))
+    mod = np.asarray(ix.hour * 60 + ix.minute)
+    gap = np.r_[False, np.diff(t) > 60 * NS_MIN]
+    stop_here = (mod >= 1010) & (mod < 1080) | gap
+    no_entry = (mod >= 990) & (mod < 1080)
+    zs = sorted(zones(df, k))
+    zi = 0
+    live = []  # [t_live, side, near, far, ext]
+    res = []
+    pos = None  # (side, e, stp, tp, i)
+    for i in range(len(t)):
+        while zi < len(zs) and zs[zi][0] <= t[i]:
+            live.append(list(zs[zi]))
+            zi += 1
+        live = [z for z in live if t[i] < z[0] + 5 * 1440 * NS_MIN]
+        if pos is not None:
+            side, e, stp, tp, i_in = pos
+            x = None
+            if i > i_in and stop_here[i]:  # 16:50 or a break: out at the open
+                x = o[i] - side * tick
+            elif (lo[i] <= stp) if side > 0 else (h[i] >= stp):
+                x = ((min(o[i], stp) if i > i_in else stp) if side > 0 else (max(o[i], stp) if i > i_in else stp)) - side * tick
+            elif i > i_in and ((h[i] >= tp + tick) if side > 0 else (lo[i] <= tp - tick)):
+                x = tp
+            if x is not None:
+                res.append((ix[i_in], (x - e) * side * pv - 2 * 0.62, ix[i]))
+                pos = None
+            touched = [z for z in live if ((lo[i] <= z[2] - tick) if z[1] > 0 else (h[i] >= z[2] + tick))]
+            live = [z for z in live if z not in touched]
+            if pos is not None or x is not None:
+                for z in live:
+                    z[4] = max(z[4], h[i]) if z[1] > 0 else min(z[4], lo[i])
+                continue
+        touched = [z for z in live if ((lo[i] <= z[2] - tick) if z[1] > 0 else (h[i] >= z[2] + tick))]
+        if touched:
+            live = [z for z in live if z not in touched]
+            sides = {z[1] for z in touched}
+            if len(sides) == 1 and not no_entry[i] and not stop_here[i]:
+                z = min(touched, key=lambda z: abs(o[i] - z[2]))
+                side, near, far, ext = z[1], z[2], z[3], z[4]
+                e = min(o[i], near) if side > 0 else max(o[i], near)
+                stp = far - side * tick
+                r = side * (e - stp)
+                ok = 0 < r <= CAP[mkt]
+                if tgt == "ext":
+                    tp = ext
+                    ok = ok and side * (tp - e) >= r
+                else:
+                    tp = e + side * (2.0 if tgt == "2R" else 3.0) * r
+                if ok:
+                    pos = (side, e, stp, tp, i)
+                    if (lo[i] <= stp) if side > 0 else (h[i] >= stp):  # stopped on the fill bar
+                        res.append((ix[i], (stp - side * tick - e) * side * pv - 2 * 0.62, ix[i]))
+                        pos = None
+                elif r <= 0:  # opened through the whole zone: the limit fills at the open, the stop at once
+                    res.append((ix[i], -tick * pv - 2 * 0.62, ix[i]))
+        for z in live:
+            z[4] = max(z[4], h[i]) if z[1] > 0 else min(z[4], lo[i])
+    return pd.DataFrame(res, columns=["t", "usd", "tx"])
+
+
 GRID = [dict(k=a, tgt=b) for a, b in itertools.product((3.0, 5.0), ("2R", "3R", "ext"))]
 
 
@@ -136,7 +214,7 @@ def main():
     for p in GRID:
         row = dict(p)
         for name, (df, mkt, tick, pv) in data.items():
-            for kk, v in SS.stats(run(df, mkt, tick, pv, **p)).items():
+            for kk, v in SS.stats((run_live if V2 else run)(df, mkt, tick, pv, **p)).items():
                 row[f"{name}_{kk}"] = v
         rows.append(row)
         print(p, " ".join(f"{nm} {row[nm + '_pf']} ({row[nm + '_trades']})" for nm in data), flush=True)
@@ -169,7 +247,7 @@ def account_check():
     import iqcapital as IQ
     data = SS.load()
     g1 = pd.concat([data["gold_2009_17"][0], data["gold_2018_25"][0]])
-    z = run(g1, "gold", 0.1, 10.0, 3.0, "2R")
+    z = (run_live if V2 else run)(g1, "gold", 0.1, 10.0, 3.0, "2R")
     z["d"] = [(t + pd.Timedelta(hours=6)).date() for t in z.t]
     print(f"zone trades 1 MGC: {len(z)}, ${z.usd.sum():,.0f}", flush=True)
     sets = IQ.load()
@@ -236,7 +314,7 @@ def follow_up(gate=3500.0):
     ns["NRX"] = [{}, gate]
     exec(src.replace(a, b), ns)
     data = SS.load()
-    z = run(pd.concat([data["gold_2009_17"][0], data["gold_2018_25"][0]]), "gold", 0.1, 10.0, 3.0, "2R")
+    z = (run_live if V2 else run)(pd.concat([data["gold_2009_17"][0], data["gold_2018_25"][0]]), "gold", 0.1, 10.0, 3.0, "2R")
     z["d"] = [(t + pd.Timedelta(hours=6)).date() for t in z.t]
     sets = IQ.load()
     nw = pickle.load(open(B.PK, "rb"))
@@ -269,5 +347,5 @@ def follow_up(gate=3500.0):
 
 if __name__ == "__main__" and "follow" in sys.argv:
     follow_up()
-elif __name__ == "__main__" and len(sys.argv) == 1:
+elif __name__ == "__main__" and len([a for a in sys.argv[1:] if a != "v2"]) == 0:
     main()
