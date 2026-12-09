@@ -2085,8 +2085,8 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      from the next bar. The stop a tick past the gap ("gap") or the leg's start, the strong low ("low"). The target 2R
      or the high since the broken swing (at least 1R). A close past the stop level cancels the setup.
    - Grid 8. Pass: PF > 1 on NQ 2015-19, NQ 2020 - Jun 2025, ES 2020-24 and the live MNQ months.
-   - **0 of 8 pass.** Stops at the gap: PF 0.19-0.85 on NQ / ES, 7-23% of trades win. The stop is a few points, so
-     the noise and the costs take it. Stops at the strong low: PF 0.80-0.95 on NQ / ES (33-35% win at 2R, about
+   - **0 of 8 pass.** Stops at the gap: PF 0.19-0.85 on NQ / ES, 6-23% of trades win. The stop is a few points, so
+     the noise and the costs take it. Stops at the strong low: PF 0.80-0.95 on NQ / ES (32-35% win at 2R, about
      break-even before costs); live MNQ 0.94-1.08. Gold 0.33-0.91. 1,300-15,500 trades a set. Not used.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
