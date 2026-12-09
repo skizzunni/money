@@ -2075,6 +2075,20 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    - The same message's other clip, @viptrading2026's "Market Prediction Indicator" (an "AI trading signal" SELL
      label with a 2.8R box), shows no rule and cannot be tested.
 
+236. **Break of structure + fair value gap ("BOS + FVG = precision entry"): rejected** (2026-12-09; a TikTok the
+   user sent, @ceejay.trades: after a change of character / break of structure, a long from the gap the breaking leg
+   left, the stop under the gap or order block, the target the "liquidity" high). Section 220 tested the gap / order
+   block only toward an untaken Asia level in the morning; this is the plain version. `research/zoo/fvg_bos.py`,
+   `verification/zoo/stage232_fvg_bos.{csv,txt}`. Rules fixed before running, bar by bar on 5-minute bars as section
+   235 (3-bar swings):
+   - A break of structure: a close past the last swing. The breaking leg's last 3-bar gap; a limit at its top or middle
+     from the next bar. The stop a tick past the gap ("gap") or the leg's start, the strong low ("low"). The target 2R
+     or the high since the broken swing (at least 1R). A close past the stop level cancels the setup.
+   - Grid 8. Pass: PF > 1 on NQ 2015-19, NQ 2020 - Jun 2025, ES 2020-24 and the live MNQ months.
+   - **0 of 8 pass.** Stops at the gap: PF 0.19-0.85 on NQ / ES, 7-23% of trades win. The stop is a few points, so
+     the noise and the costs take it. Stops at the strong low: PF 0.80-0.95 on NQ / ES (33-35% win at 2R, about
+     break-even before costs); live MNQ 0.94-1.08. Gold 0.33-0.91. 1,300-15,500 trades a set. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
