@@ -1,0 +1,35 @@
+dev: the 24 fixed settings' net at 1 contract: best $27,779, shipped $26,736 (rank 5 of 24)
+   look  3 months, by net: adaptive $22,867 (PF 1.55, 1154 trades) vs shipped fixed $25,864 (PF 1.66) over the same 57 months; picks the shipped setting 4% of months, 18 different settings
+   look  3 months, by pf : adaptive $21,006 (PF 1.55, 1089 trades) vs shipped fixed $25,864 (PF 1.66) over the same 57 months; picks the shipped setting 4% of months, 19 different settings
+   look  6 months, by net: adaptive $24,526 (PF 1.64, 1069 trades) vs shipped fixed $24,580 (PF 1.67) over the same 54 months; picks the shipped setting 4% of months, 17 different settings
+   look  6 months, by pf : adaptive $20,232 (PF 1.57, 993 trades) vs shipped fixed $24,580 (PF 1.67) over the same 54 months; picks the shipped setting 0% of months, 13 different settings
+   look 12 months, by net: adaptive $21,455 (PF 1.62, 957 trades) vs shipped fixed $23,112 (PF 1.71) over the same 48 months; picks the shipped setting 4% of months, 11 different settings
+   look 12 months, by pf : adaptive $19,233 (PF 1.62, 876 trades) vs shipped fixed $23,112 (PF 1.71) over the same 48 months; picks the shipped setting 4% of months, 9 different settings
+unseen_nq: the 24 fixed settings' net at 1 contract: best $45,204, shipped $40,892 (rank 8 of 24)
+   look  3 months, by net: adaptive $35,509 (PF 1.58, 1426 trades) vs shipped fixed $39,520 (PF 1.67) over the same 63 months; picks the shipped setting 3% of months, 20 different settings
+   look  3 months, by pf : adaptive $34,247 (PF 1.61, 1273 trades) vs shipped fixed $39,520 (PF 1.67) over the same 63 months; picks the shipped setting 3% of months, 20 different settings
+   look  6 months, by net: adaptive $38,221 (PF 1.62, 1389 trades) vs shipped fixed $38,092 (PF 1.66) over the same 60 months; picks the shipped setting 10% of months, 15 different settings
+   look  6 months, by pf : adaptive $30,787 (PF 1.59, 1199 trades) vs shipped fixed $38,092 (PF 1.66) over the same 60 months; picks the shipped setting 3% of months, 16 different settings
+   look 12 months, by net: adaptive $37,047 (PF 1.69, 1230 trades) vs shipped fixed $34,084 (PF 1.67) over the same 54 months; picks the shipped setting 7% of months, 11 different settings
+   look 12 months, by pf : adaptive $34,780 (PF 1.77, 1068 trades) vs shipped fixed $34,084 (PF 1.67) over the same 54 months; picks the shipped setting 0% of months, 12 different settings
+unseen_es: the 24 fixed settings' net at 1 contract: best $1,840, shipped $1,113 (rank 9 of 24)
+   look  3 months, by net: adaptive $1,235 (PF 1.18, 392 trades) vs shipped fixed $1,096 (PF 1.16) over the same 42 months; picks the shipped setting 0% of months, 4 different settings
+   look  3 months, by pf : adaptive $915 (PF 1.12, 404 trades) vs shipped fixed $1,096 (PF 1.16) over the same 42 months; picks the shipped setting 0% of months, 4 different settings
+   look  6 months, by net: adaptive $1,292 (PF 1.20, 363 trades) vs shipped fixed $1,160 (PF 1.18) over the same 39 months; picks the shipped setting 0% of months, 4 different settings
+   look  6 months, by pf : adaptive $964 (PF 1.14, 367 trades) vs shipped fixed $1,160 (PF 1.18) over the same 39 months; picks the shipped setting 0% of months, 4 different settings
+   look 12 months, by net: adaptive $671 (PF 1.10, 359 trades) vs shipped fixed $596 (PF 1.09) over the same 33 months; picks the shipped setting 0% of months, 4 different settings
+   look 12 months, by pf : adaptive $432 (PF 1.06, 357 trades) vs shipped fixed $596 (PF 1.09) over the same 33 months; picks the shipped setting 0% of months, 4 different settings
+2011-14: the 24 fixed settings' net at 1 contract: best $13,073, shipped $11,049 (rank 5 of 24)
+   look  3 months, by net: adaptive $6,895 (PF 1.20, 938 trades) vs shipped fixed $10,183 (PF 1.31) over the same 47 months; picks the shipped setting 2% of months, 20 different settings
+   look  3 months, by pf : adaptive $6,745 (PF 1.21, 871 trades) vs shipped fixed $10,183 (PF 1.31) over the same 47 months; picks the shipped setting 4% of months, 20 different settings
+   look  6 months, by net: adaptive $12,766 (PF 1.39, 909 trades) vs shipped fixed $9,625 (PF 1.32) over the same 44 months; picks the shipped setting 9% of months, 11 different settings
+   look  6 months, by pf : adaptive $10,344 (PF 1.34, 845 trades) vs shipped fixed $9,625 (PF 1.32) over the same 44 months; picks the shipped setting 9% of months, 15 different settings
+   look 12 months, by net: adaptive $9,597 (PF 1.37, 807 trades) vs shipped fixed $8,136 (PF 1.34) over the same 38 months; picks the shipped setting 5% of months, 10 different settings
+   look 12 months, by pf : adaptive $7,333 (PF 1.30, 758 trades) vs shipped fixed $8,136 (PF 1.34) over the same 38 months; picks the shipped setting 5% of months, 11 different settings
+
+look  3 by net: beats the shipped fixed setting on all four sets: False
+look  3 by pf : beats the shipped fixed setting on all four sets: False
+look  6 by net: beats the shipped fixed setting on all four sets: False
+look  6 by pf : beats the shipped fixed setting on all four sets: False
+look 12 by net: beats the shipped fixed setting on all four sets: False
+look 12 by pf : beats the shipped fixed setting on all four sets: False

@@ -1958,6 +1958,24 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      the band's own trend days, which the shipped 4 / 5 / 6 option (section 205, off by the user's choice) already is.
      Not used.
 
+230. **Re-picking the band's settings every month from recent results (the "Swift Algo X" clip): rejected**
+   (2026-12-09; a TikTok the user sent, @chart.traders "I don't think there's a better indicator": the invite-only
+   TradingView indicator "Swift Algo X" on NAS100 1-minute in bar replay, Buy / Sell labels with target and stop boxes
+   at about 2.5-3R; `research/zoo/adaptive_band.py`, `verification/zoo/stage226_adaptive_band.txt`). Its page is gone
+   (404); its listing's own words (a search result): a volatility-band model with a "Brute-Force Optimization Engine"
+   that "runs 24 parallel historical simulations in the background" to pick its settings. An indicator that picks its
+   settings on the chart's own history looks best on that history; replaying past bars shows exactly that. The shipped
+   band is a volatility-band breakout already, so the claim to test is the re-picking (sections 68 and 91 picked once
+   and checked later; a rolling re-pick is new). Rules fixed before running: 24 settings (band width 0.8 / 1.0 / 1.2 x
+   hard stop $150 / $200 x target 2 / 2.5 / 3R / none; the shipped one among them), each month the best by net or PF
+   over the prior 3 / 6 / 12 months trades the month; a pass needs more net than the shipped fixed setting over the
+   same months on dev NQ, unseen NQ, ES and 2011-14.
+   - **0 of 6 rules pass.** Re-picking every 3 months loses $3,000-4,900 against fixed on dev, unseen and 2011-14 at 1
+     contract (PF 1.55 / 1.58 / 1.20 against 1.66 / 1.67 / 1.31): last quarter's best setting is mostly last quarter's
+     luck (18-20 different settings picked, the shipped one 2-4% of months). The best rule, 6 months by net: -$54 dev,
+     +$129 unseen, +$132 ES, +$3,141 2011-14 (a tie on three sets). The shipped setting ranks 5th / 8th / 9th / 5th of
+     24 fixed ones by net, within 4-17% of the best in hindsight. Not used: the band keeps fixed settings.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
