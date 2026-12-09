@@ -1,0 +1,89 @@
+dev: 1290 sessions 2015-01-02 - 2019-12-31
+unseen_nq: 1420 sessions 2020-01-02 - 2025-06-30
+unseen_es: 502 sessions 2020-11-17 - 2024-07-19
+2011-14: 1069 sessions 2010-11-15 - 2014-12-31
+live: 102 sessions 2026-06-29 - 2026-12-08
+{'window': 'night', 'cond': 'all', 'stop': 0.0} dev 1.21 unseen_nq 1.16 unseen_es 0.94 2011-14 1.11 live 0.74
+{'window': 'night', 'cond': 'all', 'stop': 50.0} dev 1.11 unseen_nq 1.17 unseen_es 0.91 2011-14 1.09 live 1.26
+{'window': 'night', 'cond': 'all', 'stop': 100.0} dev 1.14 unseen_nq 1.12 unseen_es 0.88 2011-14 1.11 live 1.15
+{'window': 'night', 'cond': 'down', 'stop': 0.0} dev 1.14 unseen_nq 1.18 unseen_es 0.84 2011-14 1.31 live 0.76
+{'window': 'night', 'cond': 'down', 'stop': 50.0} dev 1.01 unseen_nq 1.2 unseen_es 0.87 2011-14 1.25 live 1.54
+{'window': 'night', 'cond': 'down', 'stop': 100.0} dev 0.99 unseen_nq 1.15 unseen_es 0.73 2011-14 1.31 live 1.13
+{'window': 'euro', 'cond': 'all', 'stop': 0.0} dev 1.2 unseen_nq 1.06 unseen_es 0.59 2011-14 0.52 live 1.0
+{'window': 'euro', 'cond': 'all', 'stop': 50.0} dev 1.12 unseen_nq 1.06 unseen_es 0.62 2011-14 0.52 live 0.65
+{'window': 'euro', 'cond': 'all', 'stop': 100.0} dev 1.18 unseen_nq 1.04 unseen_es 0.59 2011-14 0.52 live 0.89
+{'window': 'euro', 'cond': 'down', 'stop': 0.0} dev 1.31 unseen_nq 0.99 unseen_es 0.67 2011-14 0.66 live 1.42
+{'window': 'euro', 'cond': 'down', 'stop': 50.0} dev 1.22 unseen_nq 1.01 unseen_es 0.73 2011-14 0.66 live 1.01
+{'window': 'euro', 'cond': 'down', 'stop': 100.0} dev 1.27 unseen_nq 0.98 unseen_es 0.69 2011-14 0.66 live 1.22
+{'window': 'euro2', 'cond': 'all', 'stop': 0.0} dev 1.21 unseen_nq 1.12 unseen_es 0.66 2011-14 0.71 live 1.17
+{'window': 'euro2', 'cond': 'all', 'stop': 50.0} dev 1.09 unseen_nq 1.06 unseen_es 0.68 2011-14 0.71 live 0.91
+{'window': 'euro2', 'cond': 'all', 'stop': 100.0} dev 1.14 unseen_nq 1.01 unseen_es 0.64 2011-14 0.71 live 1.1
+{'window': 'euro2', 'cond': 'down', 'stop': 0.0} dev 1.1 unseen_nq 1.21 unseen_es 0.62 2011-14 0.87 live 0.98
+{'window': 'euro2', 'cond': 'down', 'stop': 50.0} dev 1.02 unseen_nq 1.16 unseen_es 0.63 2011-14 0.87 live 0.7
+{'window': 'euro2', 'cond': 'down', 'stop': 100.0} dev 1.11 unseen_nq 1.08 unseen_es 0.58 2011-14 0.87 live 0.99
+{'window': 'early', 'cond': 'all', 'stop': 0.0} dev 1.15 unseen_nq 1.15 unseen_es 1.0 2011-14 0.8 live 0.9
+{'window': 'early', 'cond': 'all', 'stop': 50.0} dev 1.17 unseen_nq 1.11 unseen_es 0.93 2011-14 0.79 live 1.03
+{'window': 'early', 'cond': 'all', 'stop': 100.0} dev 1.2 unseen_nq 1.08 unseen_es 0.88 2011-14 0.8 live 1.09
+{'window': 'early', 'cond': 'down', 'stop': 0.0} dev 1.05 unseen_nq 1.23 unseen_es 0.98 2011-14 0.85 live 0.87
+{'window': 'early', 'cond': 'down', 'stop': 50.0} dev 1.0 unseen_nq 1.14 unseen_es 0.95 2011-14 0.82 live 1.33
+{'window': 'early', 'cond': 'down', 'stop': 100.0} dev 0.98 unseen_nq 1.09 unseen_es 0.85 2011-14 0.85 live 1.1
+{'window': 'late', 'cond': 'all', 'stop': 0.0} dev 1.01 unseen_nq 1.01 unseen_es 0.85 2011-14 0.94 live 0.76
+{'window': 'late', 'cond': 'all', 'stop': 50.0} dev 0.95 unseen_nq 0.93 unseen_es 0.84 2011-14 0.92 live 0.73
+{'window': 'late', 'cond': 'all', 'stop': 100.0} dev 1.01 unseen_nq 0.93 unseen_es 0.85 2011-14 0.94 live 1.02
+{'window': 'late', 'cond': 'down', 'stop': 0.0} dev 0.98 unseen_nq 1.02 unseen_es 0.73 2011-14 1.09 live 0.83
+{'window': 'late', 'cond': 'down', 'stop': 50.0} dev 0.92 unseen_nq 1.05 unseen_es 0.69 2011-14 1.05 live 0.65
+{'window': 'late', 'cond': 'down', 'stop': 100.0} dev 0.94 unseen_nq 0.99 unseen_es 0.74 2011-14 1.09 live 1.19
+window cond  stop  dev_pf  dev_trades  unseen_nq_pf  unseen_nq_trades  unseen_es_pf  unseen_es_trades  2011-14_pf  2011-14_trades  live_pf  live_trades  dev_net  unseen_nq_net dev_yrs_up unseen_nq_yrs_up  dev_worst
+  euro down   0.0    1.31         592          0.99               638          0.67               202        0.66             470     1.42           55     4719           -266        4/5              3/6       -350
+  euro down 100.0    1.27         592          0.98               638          0.69               202        0.66             470     1.22           55     4334           -659        4/5              2/6       -202
+  euro down  50.0    1.22         592          1.01               638          0.73               202        0.66             470     1.01           55     3464            198        4/5              3/6       -104
+ euro2  all   0.0    1.21        1289          1.12              1415          0.66               449        0.71            1055     1.17           98    11218          10219        3/5              2/6       -905
+ night  all   0.0    1.21        1285          1.16              1407          0.94               399        1.11            1011     0.74           95    28294          36777        4/5              4/6      -2462
+  euro  all   0.0    1.20        1289          1.06              1415          0.59               449        0.52            1059     1.00           98     6444           3737        3/5              3/6       -442
+ early  all 100.0    1.20        1287          1.08              1414          0.88               401        0.80            1019     1.09           95    15106          10012        5/5              4/6       -204
+  euro  all 100.0    1.18        1289          1.04              1415          0.59               449        0.52            1059     0.89           98     5945           2498        3/5              4/6       -204
+ early  all  50.0    1.17        1287          1.11              1414          0.93               401        0.79            1019     1.03           95    11114           9854        4/5              4/6       -106
+ early  all   0.0    1.15        1287          1.15              1414          1.00               401        0.80            1019     0.90           95    13146          20840        4/5              4/6      -3206
+ euro2  all 100.0    1.14        1289          1.01              1415          0.64               449        0.71            1055     1.10           98     7519            932        3/5              2/6       -202
+ night  all 100.0    1.14        1285          1.12              1407          0.88               399        1.11            1011     1.15           95    16589          21135        4/5              5/6       -204
+ night down   0.0    1.14         589          1.18               636          0.84               186        1.31             445     0.76           53    10041          20518        3/5              5/6      -1411
+  euro  all  50.0    1.12        1289          1.06              1415          0.62               449        0.52            1059     0.65           98     4085           2967        3/5              3/6       -104
+ euro2 down 100.0    1.11         592          1.08               638          0.58               202        0.87             468     0.99           55     3037           3353        3/5              5/6       -202
+ night  all  50.0    1.11        1285          1.17              1407          0.91               399        1.09            1011     1.26           95     9804          18768        4/5              5/6       -106
+ euro2 down   0.0    1.10         592          1.21               638          0.62               202        0.87             468     0.98           55     2691           8362        3/5              5/6       -905
+ euro2  all  50.0    1.09        1289          1.06              1415          0.68               449        0.71            1055     0.91           98     4693           4383        3/5              4/6       -108
+ early down   0.0    1.05         590          1.23               638          0.98               186        0.85             447     0.87           53     2155          16168        2/5              5/6      -2009
+ euro2 down  50.0    1.02         592          1.16               638          0.63               202        0.87             468     0.70           55      629           5318        3/5              4/6       -108
+  late  all   0.0    1.01        1287          1.01              1408          0.85               447        0.94            1050     0.76           98     1253           1937        2/5              5/6      -1375
+ night down  50.0    1.01         589          1.20               636          0.87               186        1.25             445     1.54           53      213          10009        2/5              4/6       -106
+  late  all 100.0    1.01        1287          0.93              1408          0.85               447        0.94            1050     1.02           98     1161         -10998        3/5              2/6       -205
+ early down  50.0    1.00         590          1.14               638          0.95               186        0.82             447     1.33           53     -157           5733        2/5              6/6       -106
+ night down 100.0    0.99         589          1.15               636          0.73               186        1.31             445     1.13           53     -469          11612        2/5              4/6       -202
+ early down 100.0    0.98         590          1.09               638          0.85               186        0.85             447     1.10           53     -876           5446        2/5              4/6       -202
+  late down   0.0    0.98         591          1.02               636          0.73               202        1.09             467     0.83           55    -1211           1568        1/5              3/6      -1375
+  late  all  50.0    0.95        1287          0.93              1408          0.84               447        0.92            1050     0.73           98    -3682          -7215        2/5              2/6       -104
+  late down 100.0    0.94         591          0.99               636          0.74               202        1.09             467     1.19           55    -2739           -720        2/5              3/6       -202
+  late down  50.0    0.92         591          1.05               636          0.69               202        1.05             467     0.65           55    -3026           2452        2/5              5/6       -104
+dev: PF > 1 in 23 of 30; nights skipped for a jump (max) 1
+unseen_nq: PF > 1 in 25 of 30; nights skipped for a jump (max) 5
+unseen_es: PF > 1 in 0 of 30; nights skipped for a jump (max) 3
+2011-14: PF > 1 in 9 of 30; nights skipped for a jump (max) 34
+live: PF > 1 in 15 of 30; nights skipped for a jump (max) 0
+pass all five: 0 of 30
+
+median PF by window:
+        dev_pf  unseen_nq_pf  unseen_es_pf  2011-14_pf  live_pf
+window                                                         
+early    1.100         1.125         0.940       0.810    1.060
+euro     1.210         1.025         0.645       0.590    1.005
+euro2    1.105         1.100         0.635       0.790    0.985
+late     0.965         1.000         0.790       0.995    0.795
+night    1.125         1.165         0.875       1.180    1.140
+
+median PF by condition:
+      dev_pf  unseen_nq_pf  unseen_es_pf  2011-14_pf  live_pf
+cond                                                         
+all     1.14          1.06          0.85        0.80     1.00
+down    1.02          1.09          0.73        0.87     1.01
+
+wrote /home/user/money/research/zoo/../../verification/zoo/stage222_overnight_drift.csv

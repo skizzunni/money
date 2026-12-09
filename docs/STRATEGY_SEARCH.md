@@ -1884,6 +1884,26 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      $5,568 and the worst $7,616 to $1,236; 2011-14 median $1,359 to $1,312. No starts lost either way. Not used:
      the screenshot's trade is one day picked after the fact; the rule that takes it loses money over the years.
 
+226. **The overnight drift (holding MNQ 18:00-09:25 or around the European open): rejected** (2026-12-09, the user:
+   "keep thinking of new ideas ... more, better, everything"; `research/zoo/overnight_drift.py`,
+   `verification/zoo/stage222_overnight_drift*.{csv,txt}`). Never tested here: every strategy so far trades
+   08:20-16:00. The New York Fed's "The Overnight Drift" (Boyarchenko, Larsen and Whelan, 2023) finds S&P 500 futures'
+   returns concentrated overnight, most around the European open (02:00-03:00), and larger after a down day. Take
+   Profit Trader's trading day reportedly runs 18:00-16:55 with no position held into the next one (third-party
+   summaries), so 18:00-09:25 is inside one day. Rules fixed before running: long MNQ, windows 18:00-09:25 /
+   02:00-03:00 / 01:30-03:30 / 18:00-02:00 / 03:00-09:25, every night or only after a down regular session, no stop /
+   50 / 100 points, a tick of slippage each way; 1-minute bars (24 hours) for dev NQ 2015-19, unseen NQ 2020 - Jun
+   2025, unseen ES (MES), the 2011-14 Nasdaq-100 CFD and the user's live export (Jun 29 - Nov 17 2026, Yahoo's NQ=F
+   5-minute bars to Dec 8). A pass needs PF > 1 on all five.
+   - **0 of 30 pass.** Nasdaq has a drift (PF > 1 in 23 / 25 of 30 on dev / unseen NQ; the full night 1.21 / 1.16 with
+     no stop) but ES has none in 2020-24 (0 of 30, gross +0.2 points a night) and the European-open hour fails on
+     2011-14 (0.52-0.87). Without a stop the worst night is -$2,462 a contract (dev) / -$3,206.
+   - The NQ-only near miss (the full night, a 100-point stop: PF 1.14 / 1.12 / 0.88 ES / 1.11 / 1.15 live), put through
+     the account test AFTER the grid as information (nights before an 08:30 news day skipped, the news rule): beside
+     band + gold the median falls from $12,739 to $6,572 (dev) and $18,098 to $9,971 (unseen), the 10th percentile from
+     $13,122 to $1,060 on unseen; 2011-14 $1,359 to $1,407. At 3 contracts a stopped night costs $600, the whole day
+     stop, before the band's first check, and the small losses hold the account under the size steps. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
