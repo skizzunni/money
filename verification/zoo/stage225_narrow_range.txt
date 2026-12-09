@@ -1,0 +1,20 @@
+  cond  n  tgt  dev_pf  dev_trades  unseen_nq_pf  unseen_nq_trades  unseen_es_pf  unseen_es_trades  live_pf  live_trades  2011-14_pf  2011-14_trades  dev_net  unseen_nq_net  beats_all
+   nr7 15 none    1.01         191          1.26               209          1.17                78     0.18           13        1.03             156      218           6809      False
+   nr7 15   2R    1.04         191          1.16               209          1.15                78     0.13           13        1.30             156      774           3818       True
+   nr7 30 none    1.05         186          1.56               202          1.41                78     1.67           12        1.27             154      888          13127       True
+   nr7 30   2R    1.04         186          1.33               202          1.39                78     0.75           12        1.44             154      675           7180       True
+   nr4 15 none    1.26         314          1.34               344          1.16               122     0.26           23        1.18             266     8530          14548       True
+   nr4 15   2R    1.13         314          1.18               344          1.12               122     0.64           23        1.29             266     4097           7252       True
+   nr4 30 none    1.21         306          1.46               331          1.86               124     1.19           22        1.35             261     6722          17758       True
+   nr4 30   2R    1.15         306          1.35               331          1.74               124     1.24           22        1.37             261     4642          12722       True
+inside 15 none    1.42         129          0.96               139          1.18                38     0.43           11        0.99             104     5582           -790      False
+inside 15   2R    1.38         129          0.95               139          1.51                38     0.42           11        1.28             104     4545           -958      False
+inside 30 none    1.33         123          1.07               133          1.20                37     4.00           11        1.16             101     4185           1257      False
+inside 30   2R    1.30         123          1.04               133          1.50                37     2.78           11        1.55             101     3707            640       True
+   all 15 none    1.03        1223          1.08              1349          1.00               446     0.66           96        1.05            1000     3940          15430      False
+   all 15   2R    1.00        1223          0.95              1349          0.96               446     0.72           96        1.10            1000     -411          -9316      False
+   all 30 none    0.96        1189          1.10              1315          1.18               443     0.76           91        1.12             976    -4897          17938      False
+   all 30   2R    0.93        1189          1.02              1315          1.13               443     0.90           91        1.09             976    -8633           3138      False
+pass: 4 of 12 narrow-range variants
+
+wrote /home/user/money/research/zoo/../../verification/zoo/stage225_narrow_range.csv

@@ -1923,6 +1923,41 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      the same split as section 226's drift: no general edge, and too small to change the account. Median PF by entry
      (dev / unseen / ES): limit 0.96 / 0.94 / 0.63, reject 1.08 / 0.95 / 0.89, absorb 1.08 / 1.05 / 0.61. Not used.
 
+228. **Calendar days as their own long trades (pre-FOMC, turn of the month, pre-holiday): rejected** (2026-12-09, the
+   user: "just keep thinking of new ideas"; `research/zoo/calendar_legs.py`,
+   `verification/zoo/stage224_calendar_legs*.{csv,txt}`). Section 75 tested calendar days only as filters on the band;
+   as standalone long MNQ trades they are new: the pre-FOMC drift (Lucca and Moench 2015) on FOMC days, which the band
+   sits out (section 180), out at 13:55 (the news rule from 13:59), in at 09:35 or 18:00 the evening before; the turn of
+   the month (the last trading day and the first three, 09:35-15:55); the day before a market holiday. Stop none / 100
+   points; a pass needs PF > 1 on dev NQ, unseen NQ, ES and 2011-14.
+   - 1 of 8 passes: FOMC days from 18:00 the evening before to 13:55, no stop: PF 1.05 / 3.83 / 1.89 / 1.93 (40 / 43 /
+     16 / 30 trades; dev up in 2 of 5 years), the worst day -$1,179 a contract. Every 100-point stop fails on dev
+     (0.21-0.32 on FOMC days: the morning shakes it out). The turn of the month: 0.97-0.98 dev, 0.87 on 2011-14; the
+     pre-holiday day: 0.79-0.86 dev.
+   - **The account test (fixed before running; FOMC days with an 08:30 release skipped, the news rule) fails: 5 of 55
+     unseen starts lost** (shipped 0; at 3 contracts with no stop one bad statement morning is $3,500), the 2011-14
+     median $1,359 to $1,344; dev median $12,739 to $14,648. Not used.
+
+229. **Toby Crabel's narrow-range days (NR4 / NR7 / inside day) with an opening-range breakout: a real pattern, but its
+   value is extra size beside the band; not used** (2026-12-09; `research/zoo/narrow_range.py`,
+   `verification/zoo/stage225_narrow_range*.{csv,txt}`). Never tested here. Rules fixed before running: day i-1 the
+   narrowest of 7 / 4 sessions or inside day i-2, or every day (the control); stop orders a tick past the first 15 / 30
+   minutes' range until 12:00, the stop the other side (at most 100 points), out 15:55 or 2R, one a day. A pass needs
+   PF > 1 on dev NQ, unseen NQ, ES, the live months and 2011-14 and a PF above the every-day twin on dev and unseen.
+   - **4 of 12 pass, all with the 30-minute range** (chance would give about none with five sets). NR4, 30 minutes, out
+     15:55: PF 1.21 / 1.46 / 1.86 / 1.19 / 1.35 (306 / 331 / 124 / 22 / 261 trades, +$6,722 / +$17,758 a contract);
+     the every-day control 0.96 / 1.10 / 1.18 / 0.76 / 1.12. Crabel's expansion after contraction holds on NQ and ES.
+   - **The account test (fixed before running: beside band + gold, sized like them, no trade on FOMC or no-trade news
+     days) fails for all four**: NR4 30 out-15:55 lifts the median $12,739 to $22,883 (dev) and $18,098 to $27,320
+     (unseen) with no start lost, but 2011-14 falls $1,359 to $915 (the pick by the usual rule, inside day 30 / 2R, falls
+     on dev: $11,805). A follow-up fixed before running, the leg only from +$3,500 (section 213's gate): dev $17,735,
+     unseen $23,820 (10th percentile $13,122 to $11,094), 2011-14 unchanged (never that far ahead): a tie there.
+   - **But 29% of its trades overlap a band trade in time, always the same side** (86 of 294 dev, 89 of 320 unseen): 6
+     MNQ at once, past the user's 3. Without those trades (follow-up 2, fixed before running) the gain is gone: dev
+     $13,509, unseen $17,146 (below shipped), 10th percentile $9,629. The narrow-range day's value is more contracts on
+     the band's own trend days, which the shipped 4 / 5 / 6 option (section 205, off by the user's choice) already is.
+     Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

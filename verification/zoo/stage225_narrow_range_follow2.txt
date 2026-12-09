@@ -1,0 +1,7 @@
+3. news stand-in: 2474 days with both, Spearman 0.83; cut-offs [1.73 2.51 3.87]; no-trade (2-3x) days 376, both flag 163; 6x+ days 257, both 192
+dev       shipped                       : lost 0/49, median $12,739, p10 $2,458, worst $1,019, cushion low median $1,299
+dev       + nr4 30 none from +$3,500    : lost 0/49, median $13,509, p10 $2,401, worst $1,019, cushion low median $1,299
+unseen_nq shipped                       : lost 0/55, median $18,098, p10 $13,122, worst $7,616, cushion low median $1,276
+unseen_nq + nr4 30 none from +$3,500    : lost 0/55, median $17,146, p10 $9,629, worst $5,123, cushion low median $1,276
+2011-14   shipped                       : lost 0/39, median $1,359, p10 $130, worst $-681, cushion low median $733
+2011-14   + nr4 30 none from +$3,500    : lost 0/39, median $1,359, p10 $130, worst $-681, cushion low median $733

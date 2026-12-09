@@ -1,0 +1,16 @@
+3. news stand-in: 2474 days with both, Spearman 0.83; cut-offs [1.73 2.51 3.87]; no-trade (2-3x) days 376, both flag 163; 6x+ days 257, both 192
+dev       shipped              : lost 0/49, median $12,739, p10 $2,458, worst $1,019
+dev       + inside 30 2R       : lost 0/49, median $11,805, p10 $754, worst $-630  (alone, 1 contract: 98 trades, $2,241)
+dev       + nr4 30 none        : lost 0/49, median $22,883, p10 $1,184, worst $-262  (alone, 1 contract: 240 trades, $10,175)
+dev       + nr4 30 2R          : lost 0/49, median $17,835, p10 $1,144, worst $-262  (alone, 1 contract: 240 trades, $5,858)
+dev       + nr7 30 none        : lost 0/49, median $14,708, p10 $1,553, worst $412  (alone, 1 contract: 146 trades, $5,200)
+unseen_nq shipped              : lost 0/55, median $18,098, p10 $13,122, worst $7,616
+unseen_nq + inside 30 2R       : lost 0/55, median $18,703, p10 $12,935, worst $9,267  (alone, 1 contract: 106 trades, $2,287)
+unseen_nq + nr4 30 none        : lost 0/55, median $27,320, p10 $14,216, worst $8,938  (alone, 1 contract: 279 trades, $19,725)
+unseen_nq + nr4 30 2R          : lost 0/55, median $24,492, p10 $12,655, worst $6,064  (alone, 1 contract: 279 trades, $12,965)
+unseen_nq + nr7 30 none        : lost 0/55, median $22,549, p10 $13,263, worst $5,282  (alone, 1 contract: 172 trades, $15,057)
+2011-14   shipped              : lost 0/39, median $1,359, p10 $130, worst $-681
+2011-14   + inside 30 2R       : lost 0/39, median $1,394, p10 $319, worst $-681  (alone, 1 contract: 75 trades, $1,519)
+2011-14   + nr4 30 none        : lost 0/39, median $915, p10 $196, worst $-1,073  (alone, 1 contract: 211 trades, $6,330)
+2011-14   + nr4 30 2R          : lost 0/39, median $1,145, p10 $369, worst $-1,073  (alone, 1 contract: 211 trades, $6,685)
+2011-14   + nr7 30 none        : lost 0/39, median $1,074, p10 $108, worst $-1,073  (alone, 1 contract: 125 trades, $3,118)

@@ -1,0 +1,13 @@
+pre-holiday days 146, turn-of-month days 712, FOMC days 136
+     which  stop  dev_pf  dev_trades  unseen_nq_pf  unseen_nq_trades  unseen_es_pf  unseen_es_trades  2011-14_pf  2011-14_trades      live_pf  live_trades  dev_net  unseen_nq_net  unseen_es_net  2011-14_net  live_net dev_yrs_up unseen_nq_yrs_up  dev_worst
+  fomc_rth   0.0    0.79          40          3.06                43          1.90                16        1.20              32 1.160000e+00            2    -1375          11523            778           88        35        2/5              6/6      -1019
+  fomc_rth 100.0    0.21          40          1.66                43          1.20                16        1.20              32 0.000000e+00            2    -5307           3447            164           88      -403        0/5              6/6       -202
+fomc_night   0.0    1.05          40          3.83                43          1.89                16        1.93              30 2.975200e+11            2      303          18399           1049          342       298        2/5              5/6      -1179
+fomc_night 100.0    0.32          40          2.62                43          1.78                16        1.93              30 2.700000e-01            2    -4010           8808            641          342      -148        0/5              4/6       -202
+       tom   0.0    0.98         239          1.26               263          1.39                75        0.87             195 1.320000e+00           12     -846          17118           1596         -421       719        3/5              4/6      -1919
+       tom 100.0    0.97         239          1.25               263          1.06                75        0.87             195 2.540000e+00           12     -910           8761            241         -421      1680        2/5              5/6       -202
+      preh   0.0    0.79          46          1.73                55          1.26                18        1.65              41 6.600000e-01            4    -1713           6610            183          250      -853        2/5              5/6      -2036
+      preh 100.0    0.86          46          1.47                55          1.12                18        1.65              41 0.000000e+00            4     -709           3200             91          250      -807        1/5              4/6       -202
+pass (dev, unseen NQ, ES, 2011-14): 1 of 8
+
+wrote /home/user/money/research/zoo/../../verification/zoo/stage224_calendar_legs.csv
