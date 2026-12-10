@@ -2176,6 +2176,19 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      per contract set. The post's $210K is 47 days of one market (stock perps, long only, in a rising tape), and it
      cannot be checked. Not used.
 
+243. **Big down days: the bot already shorts them** (2026-12-10; a TikTok clip, @nqbaylee: "life when you short the
+   nasdaq", 10 NQ short from 26,575.75 on a -3% day, up about $100K. No rules, one trade). A check, not a new rule:
+   how the shipped band + gap trade does by the size of the day's move (RTH close vs the prior close).
+   `research/zoo/big_days.py`, `verification/zoo/stage239_big_days.txt`. Per MNQ, after costs:
+   - Days down 2.5% or more: dev 55 days, +$178 a day; unseen 102 days, +$144 a day; live 6 days, +$600 a day. The
+     first trade is a short on 28 of 36, 54 of 65 and 6 of 6 traded days.
+   - Days down 1.5-2.5%: +$140 / +$91 a day. Days up 1.5% or more: +$113 / +$95 a day (long first almost always).
+   - Days inside +/-1.5% (about 80% of days): -$1 / -$3 a day.
+   The bot's profit comes from the big days, both ways, and it takes the short side on crash days as the clip did, at
+   a size the $2,000 drawdown survives (10 NQ is $200 a point, so the drawdown is 10 points). The quiet days cost
+   almost nothing, so there is little to gain by skipping them even if they could be told apart in the morning
+   (docs 237: the VIX could not). Nothing changed.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
