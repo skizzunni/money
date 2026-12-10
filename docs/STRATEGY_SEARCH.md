@@ -2172,7 +2172,7 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    - **0 of 8 pass:** PF 0.81-1.02 on NQ, 0.79-0.92 on ES, 0.78-1.00 live, 0.88-0.98 on gold; 57-63% of trades win,
      near the post's 71%, but the losers are bigger. Before any cost (all hours, long, the filter on) it is still
      break-even: NQ 0.98 / 0.97, ES 1.07, live 1.00, gold 1.00. There is no snap-back to harvest in index or gold
-     futures at this scale, and about 1,000 trades a year at 2.1 slices each would pay about $4,800 a year in costs
+     futures at this scale, and about 1,000 trades a year at 2.1 slices each would pay about $5,000 a year in costs
      per contract set. The post's $210K is 47 days of one market (stock perps, long only, in a rising tape), and it
      cannot be checked. Not used.
 
