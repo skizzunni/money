@@ -2157,6 +2157,25 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      trades win. When the selling eases on a drive day, the drive mostly goes on. The clip shows one day. The live
      MNQ export has no volume, so there is no live check. Not used.
 
+242. **The "Rubber Band" z-score mean reversion: rejected** (2026-12-10; an X post the user sent, @Loofyb0i: a bot
+   said to make $210,219 in 47 days, 71.4% winners, on 148 Hyperliquid stock perps, long only). Its rules as posted:
+   z = (price - the 240-minute mean) / the stretch; the half-life of z from a fitted mean-reverting model, at most 60
+   minutes; buys at z -2 / -2.5 / -3 / -3.5; sells all at z >= -0.25; a stop (an example cut at z -4.5) and a time
+   stop. Sections 2 and 13 faded stretches by VWAP and the noise band; this z-score with the half-life filter is new.
+   `research/zoo/rubber_band.py`, `verification/zoo/stage238_rubber_band.{csv,txt}`. Rules fixed before running
+   (1-minute bars):
+   - z from the last 240 closes' mean and standard deviation. The half-life from z's AR(1) slope over 240 bars.
+   - 3 slices (the user's 3-contract cap) at z -2 / -2.5 / -3, in at the next open + a tick.
+   - Out at z >= -0.25, z <= -4.5, 120 minutes, or 16:50 New York.
+   - Grid 8: all hours / 09:30-15:30 entries x long / both sides x the half-life filter on / off.
+   - Pass: PF > 1 on NQ 2015-19, NQ 2020 - Jun 2025, ES 2020-24 and the live MNQ months.
+   - **0 of 8 pass:** PF 0.81-1.02 on NQ, 0.79-0.92 on ES, 0.78-1.00 live, 0.88-0.98 on gold; 57-63% of trades win,
+     near the post's 71%, but the losers are bigger. Before any cost (all hours, long, the filter on) it is still
+     break-even: NQ 0.98 / 0.97, ES 1.07, live 1.00, gold 1.00. There is no snap-back to harvest in index or gold
+     futures at this scale, and about 1,000 trades a year at 2.1 slices each would pay about $4,800 a year in costs
+     per contract set. The post's $210K is 47 days of one market (stock perps, long only, in a rising tape), and it
+     cannot be checked. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
