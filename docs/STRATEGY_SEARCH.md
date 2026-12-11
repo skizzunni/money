@@ -2189,6 +2189,21 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    almost nothing, so there is little to gain by skipping them even if they could be told apart in the morning
    (docs 237: the VIX could not). Nothing changed.
 
+244. **The tight-stop flush reversal: rejected** (2026-12-11; a TikTok clip, @blake_coree: "Bro caught the WHOLE
+   reversal", an NQ long at the low of a sharp 1-minute flush, the stop 2.75 points under it, the target 17-30
+   points, 6-10 R; one trade shown in hindsight). Docs 225 tested reversals after the opening drive with 2R and level
+   targets; new here: any time of the day, the stop right under the flush low and a far target.
+   `research/zoo/flush_reversal.py`, `verification/zoo/stage240_flush_reversal.{csv,txt}`. Rules fixed before
+   running (1-minute bars): a flush is a 15-bar low at least F x the median bar range (60 bars) under the 15-bar
+   high; within 5 bars a bar closes above the previous bar's high with the low unbroken; in at the next open + a tick,
+   09:35-15:30; the stop a tick under the low (risk at most 4 median ranges); out at R x risk, the stop, 60 minutes
+   or 15:55; short the mirror. Grid 12: F 8 / 12 x R 3 / 6 / 10 x long / both. Pass: PF > 1 on NQ 2015-19,
+   NQ 2020-25, ES 2020-24 and the live MNQ months.
+   - **0 of 12 pass.** NQ 2015-19 PF 0.87-0.99, NQ 2020-25 0.88-1.05, ES 0.75-1.28, live 0.32-0.97; 15-29% of
+     trades win. The far targets are rarely reached (R 6 and R 10 win about as often), so most winners are the
+     60-minute exit, and the many small stop-outs eat them: the flush low is retested and broken more often than not.
+   The clip shows the one flush that held. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
