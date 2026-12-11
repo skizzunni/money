@@ -2244,7 +2244,7 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    - **The model knows nothing out of sample**: AUC 0.72-0.74 on its training years, 0.498-0.517 on NQ 2018-19,
      NQ 2020-25, ES and the live months (0.5 is a coin). It learned its training data's noise.
    - **0 of 6 pass**: PF 0.89-0.98 on NQ 2018-19, 0.93-1.01 on NQ 2020-25, 0.55-0.71 on ES, 0.84-1.00 live; 47-51%
-     of trades win, before the costs eat them.
+     of trades win after costs.
    The post's numbers come from beating retail prices on a prediction market, not from foreseeing the price, and
    cannot be checked. Not used.
 
