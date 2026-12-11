@@ -2204,6 +2204,31 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      60-minute exit, and the many small stop-outs eat them: the flush low is retested and broken more often than not.
    The clip shows the one flush that held. Not used.
 
+245. **A "trading strategy tier list" against this file; trend-line breaks: rejected** (2026-12-11; a TikTok,
+   @lifeofpoboy: S ICT, A order flow, B break and retest, C supply / demand and support / resistance, F trend lines,
+   Elliott waves, harmonics, pattern trading, "worst of all time" the opening-range breakout). His ranking against
+   what was tested here:
+   - ICT (sweeps, order blocks, FVG, inducement, CHoCH): sections 16, 193, 220, 225, 235, 236: all rejected.
+   - Order flow: not testable on bars (203); the bar stand-ins (222, 227, 241) rejected.
+   - Break and retest / support and resistance: 10 (320 variants), 2, and the level ideas 232, 233: rejected.
+   - Supply / demand: 234 rejected.
+   - The opening-range breakout: as a plain ORB it loses (2, 202), but an opening-range breakout after a narrow-range
+     day (229) and the capped overnight-bias ORB (213) are the only new edges found since the band, and the shipped
+     band itself is a breakout from the open's noise area. On this evidence his "worst" is the best family he lists.
+   Trend lines had not been tested (Elliott counts and chart patterns need judgment). `research/zoo/trend_lines.py`,
+   `verification/zoo/stage241_trend_lines{.csv,.txt,_account.txt}`. Rules fixed before running (5-minute regular-hours
+   bars, lines from today's bars): a down line through the last two known swing highs (k bars each side), the later
+   lower, no close above it since; a close above it, in at the next open + a tick (09:45-15:00); the stop a tick under
+   the low since the later swing (risk at most 1% of price); out at 2R / 3R / 15:55; short the mirror. Grid 12: k 3 /
+   5 x 2R / 3R / no target x long / both. Pass: PF > 1 on NQ 2015-19, NQ 2020-25, ES and the live months.
+   - **1 of 12 passes, barely** (k 3, no target, both sides: PF 1.01 / 1.05 / 1.05 / 1.23); long-only NQ is 1.07-1.21
+     but fails ES (0.83-0.92): mostly NQ's upward drift.
+   - **The account test (fixed before running: beside band + gap + gold, on the band's own bars, sized like the band,
+     added only if no set loses more starts and the median rises on dev, unseen and 2011-14) fails badly**: no starts
+     lost anywhere, but the median falls from $12,739 to $1,351 on dev, $18,098 to $10,518 on unseen and $1,359 to
+     $1,342 on 2011-14. About 330 near-break-even trades a year (PF 1.03-1.06 at 1 MNQ) eat the day stop and hold the
+     account below the size steps. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
