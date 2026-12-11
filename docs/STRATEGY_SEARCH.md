@@ -2229,6 +2229,25 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      $1,342 on 2011-14. About 330 near-break-even trades a year (PF 1.03-1.06 at 1 MNQ) eat the day stop and hold the
      account below the size steps. Not used.
 
+246. **A gradient-boosted tree calling the next 5 / 15 minutes: rejected** (2026-12-11; an X post the user sent,
+   @crbpite8, in Chinese, with referral links: a Polymarket bot on the 5-15-minute crypto up / down markets said to
+   have made $285,484, 148 trades an hour at about $23.59 each; a gradient-boosted tree scores up vs down from the
+   price against the window's start, the volatility, the time left and the order book, buys the side whose model
+   probability beats the quoted price, and ranks trades by how fast the money comes back). Polymarket's edge would be
+   a mispriced quote, which futures do not have, so the test is whether such a model calls direction well enough to
+   pay for a futures trade. Section 196 used a model only as a filter on the band's trades; this one trades alone.
+   `research/zoo/gbm_direction.py`, `verification/zoo/stage242_gbm_direction.{csv,txt}`. Rules fixed before running:
+   1-minute bars, decisions every 5 minutes 09:45-15:40; features in volatility units (returns over 1-60 minutes,
+   the move from the open, the place in the 30-minute range, the volatility regime, the time of day, the time left
+   in the 15-minute window and the move since its start, the weekday); scikit-learn's HistGradientBoosting (200
+   trees), trained on NQ 2015-17 only; long at p >= 0.52 / 0.55 / 0.58, short at 1 - p, out 5 or 15 minutes later.
+   - **The model knows nothing out of sample**: AUC 0.72-0.74 on its training years, 0.498-0.517 on NQ 2018-19,
+     NQ 2020-25, ES and the live months (0.5 is a coin). It learned its training data's noise.
+   - **0 of 6 pass**: PF 0.89-0.98 on NQ 2018-19, 0.93-1.01 on NQ 2020-25, 0.55-0.71 on ES, 0.84-1.00 live; 47-51%
+     of trades win, before the costs eat them.
+   The post's numbers come from beating retail prices on a prediction market, not from foreseeing the price, and
+   cannot be checked. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
