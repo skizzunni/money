@@ -2263,6 +2263,21 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      the longest NQ set says no. The same level faded in one market and era and not another is what chance looks like
      with 8 variants. Not used.
 
+248. **Alex G's engulfing retest of a broken key level: rejected** (2026-12-13; a TikTok, @tristrading: "3 of the
+   biggest traders on Instagram": TJR, the New York open sweep + FVG (sections 16-17, 236: rejected); Mamba FX, the
+   first breakout of the opening range with a tight stop (2, 10, 202: rejected as plain rules; 229's narrow-range
+   version is the one that held); Alex G, "a key level breaks ... an engulfing candle ... a 1:2"; the clip's point is
+   one setup every day rather than five trades a day, which is how the band already trades).
+   `research/zoo/level_engulf.py`, `verification/zoo/stage244_level_engulf.{csv,txt}`. Rules fixed before running
+   (5-minute regular-hours bars): levels the prior session's high / low, the overnight high / low or both; a close
+   through a level, then within 12 bars a bar that touches it from the far side (at most 0.1 x the 14-session average
+   range past it), closes back on the break side and engulfs the bar before; in at the next open + a tick; the stop a
+   tick past the two bars (risk at most 0.25 x the average range); 2R or 15:55; at most 2 a day. Grid 6: levels x
+   entries until 12:00 / 15:00. Pass: PF > 1 on NQ 2015-19, NQ 2020-25, ES 2020-24 and the live months.
+   - **0 of 6 pass.** NQ 2015-19 loses in every variant (PF 0.72-0.93); NQ 2020-25 0.83-1.15; ES 0.23-1.72; live
+     4-10 trades. 30-36% of trades win against the 33% a 2R target needs to break even, and the setup is rare (14-70
+     trades a year), so it could not carry an account either. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
