@@ -2275,7 +2275,7 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    tick past the two bars (risk at most 0.25 x the average range); 2R or 15:55; at most 2 a day. Grid 6: levels x
    entries until 12:00 / 15:00. Pass: PF > 1 on NQ 2015-19, NQ 2020-25, ES 2020-24 and the live months.
    - **0 of 6 pass.** NQ 2015-19 loses in every variant (PF 0.72-0.93); NQ 2020-25 0.83-1.15; ES 0.23-1.72; live
-     4-10 trades. 30-36% of trades win against the 33% a 2R target needs to break even, and the setup is rare (14-70
+     4-10 trades. On NQ 30-36% of trades win against the 33% a 2R target needs to break even, and the setup is rare (14-70
      trades a year), so it could not carry an account either. Not used.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
