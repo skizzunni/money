@@ -2248,6 +2248,21 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    The post's numbers come from beating retail prices on a prediction market, not from foreseeing the price, and
    cannot be checked. Not used.
 
+247. **"Top-ticking" the evening session at the day's high / low: rejected** (2026-12-13; a TikTok clip,
+   @zyrotradezz: "I just want to toptick", 10 NQ sold with a resting limit at the evening high around 20:30 New York,
+   held to about +$20,000; one trade shown in hindsight). Sections 193, 220, 226, 232 and 233 tested Asia / overnight
+   levels and drift; new here: resting limits at the day session's own high and low in the evening that follows.
+   `research/zoo/evening_fade.py`, `verification/zoo/stage243_evening_fade.{csv,txt}`. Rules fixed before running
+   (1-minute bars): from 18:00, if the evening opens inside the 09:30-16:00 range, a sell limit at its high and a buy
+   limit at its low (the first fill trades, a tick through needed, one a night); the stop 0.15 / 0.3 x the 14-session
+   average range past the level (touched on the fill bar = stopped); out at 2R or the range's midpoint, else at 23:59
+   (no fills from 23:00) or 03:00 (no fills from 02:00). Grid 8. Pass: PF > 1 on NQ 2015-19, NQ 2020-25, ES 2020-24
+   and the live months.
+   - **0 of 8 pass.** NQ 2015-19 loses in every variant (PF 0.74-0.84, 292-350 trades); NQ 2020-25 0.75-1.18; ES
+     1.85-2.22 (101-117 trades, Nov 2020 on) and live 0.74-2.61 (25-35 trades) look good, but on short samples, and
+     the longest NQ set says no. The same level faded in one market and era and not another is what chance looks like
+     with 8 variants. Not used.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
