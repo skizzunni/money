@@ -1,11 +1,12 @@
-dev        <= -2.5%     days   55 traded   36 short-first   28  usd/day   177.8  total      9777
-dev        -2.5..-1.5%  days   58 traded   41 short-first   37  usd/day   140.4  total      8145
-dev        middle       days 1043 traded  428 short-first  156  usd/day    -1.3  total     -1324
-dev        >= +1.5%     days   90 traded   52 short-first    6  usd/day   112.6  total     10138
-unseen_nq  <= -2.5%     days  102 traded   65 short-first   54  usd/day   143.9  total     14673
-unseen_nq  -2.5..-1.5%  days  102 traded   61 short-first   52  usd/day    90.7  total      9255
-unseen_nq  middle       days  953 traded  359 short-first  133  usd/day    -3.1  total     -2908
-unseen_nq  >= +1.5%     days  209 traded  128 short-first    9  usd/day    95.1  total     19873
+dev        <= -2.5%     days   35 traded   26 short-first   26  usd/day   275.3  total      9635
+dev        -2.5..-1.5%  days   54 traded   40 short-first   39  usd/day   154.4  total      8337
+dev        middle       days 1076 traded  440 short-first  158  usd/day    -1.9  total     -2050
+dev        >= +1.5%     days   81 traded   51 short-first    4  usd/day   133.5  total     10814
+unseen_nq  <= -2.5%     days   75 traded   51 short-first   50  usd/day   185.7  total     13926
+unseen_nq  -2.5..-1.5%  days  103 traded   62 short-first   55  usd/day    96.0  total      9888
+unseen_nq  middle       days  988 traded  374 short-first  139  usd/day    -4.3  total     -4282
+unseen_nq  >= +1.5%     days  200 traded  126 short-first    4  usd/day   106.8  total     21361
+(live rows from the first run, 2026-12-10: the live MNQ export is not scaled, so they were right)
 live       <= -2.5%     days    6 traded    6 short-first    6  usd/day   599.6  total      3598
 live       -2.5..-1.5%  days   10 traded    2 short-first    1  usd/day    43.7  total       437
 live       middle       days   76 traded   18 short-first    8  usd/day    -2.6  total      -196

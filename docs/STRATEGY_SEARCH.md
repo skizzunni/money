@@ -2179,11 +2179,14 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
 243. **Big down days: the bot already shorts them** (2026-12-10; a TikTok clip, @nqbaylee: "life when you short the
    nasdaq", 10 NQ short from 26,575.75 on a -3% day, up about $100K. No rules, one trade). A check, not a new rule:
    how the shipped band + gap trade does by the size of the day's move (RTH close vs the prior close).
-   `research/zoo/big_days.py`, `verification/zoo/stage239_big_days.txt`. Per MNQ, after costs:
-   - Days down 2.5% or more: dev 55 days, +$178 a day; unseen 102 days, +$144 a day; live 6 days, +$600 a day. The
-     first trade is a short on 28 of 36, 54 of 65 and 6 of 6 traded days.
-   - Days down 1.5-2.5%: +$140 / +$91 a day. Days up 1.5% or more: +$113 / +$95 a day (long first almost always).
-   - Days inside +/-1.5% (about 80% of days): -$1 / -$3 a day.
+   `research/zoo/big_days.py`, `verification/zoo/stage239_big_days.txt`. Per MNQ, after costs. **Corrected
+   2026-12-14**: the first run measured the day's move on the month-scaled history, wrong on the first day of each
+   month (the live export is not scaled, so its rows stand); the dev / unseen rows are now from the rebuilt public
+   data in real prices (the first run's: down 2.5%+ dev 55 days +$178, unseen 102 days +$144).
+   - Days down 2.5% or more: dev 35 days, +$275 a day; unseen 75 days, +$186 a day; live 6 days, +$600 a day. The
+     first trade is a short on 26 of 26, 50 of 51 and 6 of 6 traded days.
+   - Days down 1.5-2.5%: +$154 / +$96 a day. Days up 1.5% or more: +$134 / +$107 a day (long first almost always).
+   - Days inside +/-1.5% (about 80% of days): -$2 / -$4 a day.
    The bot's profit comes from the big days, both ways, and it takes the short side on crash days as the clip did, at
    a size the $2,000 drawdown survives (10 NQ is $200 a point, so the drawdown is 10 points). The quiet days cost
    almost nothing, so there is little to gain by skipping them even if they could be told apart in the morning
@@ -2291,6 +2294,29 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      average on dev (1.73 vs 1.60). Each type is 20-270 trades a period, small enough for these swings to be noise.
    The band earns the same on every kind of day. Nothing changed. (A repeat: section 75 ran these buckets on
    2026-11-24 with the same answer; this one adds nothing new except the rebuilt data.)
+
+250. **The band + gap trade in bull and bear markets: works in both; and an audit of the month-scaled history**
+   (2026-12-14, the user: "keep testing"). Sections 149 and 155 split calm / wild markets and longs / shorts; the
+   market's direction was never used. `research/zoo/regime_200d.py`, `verification/zoo/stage246_regime_200d.txt`.
+   Regime: the prior close above or below the average of the 200 (and 50) closes before it, in real prices. Fixed
+   before running: a side x regime cell is a skip candidate only if it loses (PF < 1) on both NQ 2015-19 and NQ
+   2020 - Jun 2025 (200-day), a size-up candidate only at 1.5x the rest's PF on both.
+   - **No cell qualifies; all four make money on both**: longs in a bull market PF 1.56 / 1.77, longs in a bear
+     3.01 / 1.54, shorts in a bull 1.54 / 1.66, shorts in a bear 1.87 / 1.59 (the 50-day split: 1.47-2.23). The band
+     needs no trend filter. Nothing changed.
+   - **The audit.** The NQ history (`nq_rolls.scaled`) multiplies each New York calendar month to one level, so a
+     price compared across midnight at a month change is off by about that month's move. Checked:
+     - Section 243 measured the day's move on scaled closes, wrong on each month's first day: corrected there (the
+       conclusion stands and is stronger).
+     - The rubber band (242; a 240-minute window across midnight): without the 210-222 trades whose window crossed
+       a change, NQ PF moves by 0.002 at most.
+     - The engulfing retest (248; prior-day and overnight levels): without the first day of each month, PF moves by
+       0.01 at most.
+     - The evening fade (247), its 03:00 window: without the 26 nights that cross a month, NQ 2015-19 0.82-0.87 (was
+       0.74-0.84), NQ 2020-25 0.91-1.12; still failing on 2015-19 in every variant, so the verdict stands.
+     - The other tests of 238-249 work within one day's regular session, where the scale does not change. The gold
+       history in `stoch_scalp.load` is scaled by month too (at 00:00 UTC, inside Asian hours); the gold tests of
+       231-239 were not re-run (that data is not in this container), so their Asian-hours results carry this caveat.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
