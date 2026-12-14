@@ -2289,7 +2289,8 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
    - **No day type qualifies.** Dev's losers turn into winners on unseen: quarterly expiry PF 0.47 -> 1.36, the
      month's last day 0.32 -> 1.37, option-expiry Fridays 0.88 -> 2.27; the strongest unseen type (Fridays, 2.16) is
      average on dev (1.73 vs 1.60). Each type is 20-270 trades a period, small enough for these swings to be noise.
-   The band earns the same on every kind of day. Nothing changed.
+   The band earns the same on every kind of day. Nothing changed. (A repeat: section 75 ran these buckets on
+   2026-11-24 with the same answer; this one adds nothing new except the rebuilt data.)
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
