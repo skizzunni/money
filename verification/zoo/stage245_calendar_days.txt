@@ -1,0 +1,27 @@
+dev: 1207 days, 1128 trades, PF 1.63, $25,596 at 1 MNQ
+  opex Friday       days   59  trades   50  PF  0.88 (other days 1.68)  $    -304  $  -6.1/trade
+  quarterly expiry  days   20  trades   24  PF  0.47 (other days 1.67)  $    -722  $ -30.1/trade
+  turn of month     days  240  trades  229  PF  1.80 (other days 1.59)  $   6,586  $  28.8/trade
+  month's last day  days   60  trades   43  PF  0.32 (other days 1.69)  $  -1,190  $ -27.7/trade
+  pre-holiday       days   85  trades   46  PF  1.40 (other days 1.64)  $     779  $  16.9/trade
+  post-holiday      days   85  trades   91  PF  1.82 (other days 1.61)  $   2,949  $  32.4/trade
+  Monday            days  234  trades  271  PF  1.45 (other days 1.69)  $   4,552  $  16.8/trade
+  Friday            days  248  trades  229  PF  1.73 (other days 1.60)  $   6,227  $  27.2/trade
+unseen_nq: 1324 days, 1322 trades, PF 1.67, $38,982 at 1 MNQ
+  opex Friday       days   63  trades   58  PF  2.27 (other days 1.65)  $   2,920  $  50.3/trade
+  quarterly expiry  days   21  trades   22  PF  1.36 (other days 1.68)  $     323  $  14.7/trade
+  turn of month     days  264  trades  279  PF  1.29 (other days 1.80)  $   4,022  $  14.4/trade
+  month's last day  days   66  trades   68  PF  1.37 (other days 1.69)  $   1,165  $  17.1/trade
+  pre-holiday       days   98  trades  101  PF  1.04 (other days 1.73)  $     230  $   2.3/trade
+  post-holiday      days   98  trades  114  PF  1.53 (other days 1.68)  $   2,701  $  23.7/trade
+  Monday            days  254  trades  270  PF  1.54 (other days 1.71)  $   6,471  $  24.0/trade
+  Friday            days  271  trades  295  PF  2.16 (other days 1.54)  $  14,408  $  48.8/trade
+
+opex Friday      : nothing
+quarterly expiry : nothing
+turn of month    : nothing
+month's last day : nothing
+pre-holiday      : nothing
+post-holiday     : nothing
+Monday           : nothing
+Friday           : nothing

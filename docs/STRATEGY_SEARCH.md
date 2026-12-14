@@ -2278,6 +2278,19 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      4-10 trades. On NQ 30-36% of trades win against the 33% a 2R target needs to break even, and the setup is rare (14-70
      trades a year), so it could not carry an account either. Not used.
 
+249. **The band + gap trade by calendar day type: nothing to skip or size** (2026-12-14, the user: "just keep
+   thinking about new ideas"). Option-expiry Fridays, quarterly expiries, the turn of the month, the month's last day,
+   the days before and after a market holiday, Mondays and Fridays: documented market effects, not split here before
+   (only gold by weekday, 46). `research/zoo/calendar_days.py`, `verification/zoo/stage245_calendar_days.txt`. Fixed
+   before running: a day type is a skip candidate only if its trades lose (PF < 1) on both NQ 2015-19 and NQ 2020 -
+   Jun 2025, a size-up candidate only if its PF is at least 1.5x the other days' on both; FOMC days left out. The days
+   were rebuilt from the public NQ history in a new container (unseen reproduces section 243 exactly, dev within a few
+   percent: 170.8 vs 177.8 dollars a day on the big down days).
+   - **No day type qualifies.** Dev's losers turn into winners on unseen: quarterly expiry PF 0.47 -> 1.36, the
+     month's last day 0.32 -> 1.37, option-expiry Fridays 0.88 -> 2.27; the strongest unseen type (Fridays, 2.16) is
+     average on dev (1.73 vs 1.60). Each type is 20-270 trades a period, small enough for these swings to be noise.
+   The band earns the same on every kind of day. Nothing changed.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |
