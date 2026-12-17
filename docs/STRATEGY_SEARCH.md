@@ -2318,6 +2318,26 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
        history in `stoch_scalp.load` is scaled by month too (at 00:00 UTC, inside Asian hours); the gold tests of
        231-239 were not re-run (that data is not in this container), so their Asian-hours results carry this caveat.
 
+251. **An afternoon breakout of the lunch range on the bot's idle days: passes the trade test, fails the account**
+   (2026-12-17, the user: "keep going"). Sections 13, 197 and 208 tried fillers for the days the band sits out; new
+   here: the 12:00 (or 11:30) to 13:25 range, broken from 13:30 to 15:00, on days with no band or gap trade before
+   13:30. `research/zoo/midday_break.py`, `verification/zoo/stage247_midday_break{,_account}.txt`. Rules fixed before
+   running (5-minute bars): stop orders a tick past the range, the first fill trades, one a day, a bar through both
+   sides counted as filled and stopped; the stop the range's other side (at most one range away); 1R / 2R / no
+   target; out 15:55. Grid 6. Pass: PF > 1 on NQ 2015-19 and NQ 2020 - Jun 2025, then ES 2020-24 and the live months.
+   ES came back from Hugging Face (Khanhpham1992/es-futures-1m, the same `es_continuous_1m.parquet` the earlier ES
+   sets used); the live months are the repository's own (tests/data, Jun 29 - Oct 16 2026).
+   - **4 of 6 pass all four sets**, and the every-day control makes money too (PF 1.12-1.26 everywhere): the
+     afternoon breakout of a quiet lunch is real on NQ and ES. On the idle days it is thin outside 2015-19: the pick
+     (12:00, 1R) PF 1.30 / 1.03 / 1.09 / 1.01 (569 / 636 / 219 / 42 trades); by year NQ 2023 0.69, 2024 0.83, ES
+     only 2022 strong (1.84); a tick worse each side: live 0.98.
+   - **The account test fails badly** (fixed before running: beside band + gap on 12-month starts, sized like the
+     band; the news rule, gold and 2011-14 are not in this container, so both arms run without them): dev starts
+     lost 6 -> 11 of 49, median $6,739 -> $4,021; unseen none lost either way, median $14,203 -> $6,128. Hundreds of
+     near-break-even trades spend the day stop and slow the size steps, as with the trend lines (245). Not used.
+   - In passing: without the news rule and gold the shipped bot loses 6 of 49 dev starts (0 with them, section 212):
+     the news rule's protection is real.
+
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
 
 | set | sessions | band trades (win, PF, net 1 MNQ) | gap trades (PF, net 1 MNQ) | days traded | 50K starts lost | median 12 months |

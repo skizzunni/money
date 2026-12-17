@@ -1,0 +1,4 @@
+dev       shipped          : lost 6/49, median $6,739, p10 $-70, worst $-2,002  (the breakout alone: 569 trades, $11,544 at 1 MNQ)
+dev       + lunch breakout : lost 11/49, median $4,021, p10 $-603, worst $-2,056  (the breakout alone: 569 trades, $11,544 at 1 MNQ)
+unseen_nq shipped          : lost 0/55, median $14,203, p10 $9,885, worst $2,168  (the breakout alone: 636 trades, $1,954 at 1 MNQ)
+unseen_nq + lunch breakout : lost 0/55, median $6,128, p10 $998, worst $546  (the breakout alone: 636 trades, $1,954 at 1 MNQ)
