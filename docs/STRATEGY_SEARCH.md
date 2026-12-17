@@ -2335,7 +2335,7 @@ works and commit it to an auto-trading NinjaTrader script". The step process, ea
      band; the news rule, gold and 2011-14 are not in this container, so both arms run without them): dev starts
      lost 6 -> 11 of 49, median $6,739 -> $4,021; unseen none lost either way, median $14,203 -> $6,128. Hundreds of
      near-break-even trades spend the day stop and slow the size steps, as with the trend lines (245). Not used.
-   - In passing: without the news rule and gold the shipped bot loses 6 of 49 dev starts (0 with them, section 212):
+   - In passing: without the news rule and gold the shipped bot loses 6 of 49 dev starts (0 with them: the shipped rows of 239 / 245):
      the news rule's protection is real.
 
 ## The result (the shipped defaults, 2026-11-26, sections 1-90 and 180; research numbers, $0.62 a side)
